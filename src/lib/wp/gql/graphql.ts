@@ -238,7 +238,7 @@ export type WineAtlasPageQueryVariables = Exact<{
 }>;
 
 
-export type WineAtlasPageQuery = { page: { title: string | null, content: string | null, id: string, uri: string | null, slug: string | null, modifiedGmt: string | null, parent: { node:
+export type WineAtlasPageQuery = { page: { title: string | null, content: string | null, id: string, uri: string | null, slug: string | null, modifiedGmt: string | null, seo: { canonical: string | null, cornerstone: boolean | null, focuskw: string | null, metaDesc: string | null, metaKeywords: string | null, metaRobotsNofollow: string | null, metaRobotsNoindex: string | null, opengraphAuthor: string | null, opengraphDescription: string | null, opengraphModifiedTime: string | null, opengraphPublishedTime: string | null, opengraphPublisher: string | null, opengraphSiteName: string | null, opengraphTitle: string | null, opengraphType: string | null, opengraphUrl: string | null, readingTime: number | null, title: string | null, twitterDescription: string | null, twitterTitle: string | null, breadcrumbs: Array<{ text: string | null, url: string | null } | null> | null, opengraphImage: { altText: string | null, mediaItemUrl: string | null } | null, twitterImage: { altText: string | null, mediaItemUrl: string | null } | null } | null, parent: { node:
         | { title: string | null }
         | Record<PropertyKey, never>
        } | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null, author: { node: { username: string | null, nicename: string | null, slug: string | null, name: string | null, description: string | null, acf_user: { email: string | null, facebook: string | null, instagram: string | null, kortBeskrivning: string | null, bild: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null } | null } } | null, acf_overviewPage: { ingress: string | null } | null, acf_posts: { sektioner: Array<
@@ -2936,6 +2936,9 @@ export const WineAtlasPageDocument = new TypedDocumentString(`
     query WineAtlasPage($id: ID!) {
   page(id: $id, idType: URI) {
     title
+    seo {
+      ...SeoFields
+    }
     parent {
       node {
         ... on Page {
@@ -3040,6 +3043,40 @@ export const WineAtlasPageDocument = new TypedDocumentString(`
     width
     height
   }
+}
+fragment SeoFields on PostTypeSEO {
+  breadcrumbs {
+    text
+    url
+  }
+  canonical
+  cornerstone
+  focuskw
+  metaDesc
+  metaKeywords
+  metaRobotsNofollow
+  metaRobotsNoindex
+  opengraphAuthor
+  opengraphDescription
+  opengraphImage {
+    altText
+    mediaItemUrl
+  }
+  opengraphModifiedTime
+  opengraphPublishedTime
+  opengraphPublisher
+  opengraphSiteName
+  opengraphTitle
+  opengraphType
+  opengraphUrl
+  readingTime
+  title
+  twitterDescription
+  twitterImage {
+    altText
+    mediaItemUrl
+  }
+  twitterTitle
 }
 fragment AuthorFields on User {
   username

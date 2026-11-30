@@ -1,5 +1,3 @@
-import { dynamicSeo } from "@/lib/utils/seo/dynamic-seo";
-
 import { getAuthor } from "@/lib/api/authors/get-authors";
 
 import ExplorePages from "@/components/shared/explore-pages";
@@ -10,10 +8,10 @@ import AdMid from "@/components/shared/ads/default/mid";
 import AdBottom from "@/components/shared/ads/default/bottom";
 import { Suspense } from "react";
 
-import type { Metadata, ResolvingMetadata } from "next";
+import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/utils/seo/build-metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { MetaInfo } from "../../../../types/MetaInfoTypes";
 import AuthorHero from "@/components/features/skribenter/skribent/author-hero";
 import AllArticles from "@/components/shared/post/articles";
 
@@ -38,37 +36,30 @@ async function getAuthorData(id: string, search?: string) {
   return { ...data, posts: data.posts?.pageInfo?.total };
 }
 
-export async function generateMetadata(
-  props: Props,
-  parent: ResolvingMetadata,
-): Promise<Metadata> {
-  const params = await props.params;
-  const { slug } = params;
-
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const { slug } = await props.params;
   const page = await getAuthorData(slug);
 
-  const seo = page?.seo;
-
-  const uri = `/skribenter/${page?.username}`;
-
-  const img = {
-    url: page?.acf_user?.bild?.mediaItemUrl
-      ? page.acf_user.bild.mediaItemUrl
-      : "",
-    alt: page?.acf_user?.bild?.altText ? page.acf_user.bild.altText : "",
-  };
-  const author = page
-    ? {
-        title: page?.name,
-        slug: `${process.env.NEXT_PUBLIC_SITE_URL}/skribenter/${page?.username}`,
-      }
-    : null;
-
-  const previousMeta: MetaInfo = (await parent) as unknown as MetaInfo;
-
-  const data = await dynamicSeo({ seo, previousMeta, author, uri, img });
-
-  return data;
+  return buildMetadata({
+    path: `/skribenter/${slug}`,
+    seo: page?.seo,
+    fallback: { title: page?.name ?? "Skribenter" },
+    image: {
+      url: page?.acf_user?.bild?.mediaItemUrl,
+      alt: page?.acf_user?.bild?.altText,
+    },
+    type: "profile",
+    article: page?.username
+      ? {
+          authors: [
+            {
+              name: page.name,
+              url: `${process.env.NEXT_PUBLIC_SITE_URL}/skribenter/${page.username}`,
+            },
+          ],
+        }
+      : undefined,
+  });
 }
 
 async function SingleAuthorPage(props: Props) {

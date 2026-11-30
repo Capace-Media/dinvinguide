@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/utils/seo/build-metadata";
 import GuideBreadcrumbs from "@/components/shared/breadcrumbs/guide-breadcrumbs";
 import { guideTrail } from "@/lib/utils/seo/schema/build-breadcrumb-schema";
 import PostTemplate from "@/components/shared/post/post-template";
@@ -9,6 +11,19 @@ type SingleWineAtlasIdProps = {
     [key: string]: string | string[] | any | undefined | null;
   }>;
 };
+
+export async function generateMetadata(
+  props: SingleWineAtlasIdProps,
+): Promise<Metadata> {
+  const { slug, id } = await props.params;
+  const page = await getWineAtlasPage(`/vinguide/vinatlas/${slug}/${id}`);
+
+  return buildMetadata({
+    path: `/vinatlas/${slug}/${id}`,
+    seo: page?.seo,
+    fallback: { title: page?.title ?? "Vinatlas" },
+  });
+}
 
 const SingleWineAtlasId = async (props: SingleWineAtlasIdProps) => {
   const params = await props.params;

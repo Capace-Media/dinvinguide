@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/utils/seo/build-metadata";
 import GuideBreadcrumbs from "@/components/shared/breadcrumbs/guide-breadcrumbs";
 import { guideTrail } from "@/lib/utils/seo/schema/build-breadcrumb-schema";
 import { Suspense } from "react";
@@ -10,6 +12,16 @@ import PageHero from "@/components/shared/heroes/page-hero";
 import { guideLinks } from "@/components/shared/heroes/guide-links";
 import GuideListing from "@/components/features/guides/guide-listing";
 import { getPage } from "@/lib/api/pages/get-pages";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getPage("/skolor");
+
+  return buildMetadata({
+    path: "/vinskolan",
+    seo: page?.seo,
+    fallback: { title: "Vinskolan" },
+  });
+}
 
 const WineSchools = async () => {
   const page = await getPage("/skolor");

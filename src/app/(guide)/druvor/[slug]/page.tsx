@@ -1,9 +1,8 @@
 import GuideBreadcrumbs from "@/components/shared/breadcrumbs/guide-breadcrumbs";
 import { guideTrail } from "@/lib/utils/seo/schema/build-breadcrumb-schema";
-import { dynamicSeo } from "@/lib/utils/seo/dynamic-seo";
 import { getGrape, getGrapeSlugs } from "@/lib/api/grapes/get-grapes";
-import type { Metadata, ResolvingMetadata } from "next";
-import type { MetaInfo } from "../../../../../types/MetaInfoTypes";
+import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/utils/seo/build-metadata";
 import Newsletter from "@/components/shared/newsletter/newsletter";
 import ExploreGuides from "@/components/shared/explore-guides";
 import PageHero from "@/components/shared/heroes/page-hero";
@@ -20,29 +19,15 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
-export async function generateMetadata(
-  props: Props,
-  parent: ResolvingMetadata,
-): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params;
   const page = await getGrape(params.slug);
 
-  const seo: any = page?.seo;
-
-  const uri = `/druvor/${page?.slug}`;
-
-  const img = {
-    url: seo?.opengraphImage?.mediaItemUrl
-      ? seo.opengraphImage.mediaItemUrl
-      : "",
-    alt: seo?.opengraphImage?.altText ? seo.opengraphImage.altText : "",
-  };
-
-  const previousMeta: MetaInfo = (await parent) as unknown as MetaInfo;
-
-  const data = await dynamicSeo({ seo, previousMeta, uri, img });
-
-  return data;
+  return buildMetadata({
+    path: `/druvor/${params.slug}`,
+    seo: page?.seo,
+    fallback: { title: page?.title ?? "Druvor" },
+  });
 }
 
 const Grapes = async (props: Props) => {

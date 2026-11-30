@@ -1,10 +1,9 @@
-import { dynamicSeo } from "@/lib/utils/seo/dynamic-seo";
 import PostTemplate from "@/components/shared/post/post-template";
 import { getPage } from "@/lib/api/pages/get-pages";
 import { isWordPressInternalPath } from "@/lib/utils/wp-paths";
-import type { Metadata, ResolvingMetadata } from "next";
+import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/utils/seo/build-metadata";
 import { notFound } from "next/navigation";
-import type { MetaInfo } from "../../../types/MetaInfoTypes";
 
 type Props = {
   searchParams: Promise<{
@@ -13,10 +12,7 @@ type Props = {
   params: Promise<{ slug: string[] }>;
 };
 
-export async function generateMetadata(
-  props: Props,
-  parent: ResolvingMetadata,
-): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params;
   if (isWordPressInternalPath(params?.slug ?? [])) {
     notFound();
@@ -24,23 +20,23 @@ export async function generateMetadata(
   const uriString = params?.slug?.join("/");
   const post = await getPage(`/${uriString}`);
 
-  const seo: any = post?.seo;
-
-  const uri = `/${uriString}`;
-
   const authorNode = post?.author?.node;
-  const author = authorNode?.slug
-    ? {
-        title: authorNode.name,
-        slug: `${process.env.NEXT_PUBLIC_SITE_URL}/skribenter/${authorNode.slug}`,
-      }
-    : null;
 
-  const previousMeta: MetaInfo = (await parent) as unknown as MetaInfo;
-
-  const data = await dynamicSeo({ seo, previousMeta, author, uri });
-
-  return data;
+  return buildMetadata({
+    path: `/${uriString}`,
+    seo: post?.seo,
+    fallback: { title: post?.title ?? "DinVinguide.se" },
+    article: authorNode?.slug
+      ? {
+          authors: [
+            {
+              name: authorNode.name,
+              url: `${process.env.NEXT_PUBLIC_SITE_URL}/skribenter/${authorNode.slug}`,
+            },
+          ],
+        }
+      : undefined,
+  });
 }
 
 const AllPages = async (props: Props) => {

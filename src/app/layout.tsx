@@ -32,7 +32,14 @@ export const viewport = {
   maximumScale: 5,
 };
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+if (!siteUrl) {
+  throw new Error("NEXT_PUBLIC_SITE_URL is not set");
+}
+
 export const metadata: Metadata = {
+  // Turns the relative canonical and og:url that pages set into absolute URLs.
+  metadataBase: new URL(siteUrl),
   title: "Lär dig allt om vin och mat hos DinVinguide.se",
   other: {
     developer: "Rick Centerhall",
