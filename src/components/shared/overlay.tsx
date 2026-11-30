@@ -35,7 +35,8 @@ export default function Overlay(props: OverlayProps) {
   return (
     <div
       className={cn(
-        "absolute top-0 left-0 z-5 h-full w-full",
+        // Decorative: never intercept clicks meant for a link underneath.
+        "pointer-events-none absolute top-0 left-0 z-5 h-full w-full",
         directionClasses[props.direction],
         weightClasses[props.weight ?? "dark"],
       )}
