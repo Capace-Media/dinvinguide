@@ -4,7 +4,7 @@ interface NutritionsProps {
   nutritions: AcfRecipe["nutritions"] | undefined;
 }
 
-const Nutritions = ({ nutritions }: NutritionsProps) => {
+export default function Nutritions({ nutritions }: NutritionsProps) {
   if (!nutritions?.kolhydrater) {
     return null;
   }
@@ -32,6 +32,4 @@ const Nutritions = ({ nutritions }: NutritionsProps) => {
       </ul>
     </section>
   );
-};
-
-export default Nutritions;
+}

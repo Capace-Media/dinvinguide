@@ -8,7 +8,10 @@ interface LetterFilterProps {
   activeFilter?: string;
 }
 
-const LetterFilter = ({ letter, activeFilter }: LetterFilterProps) => {
+export default function LetterFilter({
+  letter,
+  activeFilter,
+}: LetterFilterProps) {
   const router = useRouter();
   const isActive =
     activeFilter === letter.slug ||
@@ -29,6 +32,4 @@ const LetterFilter = ({ letter, activeFilter }: LetterFilterProps) => {
       {letter.name}
     </button>
   );
-};
-
-export default LetterFilter;
+}

@@ -57,11 +57,11 @@ interface ExploreRecipesProps {
   highlighted: readonly FrontPageRecipe[];
 }
 
-const ExploreRecipes = ({
+export default function ExploreRecipes({
   intro,
   latest,
   highlighted,
-}: ExploreRecipesProps) => {
+}: ExploreRecipesProps) {
   const recipes = mergeLatestWithHighlighted(latest, highlighted, RECIPE_COUNT);
 
   return (
@@ -160,6 +160,4 @@ const ExploreRecipes = ({
       </div>
     </section>
   );
-};
-
-export default ExploreRecipes;
+}

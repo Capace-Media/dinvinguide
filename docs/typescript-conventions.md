@@ -12,3 +12,9 @@
   functions, variables, props, and hooks (`formatPhoneNumber`, `isLoading`, `useUserProfile`).
   Keep Next.js special filenames lowercase as required: `page.tsx`, `layout.tsx`, `loading.tsx`,
   `error.tsx`, and `route.ts`.
+- **Declare components and top-level functions with `function`, not arrow functions in a `const`.** Write
+  `export default async function WineSchools() {}` instead of `const WineSchools = async () => {}` followed by
+  `export default WineSchools`. Use the same style for named exports (`export function formatPrice() {}`).
+  Keep arrow functions for inline callbacks (`items.map((item) => ...)`), for small local helpers inside a function, and
+  where a wrapper needs an expression (`memo(...)`, `forwardRef(...)`). Generated icon files in
+  `src/components/icons` are exempt.

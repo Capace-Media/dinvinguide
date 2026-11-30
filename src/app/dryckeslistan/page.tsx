@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const TopList = async () => {
+export default async function TopList() {
   const page = await getPage("/topplistor");
   if (!page) notFound();
 
@@ -43,6 +43,4 @@ const TopList = async () => {
       <Newsletter />
     </>
   );
-};
-
-export default TopList;
+}

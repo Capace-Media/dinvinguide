@@ -10,13 +10,13 @@ interface RecipeProps {
   recipe: any;
 }
 
-export const SkeletonLoader = () => {
+export function SkeletonLoader() {
   return (
     <div className="aspect-square h-full w-full animate-pulse overflow-hidden rounded-lg bg-brand-primary"></div>
   );
-};
+}
 
-const Recipe = ({ recipe }: RecipeProps) => {
+export default function Recipe({ recipe }: RecipeProps) {
   const [imageLoaded, setImageLoaded] = useState(false);
 
   return (
@@ -100,6 +100,4 @@ const Recipe = ({ recipe }: RecipeProps) => {
       </div>
     </div>
   );
-};
-
-export default Recipe;
+}

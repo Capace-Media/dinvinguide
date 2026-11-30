@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const GuidePage = async () => {
+export default async function GuidePage() {
   const page = await getGuidePage();
 
   if (!page) notFound();
@@ -52,6 +52,4 @@ const GuidePage = async () => {
       </Suspense>
     </>
   );
-};
-
-export default GuidePage;
+}

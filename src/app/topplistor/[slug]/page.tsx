@@ -24,7 +24,9 @@ export async function generateStaticParams() {
 
   return data.map((topList) => ({ slug: topList.slug }));
 }
-const SingelTopList = async (props: { params: Promise<{ slug: string }> }) => {
+export default async function SingelTopList(props: {
+  params: Promise<{ slug: string }>;
+}) {
   const params = await props.params;
   const topList = await getToplistBySlug(params.slug);
 
@@ -49,6 +51,4 @@ const SingelTopList = async (props: { params: Promise<{ slug: string }> }) => {
       <Newsletter />
     </>
   );
-};
-
-export default SingelTopList;
+}

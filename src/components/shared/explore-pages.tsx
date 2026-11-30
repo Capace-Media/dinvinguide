@@ -9,7 +9,7 @@ import recept from "../../../public/Images/vin_och_ost_bord.jpeg";
 import vinatlas from "../../../public/Images/vintradgardsbild.jpeg";
 import Image from "next/image";
 
-const ExplorePages = () => {
+export default function ExplorePages() {
   return (
     <>
       <section className="layout contain bg-white">
@@ -131,6 +131,4 @@ const ExplorePages = () => {
       <SectionSeparator />
     </>
   );
-};
-
-export default ExplorePages;
+}

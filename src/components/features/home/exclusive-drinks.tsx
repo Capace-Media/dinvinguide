@@ -11,7 +11,10 @@ interface ExclusiveDrinksProps {
   highlighted: readonly FrontPageDrinktip[];
 }
 
-const ExclusiveDrinks = ({ latest, highlighted }: ExclusiveDrinksProps) => {
+export default function ExclusiveDrinks({
+  latest,
+  highlighted,
+}: ExclusiveDrinksProps) {
   const drinks = mergeLatestWithHighlighted(latest, highlighted, DRINK_COUNT);
 
   return (
@@ -93,6 +96,4 @@ const ExclusiveDrinks = ({ latest, highlighted }: ExclusiveDrinksProps) => {
       </div>
     </div>
   );
-};
-
-export default ExclusiveDrinks;
+}

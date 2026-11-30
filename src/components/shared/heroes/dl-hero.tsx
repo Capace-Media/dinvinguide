@@ -35,7 +35,7 @@ const drinkTypeToImage: Readonly<Record<string, StaticImageData>> = {
   rose: rose,
 };
 
-const DLHero = ({ hero, drinkType, id }: DLHeroProps) => {
+export default function DLHero({ hero, drinkType, id }: DLHeroProps) {
   const determineImageSource = () => {
     if (drinkType && drinkTypeToImage[drinkType]) {
       return drinkTypeToImage[drinkType];
@@ -125,6 +125,4 @@ const DLHero = ({ hero, drinkType, id }: DLHeroProps) => {
       </div>
     </div>
   );
-};
-
-export default DLHero;
+}

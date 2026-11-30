@@ -25,7 +25,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   });
 }
 
-const DrinkTipsPage = async (props: Props) => {
+export default async function DrinkTipsPage(props: Props) {
   const params = await props.params;
   const drinkTip = await getDrinkTip(`/dryckestips/${params.slug}`);
 
@@ -48,6 +48,4 @@ const DrinkTipsPage = async (props: Props) => {
       <Newsletter />
     </>
   );
-};
-
-export default DrinkTipsPage;
+}

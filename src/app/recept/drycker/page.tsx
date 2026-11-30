@@ -18,10 +18,8 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const Drycker = async (props: Props) => {
+export default async function Drycker(props: Props) {
   const searchParams = await props.searchParams;
   const params = { slug: "drycker" };
   return <RecipeCategoryTemplate searchParams={searchParams} params={params} />;
-};
-
-export default Drycker;
+}

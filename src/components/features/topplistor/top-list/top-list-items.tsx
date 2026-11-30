@@ -5,7 +5,7 @@ interface TopListItemsProps {
   topList: ExtendedToplist;
 }
 
-const TopListItems = ({ topList }: TopListItemsProps) => {
+export default function TopListItems({ topList }: TopListItemsProps) {
   const { currentDrinks, previousDrinks, fallbackDrinks } = topList;
   const drinks = [...currentDrinks, ...previousDrinks, ...fallbackDrinks].slice(
     0,
@@ -27,6 +27,4 @@ const TopListItems = ({ topList }: TopListItemsProps) => {
       </ul>
     </section>
   );
-};
-
-export default TopListItems;
+}

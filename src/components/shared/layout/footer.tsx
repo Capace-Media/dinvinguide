@@ -15,7 +15,7 @@ import menuItems from "@/components/shared/layout/menu-items.json";
 import useRouteStyle from "@/hooks/use-route-style";
 import Link from "next/link";
 
-const Footer = () => {
+export default function Footer() {
   const isDL = useRouteStyle();
   const currentYear = new Date().getFullYear();
 
@@ -164,6 +164,4 @@ const Footer = () => {
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

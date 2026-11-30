@@ -30,7 +30,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   });
 }
 
-const Grapes = async (props: Props) => {
+export default async function Grapes(props: Props) {
   const params = await props.params;
   const grape = await getGrape(params.slug);
 
@@ -61,6 +61,4 @@ const Grapes = async (props: Props) => {
       <Newsletter />
     </>
   );
-};
-
-export default Grapes;
+}

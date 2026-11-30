@@ -30,7 +30,7 @@ export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
 }
 
-const Maltider = async (props: Props) => {
+export default async function Maltider(props: Props) {
   const params = await props.params;
   const searchParams = await props.searchParams;
   return (
@@ -40,6 +40,4 @@ const Maltider = async (props: Props) => {
       mainSlug="ingrediens"
     />
   );
-};
-
-export default Maltider;
+}

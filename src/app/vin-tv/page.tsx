@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
     fallback: { title: "Vin-TV" },
   });
 }
-const VinTV = async () => {
+export default async function VinTV() {
   const page = await getPage("/vin-tv");
 
   return (
@@ -38,6 +38,4 @@ const VinTV = async () => {
       </Suspense>
     </>
   );
-};
-
-export default VinTV;
+}

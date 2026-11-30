@@ -14,7 +14,9 @@ interface WineExplorerControllerProps {
   pageInfo: NonNullable<DrinksQuery["drinks"]>["pageInfo"];
 }
 
-const WineExplorerController = ({ pageInfo }: WineExplorerControllerProps) => {
+export default function WineExplorerController({
+  pageInfo,
+}: WineExplorerControllerProps) {
   const { endCursor, hasNextPage, hasPreviousPage, startCursor, total } =
     pageInfo;
 
@@ -75,6 +77,4 @@ const WineExplorerController = ({ pageInfo }: WineExplorerControllerProps) => {
       </button>
     </div>
   );
-};
-
-export default WineExplorerController;
+}

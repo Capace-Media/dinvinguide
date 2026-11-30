@@ -12,12 +12,12 @@ interface PlayerProps {
   billboard?: VinTvOptions | null;
 }
 
-const Player = ({
+export default function Player({
   episodes,
   currentEpisode,
   handlePlaylist,
   billboard,
-}: PlayerProps) => {
+}: PlayerProps) {
   const [episodeIndex, setEpisodeIndex] = useState(currentEpisode);
   const [isAd, setIsAd] = useState(false);
   const maxIndex = episodes.length - 1;
@@ -121,6 +121,4 @@ const Player = ({
       </div>
     </div>
   );
-};
-
-export default Player;
+}

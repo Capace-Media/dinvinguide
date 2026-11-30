@@ -6,7 +6,7 @@ interface AuthorsHeroProps {
   promise?: any;
 }
 
-const AuthorsHero = async ({ promise }: AuthorsHeroProps) => {
+export default async function AuthorsHero({ promise }: AuthorsHeroProps) {
   const data = await promise;
   return (
     <div className="layout w-full bg-white pt-10 pb-[73px]">
@@ -56,6 +56,4 @@ const AuthorsHero = async ({ promise }: AuthorsHeroProps) => {
       </div>
     </div>
   );
-};
-
-export default AuthorsHero;
+}

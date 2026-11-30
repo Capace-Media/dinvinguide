@@ -3,7 +3,7 @@ import { getDrinkRecipes } from "@/lib/api/recipes/get-recipes";
 import { MoveRight } from "lucide-react";
 import Link from "next/link";
 
-const Drinks = async () => {
+export default async function Drinks() {
   const recipes = await getDrinkRecipes();
 
   return (
@@ -31,6 +31,4 @@ const Drinks = async () => {
       </div>
     </div>
   );
-};
-
-export default Drinks;
+}

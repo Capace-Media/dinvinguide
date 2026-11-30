@@ -25,7 +25,7 @@ export async function generateMetadata(
   });
 }
 
-const SingleWineAtlasId = async (props: SingleWineAtlasIdProps) => {
+export default async function SingleWineAtlasId(props: SingleWineAtlasIdProps) {
   const params = await props.params;
   const data = await getWineAtlasPage(
     `/vinguide/vinatlas/${params.slug}/${params.id}`,
@@ -55,6 +55,4 @@ const SingleWineAtlasId = async (props: SingleWineAtlasIdProps) => {
       />
     </article>
   );
-};
-
-export default SingleWineAtlasId;
+}

@@ -14,7 +14,9 @@ interface GrapePaginationProps {
   searchParams: RouteSearchParams;
 }
 
-const GrapePagination = async ({ searchParams }: GrapePaginationProps) => {
+export default async function GrapePagination({
+  searchParams,
+}: GrapePaginationProps) {
   const {
     after,
     before,
@@ -88,6 +90,4 @@ const GrapePagination = async ({ searchParams }: GrapePaginationProps) => {
       </div>
     </section>
   );
-};
-
-export default GrapePagination;
+}

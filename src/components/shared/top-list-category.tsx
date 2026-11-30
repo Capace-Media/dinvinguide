@@ -11,7 +11,10 @@ interface TopListCategoryProps {
   index: number;
 }
 
-const TopListCategory = ({ topList, index }: TopListCategoryProps) => {
+export default function TopListCategory({
+  topList,
+  index,
+}: TopListCategoryProps) {
   const IconMapping: { [key: string]: JSX.Element } = {
     cG9zdDoxODgzODgzOTYw: <Sparkle />,
     cG9zdDoxODgzOTQxNDkw: <Sparkle />,
@@ -68,6 +71,4 @@ const TopListCategory = ({ topList, index }: TopListCategoryProps) => {
       </Link>
     </li>
   );
-};
-
-export default TopListCategory;
+}

@@ -8,7 +8,10 @@ interface RecipePaginationProps {
   idString?: string;
 }
 
-const RecipePagination = ({ data, idString }: RecipePaginationProps) => {
+export default function RecipePagination({
+  data,
+  idString,
+}: RecipePaginationProps) {
   useEffect(() => {
     if (idString && data) {
       scrollToPosts(idString);
@@ -27,6 +30,4 @@ const RecipePagination = ({ data, idString }: RecipePaginationProps) => {
       </ul>
     </div>
   );
-};
-
-export default RecipePagination;
+}

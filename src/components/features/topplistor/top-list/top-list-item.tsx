@@ -49,7 +49,7 @@ const getMedalClassName = (index: number, packagingName?: string | null) => {
   return medalClassNames[key] || medalClassNames.default;
 };
 
-const TopListItem = ({ drink, index }: TopListItemProps) => {
+export default function TopListItem({ drink, index }: TopListItemProps) {
   const acf = drink.acf_drinks;
   const importer = drink.leverantorer_to_drink?.leverantorer?.[0];
   const recipe = acf?.passarTillRecept?.[0];
@@ -146,6 +146,4 @@ const TopListItem = ({ drink, index }: TopListItemProps) => {
       </div>
     </li>
   );
-};
-
-export default TopListItem;
+}

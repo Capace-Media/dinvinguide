@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import blue from "../../../../public/Images/blaa_druvor_kategori.webp";
 import green from "../../../../public/Images/grona_druvor_kategori.webp";
 
-const GrapeFilter = () => {
+export default function GrapeFilter() {
   const router = useRouter();
   return (
     <div className="py-10">
@@ -85,6 +85,4 @@ const GrapeFilter = () => {
       </nav>
     </div>
   );
-};
-
-export default GrapeFilter;
+}

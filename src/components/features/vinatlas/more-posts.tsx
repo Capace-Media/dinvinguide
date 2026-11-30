@@ -10,7 +10,12 @@ type Props = {
   title: string;
 };
 
-const MorePosts = async ({ params, searchParams, pageId, title }: Props) => {
+export default async function MorePosts({
+  params,
+  searchParams,
+  pageId,
+  title,
+}: Props) {
   const postsPerPage: number =
     typeof window !== "undefined" && window.innerWidth >= 768 ? 4 : 16;
 
@@ -52,6 +57,4 @@ const MorePosts = async ({ params, searchParams, pageId, title }: Props) => {
       </div>
     </section>
   );
-};
-
-export default MorePosts;
+}

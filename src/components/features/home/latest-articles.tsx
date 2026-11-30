@@ -11,7 +11,10 @@ interface LatestArticlesProps {
   highlighted: readonly FrontPagePost[];
 }
 
-const LatestArticles = ({ latest, highlighted }: LatestArticlesProps) => {
+export default function LatestArticles({
+  latest,
+  highlighted,
+}: LatestArticlesProps) {
   const articles = mergeLatestWithHighlighted(
     latest,
     highlighted,
@@ -47,6 +50,4 @@ const LatestArticles = ({ latest, highlighted }: LatestArticlesProps) => {
       </div>
     </section>
   );
-};
-
-export default LatestArticles;
+}

@@ -7,7 +7,7 @@ interface RelatedRecipesProps {
   recipe: DrinkRecipe;
 }
 
-const RelatedRecipes = ({ recipe }: RelatedRecipesProps) => {
+export default function RelatedRecipes({ recipe }: RelatedRecipesProps) {
   return (
     <section className="relative z-10 h-175 w-full lg:h-125">
       <div className="center-x center-y dl-layout absolute h-full w-[calc(100%+2rem)] bg-[#F8F8F9] md:w-[calc(100%+5.5rem)] lg:w-[calc(100%+10rem)]">
@@ -49,6 +49,4 @@ const RelatedRecipes = ({ recipe }: RelatedRecipesProps) => {
       </div>
     </section>
   );
-};
-
-export default RelatedRecipes;
+}

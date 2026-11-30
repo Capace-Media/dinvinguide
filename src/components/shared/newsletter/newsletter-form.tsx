@@ -5,7 +5,7 @@ import { SubmitArrow } from "@/components/icons";
 import { useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 
-const NewsletterForm = () => {
+export default function NewsletterForm() {
   const [email, setEmail] = useState("");
   const [bot, setBot] = useState("");
   const [ageChecked, setAgeChecked] = useState(false);
@@ -105,6 +105,4 @@ const NewsletterForm = () => {
       </form>
     </div>
   );
-};
-
-export default NewsletterForm;
+}

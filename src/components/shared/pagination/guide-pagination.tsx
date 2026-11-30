@@ -76,11 +76,11 @@ export function GuideCardSkeleton() {
   );
 }
 
-const PaginationForGuides = ({
+export default function PaginationForGuides({
   promise,
   idString,
   uri,
-}: PaginationForGuidesProps) => {
+}: PaginationForGuidesProps) {
   return (
     <ul id={idString} className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
       {promise?.map((item: any) => (
@@ -88,6 +88,4 @@ const PaginationForGuides = ({
       ))}
     </ul>
   );
-};
-
-export default PaginationForGuides;
+}

@@ -14,7 +14,7 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
-const Chef = async (props: Props) => {
+export default async function Chef(props: Props) {
   const params = await props.params;
   const searchParams = await props.searchParams;
 
@@ -39,6 +39,4 @@ const Chef = async (props: Props) => {
       <Newsletter />
     </div>
   );
-};
-
-export default Chef;
+}

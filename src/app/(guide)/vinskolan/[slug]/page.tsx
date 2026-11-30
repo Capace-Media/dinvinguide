@@ -28,7 +28,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   });
 }
 
-const WineSchool = async (props: Props) => {
+export default async function WineSchool(props: Props) {
   const { slug } = await props.params;
   const [page, posts] = await Promise.all([
     getPage(`/skolor/${slug}`),
@@ -69,6 +69,4 @@ const WineSchool = async (props: Props) => {
       <Newsletter />
     </>
   );
-};
-
-export default WineSchool;
+}

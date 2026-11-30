@@ -6,7 +6,10 @@ interface InstructionsProps {
   stepByStep: AcfRecipe["beskrivningStegForSteg"] | undefined;
 }
 
-const Instructions = ({ stepByStep, process }: InstructionsProps) => {
+export default function Instructions({
+  stepByStep,
+  process,
+}: InstructionsProps) {
   return (
     <section className="rounded-[8px] bg-[#F5F5F5] p-4 md:bg-white md:p-0">
       <div className="flex items-center justify-between pb-10">
@@ -27,6 +30,4 @@ const Instructions = ({ stepByStep, process }: InstructionsProps) => {
       )}
     </section>
   );
-};
-
-export default Instructions;
+}

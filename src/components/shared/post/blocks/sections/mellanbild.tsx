@@ -21,7 +21,7 @@ interface MellanbildProps {
   content: MellanbildContent;
 }
 
-const Mellanbild = ({ content }: MellanbildProps) => {
+export default function Mellanbild({ content }: MellanbildProps) {
   if (!content?.img?.mediaItemUrl) {
     return null;
   }
@@ -43,6 +43,4 @@ const Mellanbild = ({ content }: MellanbildProps) => {
       />
     </section>
   );
-};
-
-export default Mellanbild;
+}

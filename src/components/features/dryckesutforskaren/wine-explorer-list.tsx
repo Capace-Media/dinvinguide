@@ -8,7 +8,7 @@ interface WineExplorerListProps {
   drinks: readonly DrinkEdge[];
 }
 
-const WineExplorerList = ({ drinks }: WineExplorerListProps) => {
+export default function WineExplorerList({ drinks }: WineExplorerListProps) {
   return (
     <ul className="grid gap-[4.3rem] pb-10 md:grid-cols-2 lg:grid-cols-4">
       {drinks.map((wine) => {
@@ -52,6 +52,4 @@ const WineExplorerList = ({ drinks }: WineExplorerListProps) => {
       })}
     </ul>
   );
-};
-
-export default WineExplorerList;
+}

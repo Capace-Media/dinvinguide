@@ -14,7 +14,9 @@ interface RecipeBankRecipesProps {
   searchParams: RouteSearchParams;
 }
 
-const RecipeBankRecipes = async ({ searchParams }: RecipeBankRecipesProps) => {
+export default async function RecipeBankRecipes({
+  searchParams,
+}: RecipeBankRecipesProps) {
   const {
     after,
     before,
@@ -54,6 +56,4 @@ const RecipeBankRecipes = async ({ searchParams }: RecipeBankRecipesProps) => {
       ) : null}
     </section>
   );
-};
-
-export default RecipeBankRecipes;
+}

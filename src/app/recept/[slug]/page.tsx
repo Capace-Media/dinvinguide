@@ -46,7 +46,7 @@ async function getRecipeData(params: { slug: string }) {
   return getRecipe(`/recept/${params.slug}`);
 }
 
-const Recipe = async (props: RecipeProps) => {
+export default async function Recipe(props: RecipeProps) {
   const params = await props.params;
 
   const data = await getRecipeData(params);
@@ -63,6 +63,4 @@ const Recipe = async (props: RecipeProps) => {
       <RecipeTemplate recipe={data} />
     </>
   );
-};
-
-export default Recipe;
+}

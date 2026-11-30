@@ -15,10 +15,10 @@ interface GrapePaginationControllerProps {
   filter?: string;
 }
 
-const GrapePaginationController = ({
+export default function GrapePaginationController({
   pageInfo,
   filter,
-}: GrapePaginationControllerProps) => {
+}: GrapePaginationControllerProps) {
   const { endCursor, hasNextPage, hasPreviousPage, startCursor, total } =
     pageInfo;
 
@@ -83,6 +83,4 @@ const GrapePaginationController = ({
       </button>
     </div>
   );
-};
-
-export default GrapePaginationController;
+}

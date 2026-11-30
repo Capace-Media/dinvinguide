@@ -31,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const Words = async (props: Props) => {
+export default async function Words(props: Props) {
   const searchParams = await props.searchParams;
   const page = await getPage("/ordlistan");
   const activeFilter =
@@ -71,6 +71,4 @@ const Words = async (props: Props) => {
       </Suspense>
     </>
   );
-};
-
-export default Words;
+}

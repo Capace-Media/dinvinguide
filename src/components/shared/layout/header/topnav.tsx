@@ -41,7 +41,7 @@ const NAV_ITEMS = [
   },
 ] as const;
 
-const TopNav = () => {
+export default function TopNav() {
   const isDL = useRouteStyle();
 
   return (
@@ -92,6 +92,4 @@ const TopNav = () => {
       </ul>
     </nav>
   );
-};
-
-export default TopNav;
+}

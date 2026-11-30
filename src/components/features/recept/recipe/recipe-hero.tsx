@@ -46,7 +46,7 @@ function updateCategoriesUri(
   }));
 }
 
-const RecipeHero = ({
+export default function RecipeHero({
   title,
   image,
   desc,
@@ -54,7 +54,7 @@ const RecipeHero = ({
   categories,
   author,
   handlePrint,
-}: RecipeHeroProps) => {
+}: RecipeHeroProps) {
   const excludeNames: string[] = [
     "drycker",
     "ingrediens",
@@ -170,6 +170,4 @@ const RecipeHero = ({
       </div>
     </div>
   );
-};
-
-export default RecipeHero;
+}

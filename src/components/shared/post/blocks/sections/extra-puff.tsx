@@ -30,7 +30,7 @@ const PUFF_CONFIG: Record<
   },
 };
 
-const ExtraPuff = ({ content }: ExtraPuffProps) => {
+export default function ExtraPuff({ content }: ExtraPuffProps) {
   const data = content?.extraPuff?.[0];
   if (!data?.__typename) return null;
 
@@ -42,9 +42,7 @@ const ExtraPuff = ({ content }: ExtraPuffProps) => {
   ) : (
     <BottlePuff data={data} config={config} />
   );
-};
-
-export default ExtraPuff;
+}
 
 function getDescription(data: any): string | undefined {
   return data?.acf_recipe?.desc ?? data?.acf_grape?.kortBeskrivning;

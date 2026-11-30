@@ -28,7 +28,7 @@ async function fetchPosts({ pageParam }: { pageParam: string }) {
   return { posts };
 }
 
-const Articles = async () => {
+export default async function Articles() {
   const queryClient = getQueryClient();
 
   // Prefetch the initial page of articles on the server
@@ -59,6 +59,4 @@ const Articles = async () => {
       <Newsletter />
     </>
   );
-};
-
-export default Articles;
+}

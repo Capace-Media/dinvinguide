@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const Drinks = async (props: Props) => {
+export default async function Drinks(props: Props) {
   const searchParams = await props.searchParams;
   const page = await getSEO();
 
@@ -53,6 +53,4 @@ const Drinks = async (props: Props) => {
       </Suspense>
     </>
   );
-};
-
-export default Drinks;
+}

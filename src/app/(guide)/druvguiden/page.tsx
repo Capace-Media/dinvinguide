@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const Druvguiden = async (props: Props) => {
+export default async function Druvguiden(props: Props) {
   const searchParams = await props.searchParams;
   const page = await getPage("/druvguiden");
 
@@ -54,6 +54,4 @@ const Druvguiden = async (props: Props) => {
       </Suspense>
     </>
   );
-};
-
-export default Druvguiden;
+}

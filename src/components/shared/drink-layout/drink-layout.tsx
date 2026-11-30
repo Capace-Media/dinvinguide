@@ -17,7 +17,7 @@ interface DrinkLayoutProps {
   children?: ReactNode;
 }
 
-const DrinkLayout = ({
+export default function DrinkLayout({
   className,
   title,
   headingLevel: Heading,
@@ -27,7 +27,7 @@ const DrinkLayout = ({
   orderUrl,
   eyebrow,
   children,
-}: DrinkLayoutProps) => {
+}: DrinkLayoutProps) {
   return (
     <article
       className={`relative z-10 grid gap-8 lg:grid-cols-2 lg:gap-0 ${className ?? ""}`}
@@ -87,6 +87,4 @@ const DrinkLayout = ({
       </div>
     </article>
   );
-};
-
-export default DrinkLayout;
+}

@@ -2,7 +2,6 @@
 
 "use client";
 
-import type React from "react";
 import { useEffect } from "react";
 
 // Define the types for the error and reset props
@@ -11,7 +10,7 @@ interface ErrorProps {
   reset: () => void;
 }
 
-const ErrorPage: React.FC<ErrorProps> = ({ error, reset }) => {
+export default function ErrorPage({ error, reset }: ErrorProps) {
   useEffect(() => {
     // Log the error to the console for developers
     console.error("<Error> page: ", error);
@@ -46,6 +45,4 @@ const ErrorPage: React.FC<ErrorProps> = ({ error, reset }) => {
       </div>
     </div>
   );
-};
-
-export default ErrorPage;
+}

@@ -2,7 +2,7 @@ import { getTopLists } from "@/lib/api/pages/get-pages";
 
 import TopListCategory from "@/components/shared/top-list-category";
 
-const TopListCategories = async () => {
+export default async function TopListCategories() {
   const topLists = await getTopLists();
 
   return (
@@ -15,6 +15,4 @@ const TopListCategories = async () => {
       </ul>
     </section>
   );
-};
-
-export default TopListCategories;
+}

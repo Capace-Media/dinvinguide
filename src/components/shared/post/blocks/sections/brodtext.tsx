@@ -4,12 +4,10 @@ interface BrodtextProps {
   content: any;
 }
 
-const Brodtext = ({ content }: BrodtextProps) => {
+export default function Brodtext({ content }: BrodtextProps) {
   if (!content.text) {
     return null;
   }
 
   return <section className="py-8">{handleParse(content.text)}</section>;
-};
-
-export default Brodtext;
+}
