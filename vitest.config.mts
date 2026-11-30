@@ -15,7 +15,7 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    include: ["src/**/*.test.ts", "tests/integration/**/*.test.ts"],
+    include: ["src/**/*.test.{ts,tsx}", "tests/integration/**/*.test.ts"],
     setupFiles: [fromRoot("./test-utils/setup.ts")],
   },
 });
