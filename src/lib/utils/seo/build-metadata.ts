@@ -5,8 +5,6 @@ import type { Metadata } from "next";
 export interface SeoMeta {
   title?: string | null;
   metaDesc?: string | null;
-  metaRobotsNoindex?: string | null;
-  metaRobotsNofollow?: string | null;
   opengraphTitle?: string | null;
   opengraphDescription?: string | null;
   opengraphSiteName?: string | null;
@@ -95,9 +93,6 @@ export function buildMetadata({
       : undefined,
   };
 
-  const noindex = seo?.metaRobotsNoindex === "noindex";
-  const nofollow = seo?.metaRobotsNofollow === "nofollow";
-
   return {
     title,
     description,
@@ -106,8 +101,6 @@ export function buildMetadata({
       name: author.name ?? undefined,
       url: author.url,
     })),
-    robots:
-      noindex || nofollow ? { index: !noindex, follow: !nofollow } : undefined,
     openGraph:
       type === "article"
         ? {

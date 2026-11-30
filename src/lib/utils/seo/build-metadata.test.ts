@@ -109,36 +109,17 @@ describe("buildMetadata", () => {
     });
   });
 
-  describe("robots", () => {
-    it("is left to the default when Yoast says index and follow", () => {
-      const meta = buildMetadata({
-        path: "/x",
-        seo: { metaRobotsNoindex: "index", metaRobotsNofollow: "follow" },
-        fallback,
-      });
-
-      expect(meta.robots).toBeUndefined();
+  it("never sets robots, whatever Yoast says: pages are always indexable", () => {
+    const meta = buildMetadata({
+      path: "/x",
+      seo: {
+        metaRobotsNoindex: "noindex",
+        metaRobotsNofollow: "nofollow",
+      } as never,
+      fallback,
     });
 
-    it("keeps pages Yoast marks as noindex out of the index", () => {
-      const meta = buildMetadata({
-        path: "/x",
-        seo: { metaRobotsNoindex: "noindex", metaRobotsNofollow: "follow" },
-        fallback,
-      });
-
-      expect(meta.robots).toEqual({ index: false, follow: true });
-    });
-
-    it("honours nofollow", () => {
-      const meta = buildMetadata({
-        path: "/x",
-        seo: { metaRobotsNoindex: "index", metaRobotsNofollow: "nofollow" },
-        fallback,
-      });
-
-      expect(meta.robots).toEqual({ index: true, follow: false });
-    });
+    expect(meta.robots).toBeUndefined();
   });
 
   describe("article", () => {
