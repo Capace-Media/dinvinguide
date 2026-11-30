@@ -1,16 +1,18 @@
 import "server-only";
+import { cache } from "react";
 import { wpQuery } from "@/lib/wp/client";
 import { isPresent } from "@/lib/utils/is-present";
 import { AuthorQuery, AuthorsQuery } from "./queries";
 
-export async function getAuthor(username: string, search?: string) {
+// Cached per request so `generateMetadata` and the page share one fetch.
+export const getAuthor = cache(async (username: string, search?: string) => {
   const data = await wpQuery(
     AuthorQuery,
     { id: username, search },
     { tags: ["post"] },
   );
   return data?.user ?? null;
-}
+});
 
 // The writers listed on /skribenter, in the order set in WordPress.
 export async function getWriters() {

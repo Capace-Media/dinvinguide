@@ -1,4 +1,3 @@
-import { dynamicSeo } from "@/lib/utils/seo/dynamic-seo";
 import PostTemplate from "@/components/shared/post/post-template";
 import {
   getPost,
@@ -7,9 +6,9 @@ import {
 } from "@/lib/api/posts/get-posts";
 import generateArticleSchema from "@/lib/utils/json-ld-schemas/generate-article-schema";
 
-import type { Metadata, ResolvingMetadata } from "next";
+import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/utils/seo/build-metadata";
 import { draftMode } from "next/headers";
-import type { MetaInfo } from "../../../../../types/MetaInfoTypes";
 type Props = {
   params: Promise<{ slug: string; post: string }>;
   searchParams: Promise<{ [key: string]: string | string[] | any | undefined }>;
@@ -39,29 +38,29 @@ async function getPostData(params: { post: string; slug: string }) {
     : null;
 }
 
-export async function generateMetadata(
-  props: Props,
-  parent: ResolvingMetadata,
-): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params;
   const post = await getPostData(params);
-
   const seo = post && "seo" in post ? post.seo : null;
 
-  const uri = `/skribenter/${post?.uri}`;
-
-  const author = post
-    ? {
-        title: post?.author?.name,
-        slug: `${process.env.NEXT_PUBLIC_SITE_URL}/skribenter/${post?.author?.username}`,
-      }
-    : null;
-
-  const previousMeta: MetaInfo = (await parent) as unknown as MetaInfo;
-
-  const data = await dynamicSeo({ seo, previousMeta, author, uri });
-
-  return data;
+  return buildMetadata({
+    path: `/skribenter/${params.slug}/${params.post}`,
+    seo,
+    fallback: { title: post?.title ?? "Artikel" },
+    type: "article",
+    article: {
+      publishedTime: seo?.opengraphPublishedTime,
+      modifiedTime: seo?.opengraphModifiedTime,
+      authors: post?.author?.username
+        ? [
+            {
+              name: post.author.name,
+              url: `${process.env.NEXT_PUBLIC_SITE_URL}/skribenter/${post.author.username}`,
+            },
+          ]
+        : undefined,
+    },
+  });
 }
 
 const Articlepost = async (props: Props) => {

@@ -1,11 +1,10 @@
-import { dynamicSeo } from "@/lib/utils/seo/dynamic-seo";
 import Line from "@/components/shared/line";
 import { getQueryClient } from "@/lib/get-query-client";
 import { getPage } from "@/lib/api/pages/get-pages";
 import { getPosts } from "@/lib/api/posts/get-posts";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
-import type { Metadata, ResolvingMetadata } from "next";
-import type { MetaInfo } from "../../../types/MetaInfoTypes";
+import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/utils/seo/build-metadata";
 import Newsletter from "@/components/shared/newsletter/newsletter";
 import { BannerSkeleton } from "@/components/shared/ads/banner";
 import AdTop from "@/components/shared/ads/default/top";
@@ -13,35 +12,14 @@ import AdMid from "@/components/shared/ads/default/mid";
 import { Suspense } from "react";
 import AllArticles from "@/components/shared/post/articles";
 
-type Props = {
-  searchParams: Promise<{
-    [key: string]: string | string[] | any | undefined | null;
-  }>;
-  params: Promise<{ id: string }>;
-};
-
-export async function generateMetadata(
-  _props: Props,
-  parent: ResolvingMetadata,
-): Promise<Metadata> {
+export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage("/artiklar");
 
-  const seo: any = page?.seo;
-
-  const uri = `/${page?.slug}`;
-
-  const img = {
-    url: seo?.opengraphImage?.mediaItemUrl
-      ? seo.opengraphImage.mediaItemUrl
-      : "",
-    alt: seo?.opengraphImage?.altText ? seo.opengraphImage.altText : "",
-  };
-
-  const previousMeta: MetaInfo = (await parent) as unknown as MetaInfo;
-
-  const data = await dynamicSeo({ seo, previousMeta, uri, img });
-
-  return data;
+  return buildMetadata({
+    path: "/artiklar",
+    seo: page?.seo,
+    fallback: { title: "Artiklar" },
+  });
 }
 
 async function fetchPosts({ pageParam }: { pageParam: string }) {
@@ -66,7 +44,7 @@ const Articles = async () => {
 
   return (
     <>
-      <div className="layout bg-white pt-20">
+      <div className="layout bg-white pt-10">
         <Line />
       </div>
       <Suspense fallback={<BannerSkeleton />}>

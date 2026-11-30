@@ -1,11 +1,10 @@
 import GuideBreadcrumbs from "@/components/shared/breadcrumbs/guide-breadcrumbs";
 import { guideTrail } from "@/lib/utils/seo/schema/build-breadcrumb-schema";
 import { getPage } from "@/lib/api/pages/get-pages";
-import type { Metadata, ResolvingMetadata } from "next";
+import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/utils/seo/build-metadata";
 
-import { dynamicSeo } from "@/lib/utils/seo/dynamic-seo";
 import { Suspense } from "react";
-import type { MetaInfo } from "../../../../types/MetaInfoTypes";
 import Newsletter from "@/components/shared/newsletter/newsletter";
 import { BannerSkeleton } from "@/components/shared/ads/banner";
 import AdTop from "@/components/shared/ads/default/top";
@@ -21,28 +20,14 @@ type Props = {
   params: Promise<{ id: string }>;
 };
 
-export async function generateMetadata(
-  _props: Props,
-  parent: ResolvingMetadata,
-): Promise<Metadata> {
+export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage("/druvguiden");
 
-  const seo: any = page?.seo;
-
-  const uri = `/${page?.slug}`;
-
-  const img = {
-    url: seo?.opengraphImage?.mediaItemUrl
-      ? seo.opengraphImage.mediaItemUrl
-      : "",
-    alt: seo?.opengraphImage?.altText ? seo.opengraphImage.altText : "",
-  };
-
-  const previousMeta: MetaInfo = (await parent) as unknown as MetaInfo;
-
-  const data = await dynamicSeo({ seo, previousMeta, uri, img });
-
-  return data;
+  return buildMetadata({
+    path: "/druvguiden",
+    seo: page?.seo,
+    fallback: { title: "Druvguiden" },
+  });
 }
 
 const Druvguiden = async (props: Props) => {
@@ -51,8 +36,11 @@ const Druvguiden = async (props: Props) => {
 
   return (
     <>
-      <GuideBreadcrumbs crumbs={guideTrail("druvor")} />
-      <PageHero page={page} links={guideLinks} />
+      <PageHero
+        breadcrumbs={<GuideBreadcrumbs crumbs={guideTrail("druvor")} />}
+        page={page}
+        links={guideLinks}
+      />
       <Suspense fallback={<BannerSkeleton />}>
         <AdTop />
       </Suspense>

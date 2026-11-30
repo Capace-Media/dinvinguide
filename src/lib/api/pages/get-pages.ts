@@ -68,10 +68,11 @@ export async function getTopLists() {
 
 export type ActiveTopList = Awaited<ReturnType<typeof getTopLists>>[number];
 
-export async function getWineAtlasPage(uri: string) {
+// `uri` must be identical in both callers for `cache()` to dedupe.
+export const getWineAtlasPage = cache(async (uri: string) => {
   const data = await wpQuery(WineAtlasPageQuery, { id: uri });
   return data?.page ?? null;
-}
+});
 
 export type WineAtlasPage = NonNullable<
   Awaited<ReturnType<typeof getWineAtlasPage>>

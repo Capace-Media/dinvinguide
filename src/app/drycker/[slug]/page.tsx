@@ -1,9 +1,8 @@
-import { dynamicSeo } from "@/lib/utils/seo/dynamic-seo";
 import { getDrink, getPreviewDrink } from "@/lib/api/drinks/get-drinks";
 import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
-import type { Metadata, ResolvingMetadata } from "next";
-import type { MetaInfo } from "../../../../types/MetaInfoTypes";
+import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/utils/seo/build-metadata";
 import { BannerSkeleton } from "@/components/shared/ads/banner";
 import DlTop from "@/components/shared/ads/dl/top";
 import DlMid from "@/components/shared/ads/dl/mid";
@@ -18,29 +17,15 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
-export async function generateMetadata(
-  props: Props,
-  parent: ResolvingMetadata,
-): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params;
   const page = await getDrink(`/drycker/${params.slug}`);
 
-  const seo: any = page?.seo;
-
-  const uri = `/drycker/${page?.slug}`;
-
-  const img = {
-    url: seo?.opengraphImage?.mediaItemUrl
-      ? seo.opengraphImage.mediaItemUrl
-      : "",
-    alt: seo?.opengraphImage?.altText ? seo.opengraphImage.altText : "",
-  };
-
-  const previousMeta: MetaInfo = (await parent) as unknown as MetaInfo;
-
-  const data = await dynamicSeo({ seo, previousMeta, uri, img });
-
-  return data;
+  return buildMetadata({
+    path: `/drycker/${params.slug}`,
+    seo: page?.seo,
+    fallback: { title: page?.title ?? "Drycker" },
+  });
 }
 
 async function getDrinkData(slug: string) {

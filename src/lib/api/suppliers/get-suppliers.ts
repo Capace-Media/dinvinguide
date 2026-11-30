@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { wpQuery } from "@/lib/wp/client";
 import type { SuppliersQueryVariables } from "@/lib/wp/gql/graphql";
 import { isPresent } from "@/lib/utils/is-present";
@@ -11,7 +12,8 @@ export async function getSuppliers(variables: SuppliersQueryVariables) {
   return data?.suppliers ?? null;
 }
 
-export async function getSupplier(slug: string) {
+// Cached per request so `generateMetadata` and the page share one fetch.
+export const getSupplier = cache(async (slug: string) => {
   const data = await wpQuery(
     SupplierQuery,
     { id: `/leverantor/${slug}` },
@@ -24,6 +26,6 @@ export async function getSupplier(slug: string) {
     ...supplier,
     drinks: supplier.drycker_to_leverantor?.drycker?.filter(isPresent) ?? [],
   };
-}
+});
 
 export type Supplier = NonNullable<Awaited<ReturnType<typeof getSupplier>>>;

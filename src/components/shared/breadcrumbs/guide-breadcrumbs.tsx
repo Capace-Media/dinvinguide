@@ -16,16 +16,11 @@ import {
 
 type GuideBreadcrumbsProps = {
   crumbs: readonly Crumb[];
-  // Skip the page-width wrapper when the page already provides its own.
-  bare?: boolean;
 };
 
 // Visible trail plus the matching `BreadcrumbList` JSON-LD, so Google can
 // show it in the search result.
-export default function GuideBreadcrumbs({
-  crumbs,
-  bare = false,
-}: GuideBreadcrumbsProps) {
+export default function GuideBreadcrumbs({ crumbs }: GuideBreadcrumbsProps) {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "";
 
   const nav = (
@@ -60,7 +55,7 @@ export default function GuideBreadcrumbs({
         json={buildBreadcrumbSchema(crumbs, baseUrl)}
         id="breadcrumb-schema"
       />
-      {bare ? nav : <div className="layout bg-white pt-6">{nav}</div>}
+      {nav}
     </>
   );
 }

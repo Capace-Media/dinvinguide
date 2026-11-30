@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/utils/seo/build-metadata";
 import GuideBreadcrumbs from "@/components/shared/breadcrumbs/guide-breadcrumbs";
 import { guideTrail } from "@/lib/utils/seo/schema/build-breadcrumb-schema";
 import Newsletter from "@/components/shared/newsletter/newsletter";
@@ -7,6 +9,19 @@ import handleParse from "@/lib/utils/handle-parse";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+
+// Suppliers have no Yoast data in WordPress, so the title is all there is.
+export async function generateMetadata(props: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await props.params;
+  const supplier = await getSupplier(slug);
+
+  return buildMetadata({
+    path: `/importorer/${slug}`,
+    fallback: { title: supplier?.title ?? "Svenska importörer" },
+  });
+}
 
 const Supplier = async (props: { params: Promise<{ slug: string }> }) => {
   const params = await props.params;
@@ -18,13 +33,17 @@ const Supplier = async (props: { params: Promise<{ slug: string }> }) => {
 
   return (
     <>
-      <GuideBreadcrumbs
-        crumbs={guideTrail("importorer", {
-          name: data.title ?? params.slug,
-          path: `/importorer/${params.slug}`,
-        })}
+      <PageHero
+        breadcrumbs={
+          <GuideBreadcrumbs
+            crumbs={guideTrail("importorer", {
+              name: data.title ?? params.slug,
+              path: `/importorer/${params.slug}`,
+            })}
+          />
+        }
+        page={data}
       />
-      <PageHero page={data} />
       <article className="layout bg-white">
         <div className="py-10 lg:grid lg:grid-cols-2">
           {handleParse(data?.content || "")}

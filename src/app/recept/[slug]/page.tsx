@@ -4,12 +4,11 @@ import {
   getRecipe,
   getRecipeSlugs,
 } from "@/lib/api/recipes/get-recipes";
-import type { Metadata, ResolvingMetadata } from "next";
+import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/utils/seo/build-metadata";
 import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 
-import { dynamicSeo } from "@/lib/utils/seo/dynamic-seo";
-import type { MetaInfo } from "../../../../types/MetaInfoTypes";
 import buildRecipeSchema from "@/lib/utils/seo/schema/build-recipe-schema";
 import JsonLd from "@/components/shared/json-ld";
 
@@ -18,29 +17,20 @@ interface RecipeProps {
   searchParams: Promise<{ [key: string]: string | string[] | any | undefined }>;
 }
 
-export async function generateMetadata(
-  props: RecipeProps,
-  parent: ResolvingMetadata,
-): Promise<Metadata> {
+export async function generateMetadata(props: RecipeProps): Promise<Metadata> {
   const params = await props.params;
   const page = await getRecipe(`/recept/${params.slug}`);
 
-  const seo = page?.seo;
-
-  const uri = `/recept/${page?.slug}`;
-
-  const img = {
-    url: seo?.opengraphImage?.mediaItemUrl
-      ? seo.opengraphImage.mediaItemUrl
-      : "",
-    alt: seo?.opengraphImage?.altText ? seo.opengraphImage.altText : "",
-  };
-
-  const previousMeta: MetaInfo = (await parent) as unknown as MetaInfo;
-
-  const data = await dynamicSeo({ seo, previousMeta, uri, img });
-
-  return data;
+  return buildMetadata({
+    path: `/recept/${params.slug}`,
+    seo: page?.seo,
+    fallback: { title: page?.title ?? "Recept" },
+    type: "article",
+    article: {
+      publishedTime: page?.seo?.opengraphPublishedTime,
+      modifiedTime: page?.seo?.opengraphModifiedTime,
+    },
+  });
 }
 
 export async function generateStaticParams() {

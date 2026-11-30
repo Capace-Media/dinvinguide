@@ -1,11 +1,9 @@
 import GuideBreadcrumbs from "@/components/shared/breadcrumbs/guide-breadcrumbs";
 import { guideTrail } from "@/lib/utils/seo/schema/build-breadcrumb-schema";
-import { dynamicSeo } from "@/lib/utils/seo/dynamic-seo";
 import PageHero from "@/components/shared/heroes/page-hero";
 import { getPage } from "@/lib/api/pages/get-pages";
-import type { Metadata, ResolvingMetadata } from "next";
-
-import type { MetaInfo } from "../../../../types/MetaInfoTypes";
+import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/utils/seo/build-metadata";
 
 import {
   dehydrate,
@@ -21,39 +19,14 @@ import Newsletter from "@/components/shared/newsletter/newsletter";
 import { getSuppliers } from "@/app/actions/suppliers";
 import SuppliersList from "@/components/features/importorer/suppliers-list";
 
-type Props = {
-  searchParams: Promise<{
-    [key: string]: string | string[] | any | undefined | null;
-  }>;
-  params: Promise<{ slug: string }>;
-};
-
-export async function generateMetadata(
-  _props: Props,
-  parent: ResolvingMetadata,
-): Promise<Metadata> {
+export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage("/importorer");
 
-  if (!page) {
-    return {};
-  }
-
-  const seo: any = page?.seo;
-
-  const uri = `/${page?.slug}`;
-
-  const img = {
-    url: seo?.opengraphImage?.mediaItemUrl
-      ? seo.opengraphImage.mediaItemUrl
-      : "",
-    alt: seo?.opengraphImage?.altText ? seo.opengraphImage.altText : "",
-  };
-
-  const previousMeta: MetaInfo = (await parent) as unknown as MetaInfo;
-
-  const data = await dynamicSeo({ seo, previousMeta, uri, img });
-
-  return data;
+  return buildMetadata({
+    path: "/importorer",
+    seo: page?.seo,
+    fallback: { title: "Svenska importörer" },
+  });
 }
 
 export default async function ProducenterPage() {
@@ -68,8 +41,10 @@ export default async function ProducenterPage() {
   });
   return (
     <>
-      <GuideBreadcrumbs crumbs={guideTrail("importorer")} />
-      <PageHero page={data} />
+      <PageHero
+        breadcrumbs={<GuideBreadcrumbs crumbs={guideTrail("importorer")} />}
+        page={data}
+      />
       <Suspense fallback={<BannerSkeleton />}>
         <AdTop />
       </Suspense>
