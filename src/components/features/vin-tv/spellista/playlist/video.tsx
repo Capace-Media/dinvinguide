@@ -5,7 +5,7 @@ interface VideoProps {
   episode: Episode;
 }
 
-const Video = ({ episode }: VideoProps) => {
+export default function Video({ episode }: VideoProps) {
   const videoId = episode.acf_episode?.videoId;
 
   return (
@@ -21,6 +21,4 @@ const Video = ({ episode }: VideoProps) => {
       ></iframe>
     </div>
   );
-};
-
-export default Video;
+}

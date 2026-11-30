@@ -5,7 +5,7 @@ import druvguiden from "../../../public/Images/gronadruvklasar_i_vingard.jpeg";
 import ordlista from "../../../public/Images/vin_och_ost_bord.jpeg";
 import vinatlas from "../../../public/Images/vintradgardsbild.jpeg";
 
-const ExploreGuides = () => {
+export default function ExploreGuides() {
   return (
     <section className="layout bg-white">
       <h2 className="pb-10">Utforska våra guider</h2>
@@ -91,6 +91,4 @@ const ExploreGuides = () => {
       </ul>
     </section>
   );
-};
-
-export default ExploreGuides;
+}

@@ -10,7 +10,7 @@ interface RecipeTemplateProps {
   recipe: Recipe;
 }
 
-const RecipeTemplate = ({ recipe }: RecipeTemplateProps) => {
+export default function RecipeTemplate({ recipe }: RecipeTemplateProps) {
   const componentRef = useRef<HTMLDivElement | null>(null);
   const handlePrint = useReactToPrint({
     contentRef: componentRef,
@@ -34,6 +34,4 @@ const RecipeTemplate = ({ recipe }: RecipeTemplateProps) => {
       </div>
     </article>
   );
-};
-
-export default RecipeTemplate;
+}

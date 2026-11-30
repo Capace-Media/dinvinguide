@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const WineSchools = async () => {
+export default async function WineSchools() {
   const page = await getPage("/skolor");
 
   return (
@@ -52,6 +52,4 @@ const WineSchools = async () => {
       </Suspense>
     </>
   );
-};
-
-export default WineSchools;
+}

@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const WineAtlases = async () => {
+export default async function WineAtlases() {
   const page = await getPage("/vinguide/vinatlas");
 
   return (
@@ -50,6 +50,4 @@ const WineAtlases = async () => {
       </Suspense>
     </>
   );
-};
-
-export default WineAtlases;
+}

@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const RecipesBank = async (props: Props) => {
+export default async function RecipesBank(props: Props) {
   const searchParams = await props.searchParams;
 
   return (
@@ -40,6 +40,4 @@ const RecipesBank = async (props: Props) => {
       <Newsletter />
     </div>
   );
-};
-
-export default RecipesBank;
+}

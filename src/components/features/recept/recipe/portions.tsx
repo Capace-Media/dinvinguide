@@ -18,7 +18,11 @@ interface PortionsProps {
   portions: AcfRecipe["antalPortioner"] | undefined;
 }
 
-const Portions = ({ ingredients, others, portions }: PortionsProps) => {
+export default function Portions({
+  ingredients,
+  others,
+  portions,
+}: PortionsProps) {
   const initialPortions = parseInt(portions ?? "", 10);
   const [selectedPortions, setSelectedPortions] =
     useState<number>(initialPortions);
@@ -126,6 +130,4 @@ const Portions = ({ ingredients, others, portions }: PortionsProps) => {
       )}
     </section>
   );
-};
-
-export default Portions;
+}

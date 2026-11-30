@@ -4,7 +4,7 @@ interface ParseImageProps {
   domNode: any;
 }
 
-const ParseImage = ({ domNode }: ParseImageProps) => {
+export default function ParseImage({ domNode }: ParseImageProps) {
   return (
     <div
       className={domNode.attribs.class}
@@ -39,6 +39,4 @@ const ParseImage = ({ domNode }: ParseImageProps) => {
       )}
     </div>
   );
-};
-
-export default ParseImage;
+}

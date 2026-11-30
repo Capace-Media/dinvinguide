@@ -25,7 +25,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   });
 }
 
-const SingleWineAtlas = async (props: Props) => {
+export default async function SingleWineAtlas(props: Props) {
   const searchParams = await props.searchParams;
   const params = await props.params;
   const data = await getWineAtlasPage(`/vinguide/vinatlas/${params.slug}`);
@@ -54,6 +54,4 @@ const SingleWineAtlas = async (props: Props) => {
       </div>
     </article>
   );
-};
-
-export default SingleWineAtlas;
+}

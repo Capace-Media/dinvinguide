@@ -16,5 +16,5 @@
   `export default async function WineSchools() {}` instead of `const WineSchools = async () => {}` followed by
   `export default WineSchools`. Use the same style for named exports (`export function formatPrice() {}`).
   Keep arrow functions for inline callbacks (`items.map((item) => ...)`), for small local helpers inside a function, and
-  where a wrapper needs an expression (`memo(...)`, `forwardRef(...)`). Do not rewrite existing files only to
-  change this. Convert a file's declarations when you touch that file for other work.
+  where a wrapper needs an expression (`memo(...)`, `forwardRef(...)`). Generated icon files in
+  `src/components/icons` are exempt.

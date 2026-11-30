@@ -8,7 +8,7 @@ import {
 } from "@/components/icons";
 import Link from "next/link";
 
-const Meals = () => {
+export default function Meals() {
   return (
     <section className="layout bg-white">
       <div className="pb-8">
@@ -75,6 +75,4 @@ const Meals = () => {
       </div>
     </section>
   );
-};
-
-export default Meals;
+}

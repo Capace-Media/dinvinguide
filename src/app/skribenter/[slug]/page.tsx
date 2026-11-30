@@ -62,7 +62,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   });
 }
 
-async function SingleAuthorPage(props: Props) {
+export default async function SingleAuthorPage(props: Props) {
   const searchParams = await props.searchParams;
   const params = await props.params;
   const search =
@@ -107,5 +107,3 @@ async function SingleAuthorPage(props: Props) {
     </div>
   );
 }
-
-export default SingleAuthorPage;

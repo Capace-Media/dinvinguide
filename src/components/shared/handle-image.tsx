@@ -12,14 +12,14 @@ interface HandleImageProps {
   objectPositionProp?: string;
 }
 
-const HandleImage = ({
+export default function HandleImage({
   classesProp,
   srcProp,
   altProp,
   sizesProp,
   objectFitProp,
   objectPositionProp,
-}: HandleImageProps) => {
+}: HandleImageProps) {
   const [imageLoaded, setImageLoaded] = useState<boolean>(false);
   return (
     <div className={classesProp}>
@@ -44,6 +44,4 @@ const HandleImage = ({
       )}
     </div>
   );
-};
-
-export default HandleImage;
+}

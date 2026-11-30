@@ -11,7 +11,7 @@ interface RecipeContentProps {
   recipe: RecipeData;
 }
 
-const RecipeContent = ({ recipe }: RecipeContentProps) => {
+export default function RecipeContent({ recipe }: RecipeContentProps) {
   const width = useWindowSize();
   const mobileBreakpoint = 768;
   const acf = recipe.acf_recipe;
@@ -51,6 +51,4 @@ const RecipeContent = ({ recipe }: RecipeContentProps) => {
       )}
     </div>
   );
-};
-
-export default RecipeContent;
+}

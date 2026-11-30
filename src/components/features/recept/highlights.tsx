@@ -1,7 +1,7 @@
 import Recipe from "@/components/features/recept/recipe-list/recipe-list-item";
 import { getFeaturedRecipes } from "@/lib/api/recipes/get-recipes";
 
-const Highlights = async () => {
+export default async function Highlights() {
   const featured = await getFeaturedRecipes();
 
   return (
@@ -20,6 +20,4 @@ const Highlights = async () => {
       </div>
     </div>
   );
-};
-
-export default Highlights;
+}

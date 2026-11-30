@@ -8,7 +8,11 @@ interface EpisodeCardProps {
   onSelect: (index: number) => void;
 }
 
-const EpisodeCard = ({ episode, index, onSelect }: EpisodeCardProps) => {
+export default function EpisodeCard({
+  episode,
+  index,
+  onSelect,
+}: EpisodeCardProps) {
   const thumbnail = episode.acf_episode?.thumbnail;
   const videoId = episode.acf_episode?.videoId;
 
@@ -52,6 +56,4 @@ const EpisodeCard = ({ episode, index, onSelect }: EpisodeCardProps) => {
       </div>
     </li>
   );
-};
-
-export default EpisodeCard;
+}

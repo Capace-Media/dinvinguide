@@ -20,7 +20,9 @@ interface WordsByLetterProps {
   searchParams: RouteSearchParams;
 }
 
-const WordsByLetter = async ({ searchParams }: WordsByLetterProps) => {
+export default async function WordsByLetter({
+  searchParams,
+}: WordsByLetterProps) {
   const { after, before, first, last, filter } = parsePaginationSearchParams(
     searchParams,
     WORDS_PER_PAGE,
@@ -66,6 +68,4 @@ const WordsByLetter = async ({ searchParams }: WordsByLetterProps) => {
       ) : null}
     </div>
   );
-};
-
-export default WordsByLetter;
+}

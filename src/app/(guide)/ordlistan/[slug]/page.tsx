@@ -26,7 +26,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   });
 }
 
-const WordDetailPage = async (props: Props) => {
+export default async function WordDetailPage(props: Props) {
   const params = await props.params;
   const word = await getWord(params.slug);
 
@@ -45,6 +45,4 @@ const WordDetailPage = async (props: Props) => {
       <Newsletter />
     </>
   );
-};
-
-export default WordDetailPage;
+}

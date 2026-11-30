@@ -22,7 +22,7 @@ const iconMapping: Readonly<Record<string, ElementType>> = {
   "veganskt-slug": Veganskt,
   "vegetariskt-slug": Vegetariskt,
 };
-const Ingredients = () => {
+export default function Ingredients() {
   return (
     <section className="layout bg-white">
       <div className="pb-8">
@@ -46,6 +46,4 @@ const Ingredients = () => {
       </ul>
     </section>
   );
-};
-
-export default Ingredients;
+}

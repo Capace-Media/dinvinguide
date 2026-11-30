@@ -2,7 +2,7 @@ interface VideoProps {
   content: any; // You might want to define a more specific type for content
 }
 
-const Video = ({ content }: VideoProps) => {
+export default function Video({ content }: VideoProps) {
   if (!content.url) {
     return null;
   }
@@ -48,6 +48,4 @@ const Video = ({ content }: VideoProps) => {
   ) : (
     <div>No video content available.</div>
   );
-};
-
-export default Video;
+}

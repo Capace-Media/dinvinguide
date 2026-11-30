@@ -7,13 +7,12 @@ import handleParsed from "@/lib/utils/handle-parse";
 
 import Image from "next/image";
 import Link from "next/link";
-import type React from "react";
 
 interface FrontHeroProps {
   data?: any;
 }
 
-const FrontHero: React.FC<FrontHeroProps> = ({ data }) => {
+export default function FrontHero({ data }: FrontHeroProps) {
   return (
     <div className="layout w-full bg-white pt-10 pb-17">
       <div className="order-last grid xl:order-first xl:grid-cols-2">
@@ -107,6 +106,4 @@ const FrontHero: React.FC<FrontHeroProps> = ({ data }) => {
       </div>
     </div>
   );
-};
-
-export default FrontHero;
+}

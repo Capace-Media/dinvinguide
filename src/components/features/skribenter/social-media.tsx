@@ -12,7 +12,7 @@ interface SocialMediaProps {
   social: any;
 }
 
-const SocialMedia = ({ index, social }: SocialMediaProps) => {
+export default function SocialMedia({ index, social }: SocialMediaProps) {
   const isEven = index % 2 === 0;
 
   const FacebookIcon = isEven ? FbPrimary : FbWhite;
@@ -56,6 +56,4 @@ const SocialMedia = ({ index, social }: SocialMediaProps) => {
       )}
     </div>
   );
-};
-
-export default SocialMedia;
+}

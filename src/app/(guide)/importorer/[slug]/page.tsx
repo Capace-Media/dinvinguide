@@ -23,7 +23,9 @@ export async function generateMetadata(props: {
   });
 }
 
-const Supplier = async (props: { params: Promise<{ slug: string }> }) => {
+export default async function Supplier(props: {
+  params: Promise<{ slug: string }>;
+}) {
   const params = await props.params;
   const data = await getSupplier(params.slug);
 
@@ -169,6 +171,4 @@ const Supplier = async (props: { params: Promise<{ slug: string }> }) => {
       <Newsletter />
     </>
   );
-};
-
-export default Supplier;
+}

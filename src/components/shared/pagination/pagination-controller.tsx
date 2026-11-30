@@ -17,13 +17,13 @@ interface PaginationControllerProps {
   identifier?: string;
 }
 
-const PaginationController = ({
+export default function PaginationController({
   pageInfo,
   filter,
   uri,
   search,
   identifier,
-}: PaginationControllerProps) => {
+}: PaginationControllerProps) {
   const { endCursor, hasNextPage, hasPreviousPage, startCursor } = pageInfo;
 
   const router = useRouter();
@@ -90,6 +90,4 @@ const PaginationController = ({
       </button>
     </div>
   );
-};
-
-export default PaginationController;
+}

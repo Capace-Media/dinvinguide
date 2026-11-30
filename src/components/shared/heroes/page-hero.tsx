@@ -24,7 +24,12 @@ interface PageHeroProps {
   breadcrumbs?: ReactNode;
 }
 
-const PageHero = ({ page, links, guide, breadcrumbs }: PageHeroProps) => {
+export default function PageHero({
+  page,
+  links,
+  guide,
+  breadcrumbs,
+}: PageHeroProps) {
   return (
     <div
       className={cn(
@@ -104,6 +109,4 @@ const PageHero = ({ page, links, guide, breadcrumbs }: PageHeroProps) => {
       </div>
     </div>
   );
-};
-
-export default PageHero;
+}

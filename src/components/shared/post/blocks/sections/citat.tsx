@@ -4,7 +4,7 @@ interface CitatProps {
   content: any;
 }
 
-const Citat = ({ content }: CitatProps) => {
+export default function Citat({ content }: CitatProps) {
   if (!content?.text) {
     return null;
   }
@@ -16,6 +16,4 @@ const Citat = ({ content }: CitatProps) => {
       </blockquote>
     </section>
   );
-};
-
-export default Citat;
+}

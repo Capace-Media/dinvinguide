@@ -39,7 +39,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   });
 }
 
-const AllPages = async (props: Props) => {
+export default async function AllPages(props: Props) {
   const params = await props.params;
   const uri = params?.slug?.join("/");
 
@@ -61,6 +61,4 @@ const AllPages = async (props: Props) => {
       <PostTemplate post={data} />
     </div>
   );
-};
-
-export default AllPages;
+}

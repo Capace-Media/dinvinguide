@@ -7,7 +7,7 @@ interface RecipeHeroProps {
   promise?: any;
 }
 
-const RecipeHero = async ({ promise }: RecipeHeroProps) => {
+export default async function RecipeHero({ promise }: RecipeHeroProps) {
   const data = await promise;
 
   return (
@@ -91,6 +91,4 @@ const RecipeHero = async ({ promise }: RecipeHeroProps) => {
       </div>
     </div>
   );
-};
-
-export default RecipeHero;
+}

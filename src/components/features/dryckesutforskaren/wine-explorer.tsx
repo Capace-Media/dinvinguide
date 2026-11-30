@@ -12,7 +12,9 @@ interface WineExplorerProps {
   searchParams: RouteSearchParams;
 }
 
-const WineExplorer = async ({ searchParams }: WineExplorerProps) => {
+export default async function WineExplorer({
+  searchParams,
+}: WineExplorerProps) {
   const { after, before, first, last } = parsePaginationSearchParams(
     searchParams,
     DRINKS_PER_PAGE,
@@ -32,6 +34,4 @@ const WineExplorer = async ({ searchParams }: WineExplorerProps) => {
       {pageInfo && <WineExplorerController pageInfo={pageInfo} />}
     </div>
   );
-};
-
-export default WineExplorer;
+}

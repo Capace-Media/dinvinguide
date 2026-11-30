@@ -8,7 +8,7 @@ interface DrinkDetailsProps {
   drink: Drink;
 }
 
-const DrinkDetails = ({ drink }: DrinkDetailsProps) => {
+export default function DrinkDetails({ drink }: DrinkDetailsProps) {
   const acf = drink.acf_drinks;
   const recipe = acf?.passarTillRecept?.[0];
 
@@ -57,6 +57,4 @@ const DrinkDetails = ({ drink }: DrinkDetailsProps) => {
       )}
     </DrinkLayout>
   );
-};
-
-export default DrinkDetails;
+}

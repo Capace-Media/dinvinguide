@@ -21,7 +21,7 @@ interface StorBildProps {
   content: StorBildContent;
 }
 
-const StorBild = ({ content }: StorBildProps) => {
+export default function StorBild({ content }: StorBildProps) {
   if (!content?.img?.mediaItemUrl) {
     return null;
   }
@@ -43,6 +43,4 @@ const StorBild = ({ content }: StorBildProps) => {
       />
     </section>
   );
-};
-
-export default StorBild;
+}

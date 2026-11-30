@@ -10,7 +10,7 @@ interface DrinkTipDetailsProps {
   drinkTip: DrinkTip;
 }
 
-const DrinkTipDetails = ({ drinkTip }: DrinkTipDetailsProps) => {
+export default function DrinkTipDetails({ drinkTip }: DrinkTipDetailsProps) {
   const image = drinkTip.featuredImage?.node;
   const supplier = drinkTip.leverantorer_to_drink?.leverantorer?.[0];
   const acf = drinkTip.acf_dryckestips;
@@ -106,6 +106,4 @@ const DrinkTipDetails = ({ drinkTip }: DrinkTipDetailsProps) => {
       </DrinkLayout>
     </>
   );
-};
-
-export default DrinkTipDetails;
+}

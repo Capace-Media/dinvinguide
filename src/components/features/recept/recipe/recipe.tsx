@@ -13,13 +13,13 @@ interface RecipeProps {
   portions: AcfRecipe["antalPortioner"] | undefined;
 }
 
-const Recipe = ({
+export default function Recipe({
   process,
   stepByStep,
   ingredients,
   others,
   portions,
-}: RecipeProps) => {
+}: RecipeProps) {
   const [isInstruction, setInstruction] = useState<boolean>(false);
 
   return (
@@ -63,6 +63,4 @@ const Recipe = ({
       </div>
     </div>
   );
-};
-
-export default Recipe;
+}

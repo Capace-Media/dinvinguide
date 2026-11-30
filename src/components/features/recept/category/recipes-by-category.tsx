@@ -19,11 +19,11 @@ interface RecipesByCategoryProps {
   mainSlug?: string;
 }
 
-const RecipesByCategory = async ({
+export default async function RecipesByCategory({
   searchParams,
   params,
   mainSlug,
-}: RecipesByCategoryProps) => {
+}: RecipesByCategoryProps) {
   const {
     after,
     before,
@@ -85,6 +85,4 @@ const RecipesByCategory = async ({
       ) : null}
     </section>
   );
-};
-
-export default RecipesByCategory;
+}

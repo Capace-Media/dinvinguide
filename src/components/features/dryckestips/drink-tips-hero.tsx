@@ -8,7 +8,7 @@ interface DrinkTipsHeroProps {
   page: PageHeroContent | null;
 }
 
-const DrinkTipsHero = ({ page }: DrinkTipsHeroProps) => {
+export default function DrinkTipsHero({ page }: DrinkTipsHeroProps) {
   return (
     <div className="layout w-full bg-white py-18.25 md:pt-43">
       <div className="order-last grid gap-10 md:order-first md:grid-cols-2 lg:gap-45">
@@ -140,6 +140,4 @@ const DrinkTipsHero = ({ page }: DrinkTipsHeroProps) => {
       </div>
     </div>
   );
-};
-
-export default DrinkTipsHero;
+}

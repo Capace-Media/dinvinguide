@@ -5,7 +5,11 @@ import useWindowSize from "@/hooks/use-window-size";
 import leftImg from "../../../../public/Images/left_dl_bg.png";
 import rightImg from "../../../../public/Images/right_dl_bg.png";
 
-const DrinkListLayout = ({ children }: { children: React.ReactNode }) => {
+export default function DrinkListLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const width = useWindowSize();
   const mobileBreakpoint = 768;
   return (
@@ -41,6 +45,4 @@ const DrinkListLayout = ({ children }: { children: React.ReactNode }) => {
       )}
     </div>
   );
-};
-
-export default DrinkListLayout;
+}

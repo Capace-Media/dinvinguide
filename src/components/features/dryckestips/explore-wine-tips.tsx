@@ -13,7 +13,9 @@ interface ExploreWineTipsProps {
   searchParams: RouteSearchParams;
 }
 
-const ExploreWineTips = async ({ searchParams }: ExploreWineTipsProps) => {
+export default async function ExploreWineTips({
+  searchParams,
+}: ExploreWineTipsProps) {
   const { after, before, first, last } = parsePaginationSearchParams(
     searchParams,
     DRINK_TIPS_PER_PAGE,
@@ -96,6 +98,4 @@ const ExploreWineTips = async ({ searchParams }: ExploreWineTipsProps) => {
       ) : null}
     </div>
   );
-};
-
-export default ExploreWineTips;
+}

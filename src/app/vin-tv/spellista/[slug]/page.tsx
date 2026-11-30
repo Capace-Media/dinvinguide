@@ -10,7 +10,7 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
-const Playlist = async (props: Props) => {
+export default async function Playlist(props: Props) {
   const params = await props.params;
   const playlist = await getPlaylist(`/spellistor/${params.slug}`);
 
@@ -29,6 +29,4 @@ const Playlist = async (props: Props) => {
       <Newsletter />
     </>
   );
-};
-
-export default Playlist;
+}

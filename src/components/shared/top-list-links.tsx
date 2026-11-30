@@ -7,7 +7,7 @@ import drinks from "../../../public/Images/dryckesutforskaren.jpeg";
 import recipes from "../../../public/Images/receptutforskaren.jpeg";
 import Overlay from "@/components/shared/overlay";
 
-const TopListLinks = async () => {
+export default async function TopListLinks() {
   const topLists = await getTopLists();
   // The last two top lists are featured here; the rest live on /dryckeslistan.
   const start = Math.max(topLists.length - 2, 0);
@@ -87,6 +87,4 @@ const TopListLinks = async () => {
       </ul>
     </section>
   );
-};
-
-export default TopListLinks;
+}

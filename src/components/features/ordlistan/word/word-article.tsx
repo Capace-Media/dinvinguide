@@ -13,7 +13,7 @@ interface WordArticleProps {
   word: Word;
 }
 
-const WordArticle = ({ word }: WordArticleProps) => {
+export default function WordArticle({ word }: WordArticleProps) {
   const usage = word.GQL_Word_Content?.hurAndvandsOrdet;
   const relatedTerms = word.GQL_Word_Content?.relateradTermer;
   const usageExamples = [
@@ -108,6 +108,4 @@ const WordArticle = ({ word }: WordArticleProps) => {
       </aside>
     </article>
   );
-};
-
-export default WordArticle;
+}

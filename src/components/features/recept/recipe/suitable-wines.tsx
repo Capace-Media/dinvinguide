@@ -7,7 +7,7 @@ interface SuitableWinesProps {
   drinks: AcfRecipe["passandeDrycker"] | undefined;
 }
 
-const SuitableWines = ({ drinks }: SuitableWinesProps) => {
+export default function SuitableWines({ drinks }: SuitableWinesProps) {
   if (!drinks) {
     return null;
   }
@@ -58,6 +58,4 @@ const SuitableWines = ({ drinks }: SuitableWinesProps) => {
       </ul>
     </section>
   );
-};
-
-export default SuitableWines;
+}

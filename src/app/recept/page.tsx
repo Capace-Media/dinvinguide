@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const Recipes = async () => {
+export default async function Recipes() {
   const recipes = getRecipePage();
 
   return (
@@ -47,6 +47,4 @@ const Recipes = async () => {
       <Newsletter />
     </>
   );
-};
-
-export default Recipes;
+}

@@ -16,11 +16,11 @@ interface ChefRecipesProps {
   mainSlug?: string;
 }
 
-const ChefRecipes = async ({
+export default async function ChefRecipes({
   searchParams,
   params,
   mainSlug,
-}: ChefRecipesProps) => {
+}: ChefRecipesProps) {
   const {
     after,
     before,
@@ -71,6 +71,4 @@ const ChefRecipes = async ({
       ) : null}
     </section>
   );
-};
-
-export default ChefRecipes;
+}

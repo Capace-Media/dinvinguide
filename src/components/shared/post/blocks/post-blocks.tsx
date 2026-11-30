@@ -11,17 +11,19 @@ interface BlocksProps {
   blocks: Section[];
 }
 
-const Blocks: FC<BlocksProps> = ({ blocks }) => (
-  <>
-    {blocks?.map((section, index) => (
-      <Block
-        section={section}
-        // biome-ignore lint/suspicious/noArrayIndexKey: CMS blocks have no id and the same block type can repeat
-        key={section.fieldGroupName + index}
-      />
-    ))}
-  </>
-);
+export default function Blocks({ blocks }: BlocksProps) {
+  return (
+    <>
+      {blocks?.map((section, index) => (
+        <Block
+          section={section}
+          // biome-ignore lint/suspicious/noArrayIndexKey: CMS blocks have no id and the same block type can repeat
+          key={section.fieldGroupName + index}
+        />
+      ))}
+    </>
+  );
+}
 
 interface ComponentProps {
   content: Section;
@@ -46,5 +48,3 @@ const Block: FC<BlockProps> = memo(({ section }) => {
   );
 });
 Block.displayName = "Block"; // Add display name
-
-export default Blocks;

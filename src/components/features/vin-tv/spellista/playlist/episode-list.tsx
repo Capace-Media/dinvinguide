@@ -9,7 +9,7 @@ interface EpisodeListProps {
   billboard?: VinTvOptions | null;
 }
 
-const EpisodeList = ({ playlist, billboard }: EpisodeListProps) => {
+export default function EpisodeList({ playlist, billboard }: EpisodeListProps) {
   const [playerOpen, setPlayerOpen] = useState(false);
   const [currentEpisodeIndex, setCurrentEpisodeIndex] = useState(0);
   const episodes = playlist.episodes?.edges;
@@ -53,6 +53,4 @@ const EpisodeList = ({ playlist, billboard }: EpisodeListProps) => {
       )}
     </>
   );
-};
-
-export default EpisodeList;
+}

@@ -36,7 +36,7 @@ async function getDrinkData(slug: string) {
   return getDrink(`/drycker/${slug}`);
 }
 
-const Drink = async (props: Props) => {
+export default async function Drink(props: Props) {
   const params = await props.params;
   const drink = await getDrinkData(params.slug);
 
@@ -70,6 +70,4 @@ const Drink = async (props: Props) => {
       <TopListLinks />
     </>
   );
-};
-
-export default Drink;
+}

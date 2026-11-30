@@ -63,7 +63,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   });
 }
 
-const Articlepost = async (props: Props) => {
+export default async function Articlepost(props: Props) {
   const params = await props.params;
   const post = await getPostData(params);
 
@@ -92,6 +92,4 @@ const Articlepost = async (props: Props) => {
       <PostTemplate post={post} />
     </article>
   );
-};
-
-export default Articlepost;
+}

@@ -47,7 +47,7 @@ const hasFieldGroupName = (
 ): section is PostSection & { fieldGroupName: string } =>
   typeof section?.fieldGroupName === "string";
 
-const PostTemplate = ({ post, breadcrumbs }: PostTemplateProps) => {
+export default function PostTemplate({ post, breadcrumbs }: PostTemplateProps) {
   // Routes either pass the WPGraphQL `author { node }` edge or an already
   // flattened author; only the flattened one gets the writer breadcrumb.
   const author = !post?.author
@@ -146,6 +146,4 @@ const PostTemplate = ({ post, breadcrumbs }: PostTemplateProps) => {
       <Aside author={author} related={post?.acf_posts?.lasMer} />
     </article>
   );
-};
-
-export default PostTemplate;
+}

@@ -235,13 +235,15 @@ export default function SuppliersList() {
   );
 }
 
-const SkeletonCard = () => (
-  <div className="animate-pulse">
-    <div className="h-50 w-full rounded-t-[10px] bg-gray-300"></div>
-    <div className="h-22.25 w-full rounded-b-[10px] bg-gray-200 p-2">
-      <div className="mb-2 h-5 w-3/4 rounded-sm bg-gray-300"></div>
-      <div className="mb-1 h-3 w-full rounded-sm bg-gray-300"></div>
-      <div className="h-3 w-2/3 rounded-sm bg-gray-300"></div>
+function SkeletonCard() {
+  return (
+    <div className="animate-pulse">
+      <div className="h-50 w-full rounded-t-[10px] bg-gray-300"></div>
+      <div className="h-22.25 w-full rounded-b-[10px] bg-gray-200 p-2">
+        <div className="mb-2 h-5 w-3/4 rounded-sm bg-gray-300"></div>
+        <div className="mb-1 h-3 w-full rounded-sm bg-gray-300"></div>
+        <div className="h-3 w-2/3 rounded-sm bg-gray-300"></div>
+      </div>
     </div>
-  </div>
-);
+  );
+}

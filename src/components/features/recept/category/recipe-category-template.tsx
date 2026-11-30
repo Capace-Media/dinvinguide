@@ -17,11 +17,11 @@ interface RecipeCategoryTemplateProps {
   mainSlug?: string;
 }
 
-const RecipeCategoryTemplate = ({
+export default function RecipeCategoryTemplate({
   searchParams,
   params,
   mainSlug,
-}: RecipeCategoryTemplateProps) => {
+}: RecipeCategoryTemplateProps) {
   return (
     <>
       <div className="layout bg-white pt-10">
@@ -51,6 +51,4 @@ const RecipeCategoryTemplate = ({
       <Newsletter />
     </>
   );
-};
-
-export default RecipeCategoryTemplate;
+}

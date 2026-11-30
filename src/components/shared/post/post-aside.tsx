@@ -42,7 +42,7 @@ interface AsideProps {
   related?: readonly (RelatedPost | null)[] | null;
 }
 
-const Aside = ({ author, related }: AsideProps) => {
+export default function Aside({ author, related }: AsideProps) {
   return (
     <aside className="md:col-span-2 lg:pl-10">
       <div className="md:px-3">
@@ -125,6 +125,4 @@ const Aside = ({ author, related }: AsideProps) => {
       </div>
     </aside>
   );
-};
-
-export default Aside;
+}
