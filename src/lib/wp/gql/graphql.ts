@@ -392,56 +392,14 @@ export type PostPathsQueryVariables = Exact<{ [key: string]: never; }>;
 
 export type PostPathsQuery = { posts: { nodes: Array<{ slug: string | null, author: { node: { slug: string | null } } | null }> } | null };
 
-type SchoolPostFields_Ad_Fragment = { __typename: 'Ad', id: string, uri: string | null, slug: string | null, modifiedGmt: string | null };
-
-type SchoolPostFields_Drink_Fragment = { __typename: 'Drink', id: string, uri: string | null, slug: string | null, modifiedGmt: string | null };
-
-type SchoolPostFields_Drinktip_Fragment = { __typename: 'Drinktip', id: string, uri: string | null, slug: string | null, modifiedGmt: string | null };
-
-type SchoolPostFields_Episode_Fragment = { __typename: 'Episode', id: string, uri: string | null, slug: string | null, modifiedGmt: string | null };
-
-type SchoolPostFields_Glossary_Fragment = { __typename: 'Glossary', id: string, uri: string | null, slug: string | null, modifiedGmt: string | null };
-
-type SchoolPostFields_Grape_Fragment = { __typename: 'Grape', id: string, uri: string | null, slug: string | null, modifiedGmt: string | null };
-
-type SchoolPostFields_LeverantR_Fragment = { __typename: 'LeverantR', id: string, uri: string | null, slug: string | null, modifiedGmt: string | null };
-
-type SchoolPostFields_MediaItem_Fragment = { __typename: 'MediaItem', id: string, uri: string | null, slug: string | null, modifiedGmt: string | null };
-
-type SchoolPostFields_Page_Fragment = { __typename: 'Page', id: string, uri: string | null, slug: string | null, modifiedGmt: string | null };
-
-type SchoolPostFields_Post_Fragment = { __typename: 'Post', id: string, uri: string | null, slug: string | null, modifiedGmt: string | null };
-
-type SchoolPostFields_Recipe_Fragment = { __typename: 'Recipe', id: string, uri: string | null, slug: string | null, modifiedGmt: string | null };
-
-type SchoolPostFields_SpiritTip_Fragment = { __typename: 'SpiritTip', id: string, uri: string | null, slug: string | null, modifiedGmt: string | null };
-
-type SchoolPostFields_Toplist_Fragment = { __typename: 'Toplist', id: string, uri: string | null, slug: string | null, modifiedGmt: string | null };
-
-export type SchoolPostFieldsFragment =
-  | SchoolPostFields_Ad_Fragment
-  | SchoolPostFields_Drink_Fragment
-  | SchoolPostFields_Drinktip_Fragment
-  | SchoolPostFields_Episode_Fragment
-  | SchoolPostFields_Glossary_Fragment
-  | SchoolPostFields_Grape_Fragment
-  | SchoolPostFields_LeverantR_Fragment
-  | SchoolPostFields_MediaItem_Fragment
-  | SchoolPostFields_Page_Fragment
-  | SchoolPostFields_Post_Fragment
-  | SchoolPostFields_Recipe_Fragment
-  | SchoolPostFields_SpiritTip_Fragment
-  | SchoolPostFields_Toplist_Fragment
-;
-
 export type SchoolPostsQueryVariables = Exact<{
   id: string | number;
 }>;
 
 
 export type SchoolPostsQuery = { page: { acf_overviewPage: { sidor: Array<
-        | { __typename: 'Page', title: string | null, id: string, uri: string | null, slug: string | null, modifiedGmt: string | null, acf_posts: { ingress: string | null } | null, author: { node: { name: string | null } } | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null }
-        | { __typename: 'Post', title: string | null, id: string, uri: string | null, slug: string | null, modifiedGmt: string | null, acf_posts: { ingress: string | null } | null, author: { node: { name: string | null } } | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null }
+        | { __typename: 'Page', id: string, title: string | null, slug: string | null, uri: string | null, modifiedGmt: string | null, acf_posts: { ingress: string | null } | null, author: { node: { name: string | null } } | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null }
+        | { __typename: 'Post', uri: string | null, id: string, title: string | null, slug: string | null, modifiedGmt: string | null, acf_posts: { ingress: string | null } | null, author: { node: { name: string | null, slug: string | null } } | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null }
        | null> | null } | null } | null };
 
 export type RecipeFieldsFragment = { title: string | null, featuredImage: { node: { title: string | null, altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null, acf_recipe: { desc: string | null, processen: string | null, recipeAverageRating: number | null, recipeRatingCount: number | null, ingredienserOvrigt: string | null, antalPortioner: string | null, receptdelar: Array<{ rubrik: string | null, ingredienser: Array<{ antal: number | null, namn: string | null, enhet: { name: string | null } | null } | null> | null } | null> | null, beskrivningStegForSteg: Array<{ instruktion: string | null } | null> | null, skrivetAv: Array<{ slug: string | null, name: string | null, id: string } | null> | null, recepieCategories: Array<{ id: string, slug: string | null, uri: string | null, name: string | null } | null> | null, kok: Array<{ name: string | null, slug: string | null, id: string } | null> | null, passandeDrycker: Array<{ id: string, slug: string | null, title: string | null, acf_drinks: { dryckestyper: { name: string | null } | null, forpackningar: { name: string | null } | null } | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null } | null> | null, time: { cookingTime: number | null, prepTime: number | null } | null, bilder: Array<{ kortBeskrivning: string | null, img: { id: string, altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null } | null> | null, nutritions: { energKcal: string | null, fett: string | null, fieldGroupName: string | null, kolhydrater: string | null, protein: string | null } | null } | null };
@@ -1530,15 +1488,6 @@ fragment PostBodyFields on Post {
     }
   }
 }`, {"fragmentName":"PreviewPostFields"}) as unknown as TypedDocumentString<PreviewPostFieldsFragment, unknown>;
-export const SchoolPostFieldsFragmentDoc = new TypedDocumentString(`
-    fragment SchoolPostFields on ContentNode {
-  __typename
-  id
-  uri
-  slug
-  modifiedGmt
-}
-    `, {"fragmentName":"SchoolPostFields"}) as unknown as TypedDocumentString<SchoolPostFieldsFragment, unknown>;
 export const RecipeFieldsFragmentDoc = new TypedDocumentString(`
     fragment RecipeFields on Recipe {
   title
@@ -3741,26 +3690,17 @@ export const SchoolPostsDocument = new TypedDocumentString(`
   page(id: $id, idType: URI) {
     acf_overviewPage {
       sidor {
+        __typename
         ... on Post {
-          ...SchoolPostFields
-          title
-          acf_posts {
-            ingress
-          }
-          author {
-            node {
-              name
-            }
-          }
-          featuredImage {
-            node {
-              ...ImageFields
-            }
-          }
+          ...PostCardFields
+          uri
         }
         ... on Page {
-          ...SchoolPostFields
+          id
           title
+          slug
+          uri
+          modifiedGmt: dateGmt
           acf_posts {
             ingress
           }
@@ -3787,12 +3727,25 @@ export const SchoolPostsDocument = new TypedDocumentString(`
     height
   }
 }
-fragment SchoolPostFields on ContentNode {
-  __typename
+fragment PostCardFields on Post {
   id
-  uri
+  title
   slug
-  modifiedGmt
+  modifiedGmt: dateGmt
+  acf_posts {
+    ingress
+  }
+  author {
+    node {
+      name
+      slug
+    }
+  }
+  featuredImage {
+    node {
+      ...ImageFields
+    }
+  }
 }`) as unknown as TypedDocumentString<SchoolPostsQuery, SchoolPostsQueryVariables>;
 export const RecipeDocument = new TypedDocumentString(`
     query Recipe($id: ID!) {

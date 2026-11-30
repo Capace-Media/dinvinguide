@@ -36,8 +36,13 @@ export function PostCardSkeleton() {
   );
 }
 
-// Pages linked from "läs mer" have no author slug, so they link by `uri`.
-type PostCardPost = PostCardFieldsFragment & { uri?: string | null };
+// Pages (from "läs mer" and Vinskolan) have no author slug, so they link by `uri`.
+export type PostCardPost = Omit<PostCardFieldsFragment, "author"> & {
+  uri?: string | null;
+  author?: {
+    node: { name?: string | null; slug?: string | null };
+  } | null;
+};
 
 export default function PostCard({ post }: { post: PostCardPost }) {
   const image = post.featuredImage?.node;

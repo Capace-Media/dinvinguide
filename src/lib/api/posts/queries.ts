@@ -274,41 +274,22 @@ export const PostPathsQuery = graphql(`
   }
 `);
 
-export const SchoolPostFieldsFragment = graphql(`
-  fragment SchoolPostFields on ContentNode {
-    __typename
-    id
-    uri
-    slug
-    modifiedGmt
-  }
-`);
-
 export const SchoolPostsQuery = graphql(`
   query SchoolPosts($id: ID!) {
     page(id: $id, idType: URI) {
       acf_overviewPage {
         sidor {
+          __typename
           ... on Post {
-            ...SchoolPostFields
-            title
-            acf_posts {
-              ingress
-            }
-            author {
-              node {
-                name
-              }
-            }
-            featuredImage {
-              node {
-                ...ImageFields
-              }
-            }
+            ...PostCardFields
+            uri
           }
           ... on Page {
-            ...SchoolPostFields
+            id
             title
+            slug
+            uri
+            modifiedGmt: dateGmt
             acf_posts {
               ingress
             }
