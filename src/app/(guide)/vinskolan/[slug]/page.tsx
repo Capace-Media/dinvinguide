@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import Newsletter from "@/components/shared/newsletter/newsletter";
 import { BannerSkeleton } from "@/components/shared/ads/banner";
 import AdTop from "@/components/shared/ads/default/top";
-import Posts from "@/components/shared/pagination/post-list";
+import PostCard from "@/components/shared/post/post-card";
 import PageHero from "@/components/shared/heroes/page-hero";
 import { guideLinks } from "@/components/shared/heroes/guide-links";
 import { getPage } from "@/lib/api/pages/get-pages";
@@ -38,7 +38,15 @@ const WineSchool = async (props: Props) => {
       <Suspense fallback={<BannerSkeleton />}>
         <AdTop />
       </Suspense>
-      {posts.length > 0 ? <Posts posts={posts} /> : null}
+      {posts.length > 0 ? (
+        <div className="layout contain bg-white">
+          <ul className="grid gap-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {posts.map((post) => (
+              <PostCard key={post.id} post={post} />
+            ))}
+          </ul>
+        </div>
+      ) : null}
       <Newsletter />
     </>
   );
