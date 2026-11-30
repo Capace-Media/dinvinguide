@@ -4,7 +4,6 @@ import Link from "next/link";
 import { ArrowRight, DvLogoWhiteMini } from "@/components/icons";
 
 import { Badge } from "@/components/ui/badge";
-import Overlay from "@/components/shared/overlay";
 import PrettyDate from "@/lib/utils/pretty-date";
 import { Skeleton } from "@/components/ui/skeleton";
 import { buttonVariants } from "@/components/ui/button";
@@ -130,7 +129,7 @@ export default function PostCard({ post }: { post: PostCardPost }) {
             </Badge>
           )}
 
-          <CardHeader className="relative order-1 h-45 overflow-hidden p-0">
+          <CardHeader className="scrim order-1 h-45 overflow-hidden scrim-t p-0 scrim-light">
             {image?.mediaItemUrl ? (
               <Image
                 src={image.mediaItemUrl}
@@ -150,7 +149,6 @@ export default function PostCard({ post }: { post: PostCardPost }) {
                 <DvLogoWhiteMini className="opacity-30" />
               </div>
             )}
-            <Overlay direction="t" weight="light" />
           </CardHeader>
         </Card>
       </article>

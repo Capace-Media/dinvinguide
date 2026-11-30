@@ -5,7 +5,6 @@ import TopListCategory from "./top-list-category";
 
 import drinks from "../../../public/Images/dryckesutforskaren.jpeg";
 import recipes from "../../../public/Images/receptutforskaren.jpeg";
-import Overlay from "@/components/shared/overlay";
 
 export default async function TopListLinks() {
   const topLists = await getTopLists();
@@ -25,8 +24,7 @@ export default async function TopListLinks() {
         <li className="">
           <Link href={`/dryckesutforskaren`} className="group lg:relative">
             <div className="hidden lg:absolute lg:z-10 lg:block lg:h-full lg:w-full lg:cursor-pointer lg:bg-[#e1e5d458] lg:opacity-0 lg:duration-300 lg:ease-in-out lg:group-hover:opacity-100"></div>
-            <div className={`relative h-[223.54px] w-full lg:h-[312.84px]`}>
-              <Overlay direction="b" />
+            <div className="scrim h-[223.54px] w-full scrim-b scrim-dark lg:h-[312.84px]">
               <Image
                 unoptimized
                 src={drinks}
@@ -56,8 +54,7 @@ export default async function TopListLinks() {
         <li className="">
           <Link href={`/recept`} className="group lg:relative">
             <div className="hidden lg:absolute lg:z-10 lg:block lg:h-full lg:w-full lg:cursor-pointer lg:bg-[#e1e5d458] lg:opacity-0 lg:duration-300 lg:ease-in-out lg:group-hover:opacity-100"></div>
-            <div className={`relative h-[223.54px] w-full lg:h-[312.84px]`}>
-              <Overlay direction="b" />
+            <div className="scrim h-[223.54px] w-full scrim-b scrim-dark lg:h-[312.84px]">
               <Image
                 unoptimized
                 src={recipes}

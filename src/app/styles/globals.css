@@ -100,6 +100,56 @@ section {
     margin-top: 0.1em;
   }
 }
+
+/*
+ * Dark gradient over an image so text and badges stay readable.
+ * Combine: `scrim scrim-<direction> scrim-<weight>`, e.g. `scrim scrim-t scrim-light`.
+ * It is a pseudo-element, so it adds no DOM node and never intercepts clicks.
+ */
+@utility scrim {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+}
+
+@utility scrim-t {
+  &::after {
+    background-image: linear-gradient(
+      to top,
+      var(--scrim-from),
+      var(--scrim-via),
+      var(--scrim-to)
+    );
+  }
+}
+
+@utility scrim-b {
+  &::after {
+    background-image: linear-gradient(
+      to bottom,
+      var(--scrim-from),
+      var(--scrim-via),
+      var(--scrim-to)
+    );
+  }
+}
+
+@utility scrim-light {
+  --scrim-from: rgb(0 0 0 / 0.05);
+  --scrim-via: rgb(0 0 0 / 0.25);
+  --scrim-to: rgb(0 0 0 / 0.45);
+}
+
+@utility scrim-dark {
+  --scrim-from: rgb(0 0 0 / 0.1);
+  --scrim-via: rgb(0 0 0 / 0.4);
+  --scrim-to: rgb(0 0 0 / 0.6);
+}
 @layer base {
   h1,
   h2,
