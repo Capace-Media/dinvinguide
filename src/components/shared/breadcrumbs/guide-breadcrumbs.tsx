@@ -36,11 +36,16 @@ export default function GuideBreadcrumbs({
             {index > 0 && <BreadcrumbSeparator />}
             <BreadcrumbItem>
               {index < crumbs.length - 1 ? (
-                <BreadcrumbLink render={<Link href={crumb.path} />}>
+                <BreadcrumbLink
+                  className="text-brand-secondary hover:text-brand-secondary hover:underline"
+                  render={<Link href={crumb.path} />}
+                >
                   {crumb.name}
                 </BreadcrumbLink>
               ) : (
-                <BreadcrumbPage>{crumb.name}</BreadcrumbPage>
+                <BreadcrumbPage className="text-brand-dark">
+                  {crumb.name}
+                </BreadcrumbPage>
               )}
             </BreadcrumbItem>
           </Fragment>

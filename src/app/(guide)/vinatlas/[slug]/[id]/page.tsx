@@ -19,24 +19,27 @@ const SingleWineAtlasId = async (props: SingleWineAtlasIdProps) => {
   const region = data?.parent?.node;
 
   return (
-    <>
-      <GuideBreadcrumbs
-        crumbs={guideTrail(
-          "vinatlas",
-          {
-            name: region?.title ?? params.slug,
-            path: `/vinatlas/${params.slug}`,
-          },
-          {
-            name: data?.title ?? params.id,
-            path: `/vinatlas/${params.slug}/${params.id}`,
-          },
-        )}
+    <article className="layout bg-white">
+      <PostTemplate
+        post={data}
+        breadcrumbs={
+          <GuideBreadcrumbs
+            bare
+            crumbs={guideTrail(
+              "vinatlas",
+              {
+                name: region?.title ?? params.slug,
+                path: `/vinatlas/${params.slug}`,
+              },
+              {
+                name: data?.title ?? params.id,
+                path: `/vinatlas/${params.slug}/${params.id}`,
+              },
+            )}
+          />
+        }
       />
-      <article className="layout bg-white">
-        <PostTemplate post={data} />
-      </article>
-    </>
+    </article>
   );
 };
 

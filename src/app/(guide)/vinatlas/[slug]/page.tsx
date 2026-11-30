@@ -18,26 +18,29 @@ const SingleWineAtlas = async (props: Props) => {
   const data = await getWineAtlasPage(`/vinguide/vinatlas/${params.slug}`);
   if (!data) notFound();
   return (
-    <>
-      <GuideBreadcrumbs
-        crumbs={guideTrail("vinatlas", {
-          name: data.title ?? params.slug,
-          path: `/vinatlas/${params.slug}`,
-        })}
-      />
-      <article className="layout bg-white">
-        <PostTemplate post={data} />
-
-        <div>
-          <MorePosts
-            params={params}
-            searchParams={searchParams}
-            pageId={data.id}
-            title={data.title ?? ""}
+    <article className="layout bg-white">
+      <PostTemplate
+        post={data}
+        breadcrumbs={
+          <GuideBreadcrumbs
+            bare
+            crumbs={guideTrail("vinatlas", {
+              name: data.title ?? params.slug,
+              path: `/vinatlas/${params.slug}`,
+            })}
           />
-        </div>
-      </article>
-    </>
+        }
+      />
+
+      <div>
+        <MorePosts
+          params={params}
+          searchParams={searchParams}
+          pageId={data.id}
+          title={data.title ?? ""}
+        />
+      </div>
+    </article>
   );
 };
 
