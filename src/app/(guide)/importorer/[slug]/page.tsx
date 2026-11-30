@@ -1,3 +1,5 @@
+import GuideBreadcrumbs from "@/components/shared/breadcrumbs/guide-breadcrumbs";
+import { guideTrail } from "@/lib/utils/seo/schema/build-breadcrumb-schema";
 import Newsletter from "@/components/shared/newsletter/newsletter";
 import PageHero from "@/components/shared/heroes/page-hero";
 import { getSupplier } from "@/lib/api/suppliers/get-suppliers";
@@ -16,6 +18,12 @@ const Supplier = async (props: { params: Promise<{ slug: string }> }) => {
 
   return (
     <>
+      <GuideBreadcrumbs
+        crumbs={guideTrail("importorer", {
+          name: data.title ?? params.slug,
+          path: `/importorer/${params.slug}`,
+        })}
+      />
       <PageHero page={data} />
       <article className="layout bg-white">
         <div className="py-10 lg:grid lg:grid-cols-2">

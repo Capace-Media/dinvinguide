@@ -9,7 +9,7 @@ import { notFound } from "next/navigation";
 import type { Metadata, ResolvingMetadata } from "next";
 
 import ExploreGuides from "@/components/shared/explore-guides";
-import type { MetaInfo } from "../../../../types/MetaInfoTypes";
+import type { MetaInfo } from "../../../../../types/MetaInfoTypes";
 import WordArticle from "@/components/features/ordlistan/word/word-article";
 
 type Props = {

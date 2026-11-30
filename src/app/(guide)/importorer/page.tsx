@@ -1,9 +1,11 @@
+import GuideBreadcrumbs from "@/components/shared/breadcrumbs/guide-breadcrumbs";
+import { guideTrail } from "@/lib/utils/seo/schema/build-breadcrumb-schema";
 import { dynamicSeo } from "@/lib/utils/seo/dynamic-seo";
 import PageHero from "@/components/shared/heroes/page-hero";
 import { getPage } from "@/lib/api/pages/get-pages";
 import type { Metadata, ResolvingMetadata } from "next";
 
-import type { MetaInfo } from "../../../types/MetaInfoTypes";
+import type { MetaInfo } from "../../../../types/MetaInfoTypes";
 
 import {
   dehydrate,
@@ -16,7 +18,7 @@ import AdMid from "@/components/shared/ads/default/mid";
 import AdBottom from "@/components/shared/ads/default/bottom";
 import { Suspense } from "react";
 import Newsletter from "@/components/shared/newsletter/newsletter";
-import { getSuppliers } from "../actions/suppliers";
+import { getSuppliers } from "@/app/actions/suppliers";
 import SuppliersList from "@/components/features/importorer/suppliers-list";
 
 type Props = {
@@ -66,6 +68,7 @@ export default async function ProducenterPage() {
   });
   return (
     <>
+      <GuideBreadcrumbs crumbs={guideTrail("importorer")} />
       <PageHero page={data} />
       <Suspense fallback={<BannerSkeleton />}>
         <AdTop />

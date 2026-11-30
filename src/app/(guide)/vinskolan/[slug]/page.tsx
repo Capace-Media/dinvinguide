@@ -1,3 +1,5 @@
+import GuideBreadcrumbs from "@/components/shared/breadcrumbs/guide-breadcrumbs";
+import { guideTrail } from "@/lib/utils/seo/schema/build-breadcrumb-schema";
 import { Suspense } from "react";
 import Newsletter from "@/components/shared/newsletter/newsletter";
 import { BannerSkeleton } from "@/components/shared/ads/banner";
@@ -26,6 +28,12 @@ const WineSchool = async (props: Props) => {
 
   return (
     <>
+      <GuideBreadcrumbs
+        crumbs={guideTrail("vinskolan", {
+          name: page?.title ?? slug,
+          path: `/vinskolan/${slug}`,
+        })}
+      />
       <PageHero page={page} links={guideLinks} guide="Vinskolan" />
       <Suspense fallback={<BannerSkeleton />}>
         <AdTop />

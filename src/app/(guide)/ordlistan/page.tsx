@@ -1,8 +1,10 @@
+import GuideBreadcrumbs from "@/components/shared/breadcrumbs/guide-breadcrumbs";
+import { guideTrail } from "@/lib/utils/seo/schema/build-breadcrumb-schema";
 import { dynamicSeo } from "@/lib/utils/seo/dynamic-seo";
 import { getPage } from "@/lib/api/pages/get-pages";
 import type { Metadata, ResolvingMetadata } from "next";
 
-import type { MetaInfo } from "../../../types/MetaInfoTypes";
+import type { MetaInfo } from "../../../../types/MetaInfoTypes";
 import Newsletter from "@/components/shared/newsletter/newsletter";
 import { BannerSkeleton } from "@/components/shared/ads/banner";
 import AdTop from "@/components/shared/ads/default/top";
@@ -52,6 +54,7 @@ const Words = async (props: Props) => {
 
   return (
     <>
+      <GuideBreadcrumbs crumbs={guideTrail("ordlistan")} />
       <PageHero page={page} links={guides} guide="Våra guider" />
       <Suspense fallback={<BannerSkeleton />}>
         <AdTop />

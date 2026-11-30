@@ -238,7 +238,10 @@ export type WineAtlasPageQueryVariables = Exact<{
 }>;
 
 
-export type WineAtlasPageQuery = { page: { title: string | null, content: string | null, id: string, uri: string | null, slug: string | null, modifiedGmt: string | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null, author: { node: { username: string | null, nicename: string | null, slug: string | null, name: string | null, description: string | null, acf_user: { email: string | null, facebook: string | null, instagram: string | null, kortBeskrivning: string | null, bild: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null } | null } } | null, acf_overviewPage: { ingress: string | null } | null, acf_posts: { sektioner: Array<
+export type WineAtlasPageQuery = { page: { title: string | null, content: string | null, id: string, uri: string | null, slug: string | null, modifiedGmt: string | null, parent: { node:
+        | { title: string | null }
+        | Record<PropertyKey, never>
+       } | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null, author: { node: { username: string | null, nicename: string | null, slug: string | null, name: string | null, description: string | null, acf_user: { email: string | null, facebook: string | null, instagram: string | null, kortBeskrivning: string | null, bild: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null } | null } } | null, acf_overviewPage: { ingress: string | null } | null, acf_posts: { sektioner: Array<
         | { text: string | null, fieldGroupName: string | null }
         | { fieldGroupName: string | null, text: string | null }
         | { fieldGroupName: string | null, extraPuff: Array<
@@ -2984,6 +2987,13 @@ export const WineAtlasPageDocument = new TypedDocumentString(`
     query WineAtlasPage($id: ID!) {
   page(id: $id, idType: URI) {
     title
+    parent {
+      node {
+        ... on Page {
+          title
+        }
+      }
+    }
     content
     id
     uri

@@ -1,3 +1,5 @@
+import GuideBreadcrumbs from "@/components/shared/breadcrumbs/guide-breadcrumbs";
+import { guideTrail } from "@/lib/utils/seo/schema/build-breadcrumb-schema";
 import { Suspense } from "react";
 import Newsletter from "@/components/shared/newsletter/newsletter";
 import { BannerSkeleton } from "@/components/shared/ads/banner";
@@ -8,21 +10,21 @@ import PageHero from "@/components/shared/heroes/page-hero";
 import { guideLinks } from "@/components/shared/heroes/guide-links";
 import GuideListing from "@/components/features/guides/guide-listing";
 import { getPage } from "@/lib/api/pages/get-pages";
-
-const WineSchools = async () => {
-  const page = await getPage("/skolor");
+const WineAtlases = async () => {
+  const page = await getPage("/vinguide/vinatlas");
 
   return (
     <>
-      <PageHero page={page} links={guideLinks} guide="Alla Guider" />
+      <GuideBreadcrumbs crumbs={guideTrail("vinatlas")} />
+      <PageHero page={page} links={guideLinks} />
       <Suspense fallback={<BannerSkeleton />}>
         <AdTop />
       </Suspense>
       <GuideListing
-        guide="school"
+        guide="atlas"
         title="Skolor hos DinVinguide"
-        uri="/vinskolan"
-        idString="wineSchool"
+        uri="/vinatlas"
+        idString="wineAtlas"
       />
       <Suspense fallback={<BannerSkeleton />}>
         <AdMid />
@@ -35,4 +37,4 @@ const WineSchools = async () => {
   );
 };
 
-export default WineSchools;
+export default WineAtlases;

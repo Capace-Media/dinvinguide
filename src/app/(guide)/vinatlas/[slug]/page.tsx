@@ -1,3 +1,5 @@
+import GuideBreadcrumbs from "@/components/shared/breadcrumbs/guide-breadcrumbs";
+import { guideTrail } from "@/lib/utils/seo/schema/build-breadcrumb-schema";
 import PostTemplate from "@/components/shared/post/post-template";
 import { getWineAtlasPage } from "@/lib/api/pages/get-pages";
 import { notFound } from "next/navigation";
@@ -16,18 +18,26 @@ const SingleWineAtlas = async (props: Props) => {
   const data = await getWineAtlasPage(`/vinguide/vinatlas/${params.slug}`);
   if (!data) notFound();
   return (
-    <article className="layout bg-white">
-      <PostTemplate post={data} />
+    <>
+      <GuideBreadcrumbs
+        crumbs={guideTrail("vinatlas", {
+          name: data.title ?? params.slug,
+          path: `/vinatlas/${params.slug}`,
+        })}
+      />
+      <article className="layout bg-white">
+        <PostTemplate post={data} />
 
-      <div>
-        <MorePosts
-          params={params}
-          searchParams={searchParams}
-          pageId={data.id}
-          title={data.title ?? ""}
-        />
-      </div>
-    </article>
+        <div>
+          <MorePosts
+            params={params}
+            searchParams={searchParams}
+            pageId={data.id}
+            title={data.title ?? ""}
+          />
+        </div>
+      </article>
+    </>
   );
 };
 
