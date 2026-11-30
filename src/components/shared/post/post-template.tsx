@@ -4,6 +4,7 @@ import handleParse from "@/lib/utils/handle-parse";
 import PrettyDate from "@/lib/utils/pretty-date";
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import Blocks from "@/components/shared/post/blocks/post-blocks";
 import Aside, { type PostAuthor, type RelatedPost } from "./post-aside";
 
@@ -34,6 +35,8 @@ interface AuthorEdge {
 
 interface PostTemplateProps {
   post: PostTemplatePost | null;
+  // Shown above the title when the post has no writer trail of its own.
+  breadcrumbs?: ReactNode;
 }
 
 const isAuthorEdge = (author: PostAuthor | AuthorEdge): author is AuthorEdge =>
@@ -44,7 +47,7 @@ const hasFieldGroupName = (
 ): section is PostSection & { fieldGroupName: string } =>
   typeof section?.fieldGroupName === "string";
 
-const PostTemplate = ({ post }: PostTemplateProps) => {
+const PostTemplate = ({ post, breadcrumbs }: PostTemplateProps) => {
   // Routes either pass the WPGraphQL `author { node }` edge or an already
   // flattened author; only the flattened one gets the writer breadcrumb.
   const author = !post?.author
@@ -94,41 +97,9 @@ const PostTemplate = ({ post }: PostTemplateProps) => {
                 <p className="line-clamp-1 text-brand-dark">{post?.title}</p>
               </li>
             </ul>
-          ) : post?.uri?.includes("/vinatlas/") ? (
-            <ul className="flex gap-2 text-[14px] text-brand-secondary">
-              <li>
-                <Link
-                  className="text-brand-secondary lg:hover:underline"
-                  href="/"
-                >
-                  Hem
-                </Link>
-              </li>
-              {" / "}
-              <li>
-                <Link
-                  className="text-brand-secondary lg:hover:underline"
-                  href={`/guide`}
-                >
-                  Guide
-                </Link>
-              </li>
-              {" / "}
-              <li>
-                <Link
-                  className="text-brand-secondary lg:hover:underline"
-                  href="/vinatlas"
-                >
-                  Vinatlas
-                </Link>
-              </li>
-              {" / "}
-
-              <li>
-                <p className="text-brand-dark">{post?.title}</p>
-              </li>
-            </ul>
-          ) : null}
+          ) : (
+            breadcrumbs
+          )}
           <time
             className="text-[14px]"
             dateTime={post?.modifiedGmt ?? undefined}

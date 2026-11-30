@@ -1,3 +1,5 @@
+import GuideBreadcrumbs from "@/components/shared/breadcrumbs/guide-breadcrumbs";
+import { guideTrail } from "@/lib/utils/seo/schema/build-breadcrumb-schema";
 import type { getWord } from "@/lib/api/words/get-words";
 import handleParse from "@/lib/utils/handle-parse";
 import { isPresent } from "@/lib/utils/is-present";
@@ -26,27 +28,13 @@ const WordArticle = ({ word }: WordArticleProps) => {
       <div className="lg:col-span-3">
         <div className="flex justify-between">
           {word.slug && (
-            <ul className="flex gap-2 text-[14px] text-brand-secondary">
-              <li>
-                <Link
-                  className="text-brand-secondary lg:hover:underline"
-                  href="/"
-                >
-                  Hem
-                </Link>
-              </li>
-              {" / "}
-              <li>
-                <Link
-                  className="text-brand-secondary lg:hover:underline"
-                  href="/ordlistan"
-                >
-                  Ordlistan
-                </Link>
-              </li>
-              {" / "}
-              <li className="text-brand-dark">{word.title}</li>
-            </ul>
+            <GuideBreadcrumbs
+              bare
+              crumbs={guideTrail("ordlistan", {
+                name: word.title ?? word.slug,
+                path: `/ordlistan/${word.slug}`,
+              })}
+            />
           )}
           <time
             className="text-[14px]"

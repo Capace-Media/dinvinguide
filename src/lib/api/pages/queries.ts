@@ -228,6 +228,13 @@ export const WineAtlasPageQuery = graphql(`
   query WineAtlasPage($id: ID!) {
     page(id: $id, idType: URI) {
       title
+      parent {
+        node {
+          ... on Page {
+            title
+          }
+        }
+      }
       content
       id
       uri
