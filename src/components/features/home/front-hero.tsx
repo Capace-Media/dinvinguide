@@ -15,7 +15,7 @@ interface FrontHeroProps {
 
 const FrontHero: React.FC<FrontHeroProps> = ({ data }) => {
   return (
-    <div className="layout w-full bg-white py-17">
+    <div className="layout w-full bg-white pt-10 pb-17">
       <div className="order-last grid xl:order-first xl:grid-cols-2">
         <div className="flex min-h-115.25 flex-col justify-between">
           <div className="flex max-w-150 flex-col gap-6">

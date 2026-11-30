@@ -24,7 +24,7 @@ const RecipeCategoryTemplate = ({
 }: RecipeCategoryTemplateProps) => {
   return (
     <>
-      <div className="layout bg-white pt-28">
+      <div className="layout bg-white pt-10">
         <Line />
       </div>
       <Suspense fallback={<BannerSkeleton />}>

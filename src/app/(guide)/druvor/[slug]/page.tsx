@@ -40,13 +40,19 @@ const Grapes = async (props: Props) => {
 
   return (
     <>
-      <GuideBreadcrumbs
-        crumbs={guideTrail("druvor", {
-          name: grape.title ?? params.slug,
-          path: `/druvor/${params.slug}`,
-        })}
+      <PageHero
+        breadcrumbs={
+          <GuideBreadcrumbs
+            crumbs={guideTrail("druvor", {
+              name: grape.title ?? params.slug,
+              path: `/druvor/${params.slug}`,
+            })}
+          />
+        }
+        page={grape}
+        links={guideLinks}
+        guide="Druvguiden"
       />
-      <PageHero page={grape} links={guideLinks} guide="Druvguiden" />
       <article className="layout bg-white py-10 lg:grid lg:grid-cols-2">
         <div>{handleParse(grape.acf_grape?.text ?? "")}</div>
         <div></div>

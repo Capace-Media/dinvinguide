@@ -11,7 +11,7 @@ const RecipeHero = async ({ promise }: RecipeHeroProps) => {
   const data = await promise;
 
   return (
-    <div className="layout w-full bg-white py-17">
+    <div className="layout w-full bg-white pt-10 pb-17">
       <div className="order-last grid gap-10 md:order-first md:grid-cols-2 lg:gap-45">
         <div className="flex min-h-115.25 flex-col justify-between">
           <div className="flex flex-col gap-6">

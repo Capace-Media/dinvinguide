@@ -44,7 +44,7 @@ const Articles = async () => {
 
   return (
     <>
-      <div className="layout bg-white pt-20">
+      <div className="layout bg-white pt-10">
         <Line />
       </div>
       <Suspense fallback={<BannerSkeleton />}>

@@ -39,8 +39,12 @@ const Words = async (props: Props) => {
 
   return (
     <>
-      <GuideBreadcrumbs crumbs={guideTrail("ordlistan")} />
-      <PageHero page={page} links={guides} guide="Våra guider" />
+      <PageHero
+        breadcrumbs={<GuideBreadcrumbs crumbs={guideTrail("ordlistan")} />}
+        page={page}
+        links={guides}
+        guide="Våra guider"
+      />
       <Suspense fallback={<BannerSkeleton />}>
         <AdTop />
       </Suspense>

@@ -33,13 +33,17 @@ const Supplier = async (props: { params: Promise<{ slug: string }> }) => {
 
   return (
     <>
-      <GuideBreadcrumbs
-        crumbs={guideTrail("importorer", {
-          name: data.title ?? params.slug,
-          path: `/importorer/${params.slug}`,
-        })}
+      <PageHero
+        breadcrumbs={
+          <GuideBreadcrumbs
+            crumbs={guideTrail("importorer", {
+              name: data.title ?? params.slug,
+              path: `/importorer/${params.slug}`,
+            })}
+          />
+        }
+        page={data}
       />
-      <PageHero page={data} />
       <article className="layout bg-white">
         <div className="py-10 lg:grid lg:grid-cols-2">
           {handleParse(data?.content || "")}

@@ -27,8 +27,11 @@ const WineAtlases = async () => {
 
   return (
     <>
-      <GuideBreadcrumbs crumbs={guideTrail("vinatlas")} />
-      <PageHero page={page} links={guideLinks} />
+      <PageHero
+        breadcrumbs={<GuideBreadcrumbs crumbs={guideTrail("vinatlas")} />}
+        page={page}
+        links={guideLinks}
+      />
       <Suspense fallback={<BannerSkeleton />}>
         <AdTop />
       </Suspense>

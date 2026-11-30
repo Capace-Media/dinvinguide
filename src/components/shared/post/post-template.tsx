@@ -60,7 +60,7 @@ const PostTemplate = ({ post, breadcrumbs }: PostTemplateProps) => {
   const sections = post?.acf_posts?.sektioner?.filter(hasFieldGroupName);
 
   return (
-    <article className="gap-10 pt-30 lg:grid lg:grid-cols-5">
+    <article className="gap-10 pt-10 lg:grid lg:grid-cols-5">
       <Line />
       <div className="lg:col-span-3">
         <div className="flex flex-col justify-between gap-4 lg:flex-row">

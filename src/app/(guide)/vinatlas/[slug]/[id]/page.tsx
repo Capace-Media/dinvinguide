@@ -39,7 +39,6 @@ const SingleWineAtlasId = async (props: SingleWineAtlasIdProps) => {
         post={data}
         breadcrumbs={
           <GuideBreadcrumbs
-            bare
             crumbs={guideTrail(
               "vinatlas",
               {

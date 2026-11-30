@@ -1,6 +1,8 @@
 import handleParse from "@/lib/utils/handle-parse";
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 import type { GuideLink } from "./guide-links";
 
 export interface PageHeroContent {
@@ -17,11 +19,20 @@ interface PageHeroProps {
   page?: PageHeroContent | null;
   links?: readonly GuideLink[];
   guide?: string;
+  // A breadcrumb trail above the heading. It takes the place of the top
+  // spacing, so the heading does not sit further down on pages that have one.
+  breadcrumbs?: ReactNode;
 }
 
-const PageHero = ({ page, links, guide }: PageHeroProps) => {
+const PageHero = ({ page, links, guide, breadcrumbs }: PageHeroProps) => {
   return (
-    <div className="layout w-full bg-white py-17">
+    <div
+      className={cn(
+        "layout w-full bg-white pb-17",
+        breadcrumbs ? "pt-4" : "pt-10",
+      )}
+    >
+      {breadcrumbs && <div className="pb-6">{breadcrumbs}</div>}
       <div className="order-last grid gap-10 md:order-first md:grid-cols-2 lg:gap-45">
         <div className="flex flex-col justify-between gap-2 lg:min-h-115.25">
           <div className="flex flex-col gap-3">

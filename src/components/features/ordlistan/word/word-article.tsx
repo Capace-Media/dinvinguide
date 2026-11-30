@@ -23,13 +23,12 @@ const WordArticle = ({ word }: WordArticleProps) => {
   ];
 
   return (
-    <article className="layout gap-10 bg-white pt-30 lg:grid lg:grid-cols-5">
+    <article className="layout gap-10 bg-white pt-10 lg:grid lg:grid-cols-5">
       <div className="h-7.5 w-full bg-brand-beige lg:col-span-5"></div>
       <div className="lg:col-span-3">
         <div className="flex justify-between">
           {word.slug && (
             <GuideBreadcrumbs
-              bare
               crumbs={guideTrail("ordlistan", {
                 name: word.title ?? word.slug,
                 path: `/ordlistan/${word.slug}`,

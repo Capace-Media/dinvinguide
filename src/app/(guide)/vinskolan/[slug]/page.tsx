@@ -41,13 +41,19 @@ const WineSchool = async (props: Props) => {
 
   return (
     <>
-      <GuideBreadcrumbs
-        crumbs={guideTrail("vinskolan", {
-          name: page?.title ?? slug,
-          path: `/vinskolan/${slug}`,
-        })}
+      <PageHero
+        breadcrumbs={
+          <GuideBreadcrumbs
+            crumbs={guideTrail("vinskolan", {
+              name: page?.title ?? slug,
+              path: `/vinskolan/${slug}`,
+            })}
+          />
+        }
+        page={page}
+        links={guideLinks}
+        guide="Vinskolan"
       />
-      <PageHero page={page} links={guideLinks} guide="Vinskolan" />
       <Suspense fallback={<BannerSkeleton />}>
         <AdTop />
       </Suspense>

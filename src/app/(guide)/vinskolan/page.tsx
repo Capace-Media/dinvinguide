@@ -28,8 +28,12 @@ const WineSchools = async () => {
 
   return (
     <>
-      <GuideBreadcrumbs crumbs={guideTrail("vinskolan")} />
-      <PageHero page={page} links={guideLinks} guide="Alla Guider" />
+      <PageHero
+        breadcrumbs={<GuideBreadcrumbs crumbs={guideTrail("vinskolan")} />}
+        page={page}
+        links={guideLinks}
+        guide="Alla Guider"
+      />
       <Suspense fallback={<BannerSkeleton />}>
         <AdTop />
       </Suspense>

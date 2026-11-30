@@ -35,8 +35,10 @@ const GuidePage = async () => {
 
   return (
     <>
-      <GuideBreadcrumbs crumbs={guideTrail()} />
-      <PageHero page={page} />
+      <PageHero
+        breadcrumbs={<GuideBreadcrumbs crumbs={guideTrail()} />}
+        page={page}
+      />
       <Suspense fallback={<BannerSkeleton />}>
         <AdTop />
       </Suspense>

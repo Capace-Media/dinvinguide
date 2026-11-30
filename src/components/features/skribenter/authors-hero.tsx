@@ -9,7 +9,7 @@ interface AuthorsHeroProps {
 const AuthorsHero = async ({ promise }: AuthorsHeroProps) => {
   const data = await promise;
   return (
-    <div className="layout w-full bg-white py-[73px] md:pt-[172px]">
+    <div className="layout w-full bg-white pt-10 pb-[73px]">
       <div className="order-last grid gap-10 md:order-first md:grid-cols-2 lg:gap-[180px]">
         <div className="flex min-h-[461px] flex-col justify-between">
           <div className="flex flex-col gap-6">

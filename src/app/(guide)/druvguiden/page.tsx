@@ -36,8 +36,11 @@ const Druvguiden = async (props: Props) => {
 
   return (
     <>
-      <GuideBreadcrumbs crumbs={guideTrail("druvor")} />
-      <PageHero page={page} links={guideLinks} />
+      <PageHero
+        breadcrumbs={<GuideBreadcrumbs crumbs={guideTrail("druvor")} />}
+        page={page}
+        links={guideLinks}
+      />
       <Suspense fallback={<BannerSkeleton />}>
         <AdTop />
       </Suspense>

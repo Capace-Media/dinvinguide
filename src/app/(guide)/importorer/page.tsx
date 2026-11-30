@@ -41,8 +41,10 @@ export default async function ProducenterPage() {
   });
   return (
     <>
-      <GuideBreadcrumbs crumbs={guideTrail("importorer")} />
-      <PageHero page={data} />
+      <PageHero
+        breadcrumbs={<GuideBreadcrumbs crumbs={guideTrail("importorer")} />}
+        page={data}
+      />
       <Suspense fallback={<BannerSkeleton />}>
         <AdTop />
       </Suspense>
