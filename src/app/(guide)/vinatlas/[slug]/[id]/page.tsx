@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { buildMetadata } from "@/lib/utils/seo/build-metadata";
 import GuideBreadcrumbs from "@/components/shared/breadcrumbs/guide-breadcrumbs";
 import { guideTrail } from "@/lib/utils/seo/schema/build-breadcrumb-schema";
@@ -7,10 +8,14 @@ import { getWineAtlasPage } from "@/lib/api/pages/get-pages";
 
 type SingleWineAtlasIdProps = {
   params: Promise<{ slug: string; id: string }>;
-  searchParams: Promise<{
-    [key: string]: string | string[] | any | undefined | null;
-  }>;
 };
+
+// Render each page the first time it is visited and cache it (ISR). A page that
+// renders on every request streams under the root `loading.tsx` with status 200,
+// so `notFound()` could not change the status. See `src/app/[...slug]/page.tsx`.
+export async function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata(
   props: SingleWineAtlasIdProps,
@@ -30,8 +35,9 @@ export default async function SingleWineAtlasId(props: SingleWineAtlasIdProps) {
   const data = await getWineAtlasPage(
     `/vinguide/vinatlas/${params.slug}/${params.id}`,
   );
+  if (!data) notFound();
 
-  const region = data?.parent?.node;
+  const region = data.parent?.node;
 
   return (
     <article className="layout bg-white">
@@ -46,7 +52,7 @@ export default async function SingleWineAtlasId(props: SingleWineAtlasIdProps) {
                 path: `/vinatlas/${params.slug}`,
               },
               {
-                name: data?.title ?? params.id,
+                name: data.title ?? params.id,
                 path: `/vinatlas/${params.slug}/${params.id}`,
               },
             )}

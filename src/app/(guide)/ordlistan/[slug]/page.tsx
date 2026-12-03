@@ -15,6 +15,13 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
+// Render each page the first time it is visited and cache it (ISR). A page that
+// renders on every request streams under the root `loading.tsx` with status 200,
+// so `notFound()` could not change the status. See `src/app/[...slug]/page.tsx`.
+export async function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params;
   const page = await getWord(params.slug);
