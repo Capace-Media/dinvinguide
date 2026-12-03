@@ -13,6 +13,7 @@
       "!**/.claude/skills",
       "!**/node_modules",
       "!**/public",
+      "!**/src/app/styles/silktide-consent-manager.css",
       "!**/src/lib/wp/gql",
       "!**/src/lib/wp/schema.graphql",
       "!**/src/components/icons/svgs",
