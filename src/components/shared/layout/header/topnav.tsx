@@ -18,9 +18,9 @@ export default function TopNav() {
   return (
     <nav
       aria-label="Partner-sajter"
-      className="flex items-center justify-center bg-brand-primary text-white group-has-[[data-drink-list]]/site:bg-brand-dl group-has-[[data-drink-list]]/site:text-[#333]"
+      className="flex items-center justify-center bg-brand-primary text-white group-has-data-drink-list/site:bg-brand-dl group-has-data-drink-list/site:text-[#333]"
     >
-      <ul className="flex w-[400px] flex-wrap items-center justify-center gap-3 px-2 py-3 md:w-full md:flex-nowrap">
+      <ul className="flex w-100 flex-wrap items-center justify-center gap-3 px-2 py-3 md:w-full md:flex-nowrap">
         <li className={ITEM_CLASS}>
           <a
             href="https://bestchampagne.se/"
