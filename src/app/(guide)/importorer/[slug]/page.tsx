@@ -11,6 +11,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 // Suppliers have no Yoast data in WordPress, so the title is all there is.
+// Render each page the first time it is visited and cache it (ISR). A page that
+// renders on every request streams under the root `loading.tsx` with status 200,
+// so `notFound()` could not change the status. See `src/app/[...slug]/page.tsx`.
+export async function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata(props: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
