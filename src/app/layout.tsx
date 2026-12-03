@@ -9,7 +9,6 @@ import { draftMode } from "next/headers";
 import DraftModeBanner from "@/components/shared/draft-mode-banner";
 import "./styles/globals.css";
 import { cn } from "@/lib/utils";
-import Script from "next/script";
 import ScrollToTopButton from "@/components/shared/scroll-to-top-button";
 
 const abrilFatface = Abril_Fatface({
@@ -108,21 +107,6 @@ export default async function RootLayout({
           </main>
           <Footer />
         </div>
-
-        <Script
-          strategy="lazyOnload"
-          type="text/javascript"
-          src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
-        />
-        <Script
-          strategy="lazyOnload"
-          id="google-translate"
-          type="text/javascript"
-        >
-          {`function googleTranslateElementInit() {
-            new google.translate.TranslateElement({pageLanguage: 'sv'}, 'google_translate_element');
-          }`}
-        </Script>
 
         <CookieConsent />
         <ScrollToTopButton />
