@@ -165,3 +165,12 @@ smoke("ad images go through the Next image optimizer", async () => {
   const { html } = await get("/");
   expect(html).toContain("/_next/image?url=");
 });
+
+// A page that renders on every request streams under the root loading.tsx with
+// status 200 before notFound() runs, so an address that does not exist answered
+// 200 (a "soft 404"). The catch-all route is rendered and cached instead, so the
+// status is known before the response starts.
+smoke("an address that does not exist answers 404", async () => {
+  const { status } = await get("/den-har-sidan-finns-inte-smoke");
+  expect(status).toBe(404);
+});
