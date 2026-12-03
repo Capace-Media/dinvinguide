@@ -5,12 +5,6 @@ import MobileMenu from "./mobile-menu";
 import GoogleTranslate from "./google-translate";
 import menuItems from "@/components/shared/layout/menu-items.json";
 import { cn } from "@/lib/utils";
-import {
-  NavigationMenu,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-} from "@/components/ui/navigation-menu";
 import { SearchIcon } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import useScrollPastThreshold from "@/hooks/use-scroll-past-threshold";
@@ -20,7 +14,7 @@ import useScrollPastThreshold from "@/hooks/use-scroll-past-threshold";
 export default function Header({ topNav }: { topNav: React.ReactNode }) {
   const isMenuScroll = useScrollPastThreshold(44);
   return (
-    <header className="m-auto h-[121px] bg-white xl:max-w-444.25">
+    <header className="m-auto h-30.25 bg-white xl:max-w-444.25">
       {topNav}
       {/* Main nav sticks to top when scrolling past TopNav */}
       <nav
@@ -40,20 +34,18 @@ export default function Header({ topNav }: { topNav: React.ReactNode }) {
         </div>
 
         <div className="hidden md:flex md:items-center md:justify-center">
-          <NavigationMenu>
-            <NavigationMenuList>
-              {menuItems.menu.map((item) => (
-                <NavigationMenuItem key={item.id}>
-                  <NavigationMenuLink
-                    render={<Link href={item.uri} />}
-                    className={cn("font-sub text-base hover:underline")}
-                  >
-                    {item.label}
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
-              ))}
-            </NavigationMenuList>
-          </NavigationMenu>
+          <ul className="flex items-center justify-center gap-1">
+            {menuItems.menu.map((item) => (
+              <li key={item.id}>
+                <Link
+                  href={item.uri}
+                  className="block rounded-sm p-2 font-sub text-base transition-all outline-none hover:bg-accent hover:text-accent-foreground hover:underline focus:bg-accent focus:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="col-span-2 flex items-center justify-end gap-2 md:col-span-1">
           <div className="hidden items-center md:flex">
