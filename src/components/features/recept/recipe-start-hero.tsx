@@ -1,6 +1,6 @@
-import HandleImage from "@/components/shared/handle-image";
 import handleParse from "@/lib/utils/handle-parse";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 import Link from "next/link";
 import links from "./recipe-start-hero-links.json";
 interface RecipeHeroProps {
@@ -49,18 +49,26 @@ export default async function RecipeHero({ promise }: RecipeHeroProps) {
                     href={`/recept/${recipe?.slug}`}
                     className="relative block h-full w-full overflow-hidden"
                   >
-                    <HandleImage
-                      srcProp={recipe?.featuredImage?.node?.mediaItemUrl}
-                      altProp={recipe?.featuredImage?.node?.altText}
-                      objectFitProp="cover"
-                      classesProp={cn(
-                        "relative h-full w-full overflow-hidden",
+                    <div
+                      className={cn(
+                        "relative h-full w-full overflow-hidden bg-muted",
                         "after:pointer-events-none after:absolute after:inset-0 after:content-['']",
                         "after:bg-linear-to-b after:from-transparent after:to-black/30",
                         "[&_img]:transition-transform [&_img]:duration-300 [&_img]:ease-in-out",
                         "hover:[&_img]:scale-119",
                       )}
-                    />
+                    >
+                      {recipe?.featuredImage?.node?.mediaItemUrl && (
+                        <Image
+                          unoptimized
+                          fill
+                          src={recipe.featuredImage.node.mediaItemUrl}
+                          // The title below is in the same link, so the image adds nothing.
+                          alt=""
+                          className="object-cover"
+                        />
+                      )}
+                    </div>
                     <div className="pointer-events-none absolute bottom-0 left-0 z-10 w-full p-4">
                       {recipe?.acf_recipe?.skrivetAv?.[0]?.name && (
                         <p className="line-clamp-1 text-[12px] text-white md:text-[12px] md:uppercase">

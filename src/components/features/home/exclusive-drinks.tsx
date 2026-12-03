@@ -54,7 +54,8 @@ export default function ExclusiveDrinks({
                     {image?.mediaItemUrl && (
                       <Image
                         src={image.mediaItemUrl}
-                        alt={image.altText || `bild på ${wine.title}`}
+                        // The title next to the image is in the same link.
+                        alt=""
                         width={image.mediaDetails?.width ?? 400}
                         height={image.mediaDetails?.height ?? 269}
                         sizes="(max-width: 768px) 26vw, (max-width: 1024px) 15vw, (max-width: 1790px) 10vw, 102px"

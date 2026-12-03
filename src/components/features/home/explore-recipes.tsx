@@ -1,8 +1,8 @@
-import HandleImage from "@/components/shared/handle-image";
 import type { FrontPageRecipe } from "@/lib/api/pages/get-pages";
 import { cn } from "@/lib/utils";
 import handleParse from "@/lib/utils/handle-parse";
 import { mergeLatestWithHighlighted } from "@/lib/utils/merge-latest-with-highlighted";
+import Image from "next/image";
 import Link from "next/link";
 
 const RECIPE_COUNT = 7;
@@ -125,17 +125,25 @@ export default function ExploreRecipes({
               key={recipe.id}
               className={cn("relative", gridItemClasses[index])}
             >
-              <HandleImage
-                srcProp={recipe.featuredImage?.node.mediaItemUrl}
-                altProp={recipe.featuredImage?.node.altText}
-                objectFitProp="cover"
-                classesProp={cn(
-                  "relative h-full w-full overflow-hidden",
+              <div
+                className={cn(
+                  "relative h-full w-full overflow-hidden bg-muted",
                   "[&_img]:transition-transform [&_img]:duration-300 [&_img]:ease-in-out [&_img]:hover:scale-[1.19]",
                   "after:pointer-events-none after:absolute after:inset-0 after:bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0.203)_100%)]",
                 )}
-                sizesProp={getSizeProp(index)}
-              />
+              >
+                {recipe.featuredImage?.node.mediaItemUrl && (
+                  <Image
+                    unoptimized
+                    fill
+                    src={recipe.featuredImage.node.mediaItemUrl}
+                    // The title below is in the same link, so the image adds nothing.
+                    alt=""
+                    sizes={getSizeProp(index)}
+                    className="object-cover"
+                  />
+                )}
+              </div>
               <div className="absolute top-0 right-0 flex gap-2 p-4 text-white">
                 {category && (
                   <p className="text-[12px] uppercase">
