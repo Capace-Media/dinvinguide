@@ -67,7 +67,7 @@ export default function PostCard({ post }: { post: PostCardPost }) {
                 {post.modifiedGmt && (
                   <time
                     dateTime={post.modifiedGmt}
-                    className="text-xs text-muted-foreground/60"
+                    className="text-xs text-muted-foreground"
                   >
                     {PrettyDate(post.modifiedGmt)}
                   </time>
