@@ -1,5 +1,6 @@
 import Footer from "@/components/shared/layout/footer";
 import Header from "@/components/shared/layout/header/header";
+import TopNav from "@/components/shared/layout/header/topnav";
 import CookieConsent from "@/components/shared/cookie-consent";
 import Provider from "@/lib/provider";
 import ConsentGatedGoogleTagManager from "@/components/shared/analytics/consent-gated-google-tag-manager";
@@ -99,7 +100,7 @@ export default async function RootLayout({
         {/* `group/site` lets the header and footer react to the page. The drink list
             pages render an element with `data-drink-list`. */}
         <div className="group/site relative">
-          <Header />
+          <Header topNav={<TopNav />} />
           <main className="">
             <Provider>{children}</Provider>
             <DraftModeBanner isEnabled={isEnabled} />
