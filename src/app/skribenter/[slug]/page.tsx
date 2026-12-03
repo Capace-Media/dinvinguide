@@ -15,6 +15,10 @@ import { notFound } from "next/navigation";
 import AuthorHero from "@/components/features/skribenter/skribent/author-hero";
 import AllArticles from "@/components/shared/post/articles";
 
+// The listed authors are built ahead; any other username is rendered on the
+// first visit and cached (ISR). A page that renders on every request streams
+// under the root `loading.tsx` with status 200, so `notFound()` could not
+// change the status. See `src/app/[...slug]/page.tsx`.
 export async function generateStaticParams() {
   return [
     { slug: "fredrikschelin" },
@@ -26,11 +30,10 @@ export async function generateStaticParams() {
 
 type Props = {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ [key: string]: string | string[] | any | undefined }>;
 };
 
-async function getAuthorData(id: string, search?: string) {
-  const data = await getAuthor(id, search);
+async function getAuthorData(id: string) {
+  const data = await getAuthor(id);
   if (!data) return null;
 
   return { ...data, posts: data.posts?.pageInfo?.total };
@@ -63,12 +66,9 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 export default async function SingleAuthorPage(props: Props) {
-  const searchParams = await props.searchParams;
   const params = await props.params;
-  const search =
-    typeof searchParams.search === "string" ? searchParams.search : undefined;
 
-  const data = await getAuthorData(params?.slug, search);
+  const data = await getAuthorData(params?.slug);
 
   if (!data) {
     return notFound();
