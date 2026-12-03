@@ -76,15 +76,20 @@ export default function TopNav() {
                   </Link>
                 )}
               </li>
+              {/* A list may only contain `li`, so the divider gets its own. */}
               {!isLast && (
-                <Separator
-                  orientation="vertical"
-                  className={cn(
-                    "data-[orientation=vertical]:h-5",
-                    nextToLast ? "hidden md:block" : "",
-                    isDL ? "bg-[#333333c4]" : "",
-                  )}
-                />
+                <li
+                  aria-hidden="true"
+                  className={nextToLast ? "hidden md:block" : undefined}
+                >
+                  <Separator
+                    orientation="vertical"
+                    className={cn(
+                      "data-[orientation=vertical]:h-5",
+                      isDL ? "bg-[#333333c4]" : "",
+                    )}
+                  />
+                </li>
               )}
             </Fragment>
           );
