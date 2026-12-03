@@ -5,7 +5,6 @@ import MobileMenu from "./mobile-menu";
 import GoogleTranslate from "./google-translate";
 import menuItems from "@/components/shared/layout/menu-items.json";
 import { cn } from "@/lib/utils";
-import TopNav from "./topnav";
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -16,11 +15,13 @@ import { SearchIcon } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import useScrollPastThreshold from "@/hooks/use-scroll-past-threshold";
 
-export default function Header() {
+// `topNav` is rendered on the server and passed in. If Header imported TopNav
+// itself, TopNav and its icons would be sent to the browser as JavaScript.
+export default function Header({ topNav }: { topNav: React.ReactNode }) {
   const isMenuScroll = useScrollPastThreshold(44);
   return (
     <header className="m-auto h-[121px] bg-white xl:max-w-444.25">
-      <TopNav />
+      {topNav}
       {/* Main nav sticks to top when scrolling past TopNav */}
       <nav
         className={cn(
