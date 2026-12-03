@@ -112,25 +112,6 @@ const cookieBannerConfig = {
 
 export default function CookieConsent() {
   const initializedRef = useRef(false);
-  const cssLoadedRef = useRef(false);
-
-  // Load CSS
-  useEffect(() => {
-    if (typeof document !== "undefined" && !cssLoadedRef.current) {
-      const existingLink = document.querySelector(
-        'link[href="/silktide/silktide-consent-manager.css"]',
-      );
-      if (!existingLink) {
-        const link = document.createElement("link");
-        link.rel = "stylesheet";
-        link.href = "/silktide/silktide-consent-manager.css";
-        document.head.appendChild(link);
-        cssLoadedRef.current = true;
-      } else {
-        cssLoadedRef.current = true;
-      }
-    }
-  }, []);
 
   const initializeBanner = useCallback(() => {
     if (
@@ -178,6 +159,16 @@ export default function CookieConsent() {
 
   return (
     <>
+      {/* The banner script adds the banner to the top of the page as soon as it
+          runs. The stylesheet has to be in the page head before that, or the
+          unstyled banner pushes the whole page down and it jumps back when the
+          stylesheet arrives (a large layout shift). `precedence` makes React put
+          the link in the head and hold rendering until it has loaded. */}
+      <link
+        rel="stylesheet"
+        href="/silktide/silktide-consent-manager.css"
+        precedence="default"
+      />
       {/* Load the JavaScript */}
       <Script
         src="/silktide/silktide-consent-manager.js"
