@@ -1,3 +1,4 @@
+import { cardImageAlt } from "@/lib/utils/card-image-alt";
 import handleParse from "@/lib/utils/handle-parse";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
@@ -63,8 +64,10 @@ export default async function RecipeHero({ promise }: RecipeHeroProps) {
                           unoptimized
                           fill
                           src={recipe.featuredImage.node.mediaItemUrl}
-                          // The title below is in the same link, so the image adds nothing.
-                          alt=""
+                          alt={cardImageAlt(
+                            recipe.featuredImage.node.altText,
+                            recipe.title,
+                          )}
                           className="object-cover"
                         />
                       )}

@@ -1,3 +1,4 @@
+import { cardImageAlt } from "@/lib/utils/card-image-alt";
 import type { FrontPageRecipe } from "@/lib/api/pages/get-pages";
 import { cn } from "@/lib/utils";
 import handleParse from "@/lib/utils/handle-parse";
@@ -137,8 +138,10 @@ export default function ExploreRecipes({
                     unoptimized
                     fill
                     src={recipe.featuredImage.node.mediaItemUrl}
-                    // The title below is in the same link, so the image adds nothing.
-                    alt=""
+                    alt={cardImageAlt(
+                      recipe.featuredImage.node.altText,
+                      recipe.title,
+                    )}
                     sizes={getSizeProp(index)}
                     className="object-cover"
                   />
