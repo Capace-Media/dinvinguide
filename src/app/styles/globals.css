@@ -1,5 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+/* The cookie banner script adds the banner as soon as it runs, so its styles
+   must already be in the page. Having them in this file guarantees that. */
+@import "./silktide-consent-manager.css";
 /*
   ---break---
 */

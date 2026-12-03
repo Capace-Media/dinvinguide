@@ -159,16 +159,6 @@ export default function CookieConsent() {
 
   return (
     <>
-      {/* The banner script adds the banner to the top of the page as soon as it
-          runs. The stylesheet has to be in the page head before that, or the
-          unstyled banner pushes the whole page down and it jumps back when the
-          stylesheet arrives (a large layout shift). `precedence` makes React put
-          the link in the head and hold rendering until it has loaded. */}
-      <link
-        rel="stylesheet"
-        href="/silktide/silktide-consent-manager.css"
-        precedence="default"
-      />
       {/* The banner is not needed to show the page, so its script waits until
           the page and its images have loaded. Loaded earlier, it competes with
           the hero image on slow connections. Nothing is tracked before the
