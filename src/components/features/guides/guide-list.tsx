@@ -13,7 +13,7 @@ import { useDebounceValue } from "@/hooks/use-debounce";
 import {
   GUIDES_PER_PAGE,
   type GuideKey,
-} from "@/lib/api/guides/guide-list-params";
+} from "@/lib/api/guides/guide-list-constants";
 import type { GuideListResponse } from "@/app/api/guides/route";
 import { type GuideListFetcher, guideListQuery } from "./guide-list-query";
 

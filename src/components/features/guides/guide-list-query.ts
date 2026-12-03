@@ -1,6 +1,6 @@
 import { infiniteQueryOptions } from "@tanstack/react-query";
 import type { GuideListPage } from "@/lib/api/guides/get-guide-list";
-import type { GuideKey } from "@/lib/api/guides/guide-list-params";
+import type { GuideKey } from "@/lib/api/guides/guide-list-constants";
 
 export type GuideListFetcher = (request: {
   guide: GuideKey;
