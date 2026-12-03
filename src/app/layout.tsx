@@ -2,7 +2,7 @@ import Footer from "@/components/shared/layout/footer";
 import Header from "@/components/shared/layout/header/header";
 import CookieConsent from "@/components/shared/cookie-consent";
 import Provider from "@/lib/provider";
-import { GoogleTagManager } from "@next/third-parties/google";
+import ConsentGatedGoogleTagManager from "@/components/shared/analytics/consent-gated-google-tag-manager";
 import type { Metadata } from "next";
 import { Abril_Fatface, Poppins } from "next/font/google";
 import { draftMode } from "next/headers";
@@ -95,9 +95,6 @@ export default async function RootLayout({
 
   return (
     <html lang="sv" className={cn(poppins.variable, abrilFatface.variable)}>
-      <GoogleTagManager
-        gtmId={process.env.NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID as string}
-      />
       <body>
         <div className="relative">
           <Header />
@@ -108,6 +105,7 @@ export default async function RootLayout({
           <Footer />
         </div>
 
+        <ConsentGatedGoogleTagManager />
         <CookieConsent />
         <ScrollToTopButton />
       </body>

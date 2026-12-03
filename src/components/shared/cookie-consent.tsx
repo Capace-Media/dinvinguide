@@ -2,6 +2,10 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import Script from "next/script";
+import {
+  acceptAnalytics,
+  rejectAnalytics,
+} from "@/lib/consent/analytics-choice";
 
 declare global {
   interface Window {
@@ -37,18 +41,10 @@ const cookieBannerConfig = {
       description:
         "Dessa cookies hjälper oss att förstå hur besökare interagerar med webbplatsen genom att samla in och rapportera information anonymt.",
       required: false,
-      defaultValue: true,
-      onAccept: () => {
-        // Initialize analytics (e.g., Google Analytics)
-        console.log("Analytics cookies accepted");
-        // Add your analytics initialization code here
-        // Example: gtag('consent', 'update', { analytics_storage: 'granted' });
-      },
-      onReject: () => {
-        // Disable analytics
-        console.log("Analytics cookies rejected");
-        // Example: gtag('consent', 'update', { analytics_storage: 'denied' });
-      },
+      // Consent has to be an active choice, so the box starts unticked.
+      defaultValue: false,
+      onAccept: acceptAnalytics,
+      onReject: rejectAnalytics,
     },
     {
       id: "marketing",
