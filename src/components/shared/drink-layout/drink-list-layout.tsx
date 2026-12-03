@@ -13,7 +13,7 @@ export default function DrinkListLayout({
   const width = useWindowSize();
   const mobileBreakpoint = 768;
   return (
-    <div className="layout relative overflow-hidden bg-white">
+    <div data-drink-list className="layout relative overflow-hidden bg-white">
       {width && width > mobileBreakpoint && (
         <div className="absolute top-104 -left-16 z-5">
           <div className="relative hidden w-[30vw] md:block md:h-400 lg:h-600">

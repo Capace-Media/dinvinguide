@@ -96,7 +96,9 @@ export default async function RootLayout({
   return (
     <html lang="sv" className={cn(poppins.variable, abrilFatface.variable)}>
       <body>
-        <div className="relative">
+        {/* `group/site` lets the header and footer react to the page. The drink list
+            pages render an element with `data-drink-list`. */}
+        <div className="group/site relative">
           <Header />
           <main className="">
             <Provider>{children}</Provider>
