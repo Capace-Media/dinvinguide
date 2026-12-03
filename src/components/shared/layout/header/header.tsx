@@ -2,6 +2,7 @@
 import { DvLogoBlackMini } from "@/components/icons";
 import Link from "next/link";
 import MobileMenu from "./mobile-menu";
+import GoogleTranslate from "./google-translate";
 import menuItems from "@/components/shared/layout/menu-items.json";
 import { cn } from "@/lib/utils";
 import TopNav from "./topnav";
@@ -55,11 +56,7 @@ export default function Header() {
         </div>
         <div className="col-span-2 flex items-center justify-end gap-2 md:col-span-1">
           <div className="hidden items-center md:flex">
-            <span
-              className="overflow-hidden"
-              id="google_translate_element"
-            ></span>
-            <span className="sr-only">Google Translate</span>
+            <GoogleTranslate />
           </div>
           <Link
             href="/sok"
