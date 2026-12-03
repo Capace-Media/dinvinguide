@@ -18,7 +18,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="layout relative z-10 bg-brand-primary pt-11 text-white group-has-[[data-drink-list]]/site:bg-brand-dl group-has-[[data-drink-list]]/site:text-[#333]">
+    <footer className="layout relative z-10 bg-brand-primary pt-11 text-white group-has-data-drink-list/site:bg-brand-dl group-has-data-drink-list/site:text-[#333]">
       <div className="flex w-full flex-col items-center gap-11 py-11 lg:flex-row lg:items-baseline lg:gap-20">
         <div className="flex flex-col items-center gap-6 text-center lg:w-[40%] lg:items-start lg:text-start">
           <figure>

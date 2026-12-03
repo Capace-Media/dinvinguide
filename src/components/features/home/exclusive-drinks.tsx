@@ -23,7 +23,7 @@ export default function ExclusiveDrinks({
       <div className="flex justify-between pb-6">
         <div>
           <h2 className="heading">Exklusiva dryckestips</h2>
-          <p className="max-w-[500px] text-sm">
+          <p className="max-w-125 text-sm">
             Dyk in i vårt exklusiva utbud av dryckestips och högkvalitativa
             viner. Varje vin är granskat av våra experter och betygsatt 0-100.
           </p>
@@ -51,7 +51,7 @@ export default function ExclusiveDrinks({
                   className="flex"
                   aria-label={`läs mer om ${wine.title}`}
                 >
-                  <div className="relative h-[160px] min-w-[100px] lg:group-hover:animate-shake">
+                  <div className="relative h-40 min-w-25 lg:group-hover:animate-shake">
                     {image?.mediaItemUrl && (
                       <Image
                         src={image.mediaItemUrl}

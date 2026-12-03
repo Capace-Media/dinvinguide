@@ -6,11 +6,17 @@ import { buildMetadata } from "@/lib/utils/seo/build-metadata";
 import { notFound } from "next/navigation";
 
 type Props = {
-  searchParams: Promise<{
-    [key: string]: string | string[] | any | undefined | null;
-  }>;
   params: Promise<{ slug: string[] }>;
 };
+
+// Render each page the first time it is visited and cache it (ISR) instead of
+// on every request. A page that renders on every request streams under the
+// root `loading.tsx` with status 200, so `notFound()` could not change the
+// status and an address that does not exist answered 200. A cached render
+// finishes before the response starts, so `notFound()` answers 404.
+export async function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params;
