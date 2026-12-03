@@ -169,10 +169,13 @@ export default function CookieConsent() {
         href="/silktide/silktide-consent-manager.css"
         precedence="default"
       />
-      {/* Load the JavaScript */}
+      {/* The banner is not needed to show the page, so its script waits until
+          the page and its images have loaded. Loaded earlier, it competes with
+          the hero image on slow connections. Nothing is tracked before the
+          visitor chooses, so a later banner does not change what is collected. */}
       <Script
         src="/silktide/silktide-consent-manager.js"
-        strategy="afterInteractive"
+        strategy="lazyOnload"
         onLoad={() => {
           // Small delay to ensure script is fully initialized
           setTimeout(() => {
