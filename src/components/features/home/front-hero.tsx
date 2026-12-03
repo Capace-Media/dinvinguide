@@ -1,7 +1,6 @@
-"use client";
-
 import { ArrowRight } from "@/components/icons";
 import { buttonVariants } from "@/components/ui/button";
+import type { FrontPageContent } from "@/lib/api/pages/get-pages";
 import { cn } from "@/lib/utils";
 import handleParsed from "@/lib/utils/handle-parse";
 
@@ -9,7 +8,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 interface FrontHeroProps {
-  data?: any;
+  data?: FrontPageContent;
 }
 
 export default function FrontHero({ data }: FrontHeroProps) {
@@ -91,8 +90,12 @@ export default function FrontHero({ data }: FrontHeroProps) {
                       ? data.featuredImage.node.altText
                       : "Bild från DinVinguide"
                   }
-                  width={data?.featuredImage?.node?.mediaDetails?.width}
-                  height={data?.featuredImage?.node?.mediaDetails?.height}
+                  width={
+                    data.featuredImage.node.mediaDetails?.width ?? undefined
+                  }
+                  height={
+                    data.featuredImage.node.mediaDetails?.height ?? undefined
+                  }
                   sizes="(max-width: 1280px) 80vw, (max-width: 1790px) 39vw, 688px"
                   loading="eager"
                   fetchPriority="high"

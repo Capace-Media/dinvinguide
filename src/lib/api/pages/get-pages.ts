@@ -51,6 +51,10 @@ export const getFrontPage = cache(async () => {
   };
 });
 
+export type FrontPageContent = NonNullable<
+  Awaited<ReturnType<typeof getFrontPage>>
+>["page"];
+
 export async function getRecipePage() {
   return wpQuery(RecipePageQuery);
 }
