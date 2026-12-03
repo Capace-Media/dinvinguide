@@ -21,7 +21,7 @@ export default function Header({ topNav }: { topNav: React.ReactNode }) {
         className={cn(
           isMenuScroll
             ? "center-x fixed top-0 z-50 bg-white shadow-lg"
-            : "center-x absolute",
+            : "center-x absolute z-50",
           "layout grid w-full grid-cols-3 py-3",
           "border-b border-white/10 bg-white/90 shadow-sm backdrop-blur-sm",
         )}
