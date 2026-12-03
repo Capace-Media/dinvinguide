@@ -1,6 +1,7 @@
 import "server-only";
 import { getWineAtlases, getWineSchools } from "./get-guides";
-import { GUIDES_PER_PAGE, type GuideListParams } from "./guide-list-params";
+import { GUIDES_PER_PAGE } from "./guide-list-constants";
+import type { GuideListParams } from "./guide-list-params";
 
 export type GuideListPage = NonNullable<
   Awaited<ReturnType<typeof getWineAtlases>>

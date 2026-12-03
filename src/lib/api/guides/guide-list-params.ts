@@ -1,11 +1,6 @@
 import { z } from "zod";
 import type { RouteSearchParams } from "@/lib/utils/pagination-search-params";
-
-export const GUIDES_PER_PAGE = 16;
-
-// Guides are addressed by key so the client never sends a WordPress page id.
-export const GUIDE_KEYS = ["atlas", "school"] as const;
-export type GuideKey = (typeof GUIDE_KEYS)[number];
+import { GUIDE_KEYS } from "./guide-list-constants";
 
 const MAX_SEARCH_LENGTH = 100;
 
