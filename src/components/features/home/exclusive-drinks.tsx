@@ -1,3 +1,4 @@
+import { cardImageAlt } from "@/lib/utils/card-image-alt";
 import type { FrontPageDrinktip } from "@/lib/api/pages/get-pages";
 import { mergeLatestWithHighlighted } from "@/lib/utils/merge-latest-with-highlighted";
 import { MoveRight } from "lucide-react";
@@ -54,7 +55,7 @@ export default function ExclusiveDrinks({
                     {image?.mediaItemUrl && (
                       <Image
                         src={image.mediaItemUrl}
-                        alt={image.altText || `bild på ${wine.title}`}
+                        alt={cardImageAlt(image.altText, wine.title)}
                         width={image.mediaDetails?.width ?? 400}
                         height={image.mediaDetails?.height ?? 269}
                         sizes="(max-width: 768px) 26vw, (max-width: 1024px) 15vw, (max-width: 1790px) 10vw, 102px"
