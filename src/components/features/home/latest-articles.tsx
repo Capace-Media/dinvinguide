@@ -22,7 +22,7 @@ export default function LatestArticles({
   );
 
   return (
-    <section className="contain m-auto bg-white px-[4px] md:px-[32px] lg:px-[68px] xl:max-w-444.25">
+    <section className="contain m-auto bg-white px-1 md:px-8 lg:px-17 xl:max-w-444.25">
       <div className="px-3 md:flex md:items-center md:justify-between">
         <h2 className="heading">Upptäck våra artiklar</h2>
         <Link
