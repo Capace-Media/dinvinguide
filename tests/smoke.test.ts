@@ -94,6 +94,10 @@ async function get(path: string) {
 const countAds = (html: string) => html.split('data-ad-slot="true"').length - 1;
 
 // Static routes, one per template family. Counts verified against the live CMS.
+//
+// The pages with a list (/artiklar, /druvguiden, /vinatlas, /vinskolan) show the
+// top ad above the list and one ad after each page of the list. The first page
+// is in the HTML, so that is top + mid.
 const ROUTES: Array<{ path: string; ads: number }> = [
   // default page type
   { path: "/", ads: 3 },
@@ -105,10 +109,10 @@ const ROUTES: Array<{ path: string; ads: number }> = [
   { path: "/recept", ads: 3 },
   { path: "/recept/receptbanken", ads: 2 },
   { path: "/recept/drycker", ads: 3 },
-  { path: "/vinatlas", ads: 3 },
+  { path: "/vinatlas", ads: 2 },
   { path: "/vin-tv", ads: 3 },
-  { path: "/druvguiden", ads: 3 },
-  { path: "/vinskolan", ads: 3 },
+  { path: "/druvguiden", ads: 2 },
+  { path: "/vinskolan", ads: 2 },
 
   // DL page type
   { path: "/dryckeslistan", ads: 3 },
@@ -134,7 +138,8 @@ for (const { path, ads } of ROUTES) {
 const DYNAMIC: Array<{ listing: string; pattern: RegExp; ads: number }> = [
   { listing: "/ordlistan", pattern: /href="(\/ordlistan\/[^"]+)"/, ads: 1 },
   { listing: "/vinskolan", pattern: /href="(\/vinskolan\/[^"]+)"/, ads: 1 },
-  { listing: "/skribenter", pattern: /href="(\/skribenter\/[^"]+)"/, ads: 3 },
+  // An author's articles load in the client, so only the top ad is in the HTML.
+  { listing: "/skribenter", pattern: /href="(\/skribenter\/[^"]+)"/, ads: 1 },
   {
     listing: "/dryckeslistan",
     pattern: /href="(\/topplistor\/[^"]+)"/,

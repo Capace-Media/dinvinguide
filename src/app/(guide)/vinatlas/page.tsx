@@ -6,8 +6,6 @@ import { Suspense } from "react";
 import Newsletter from "@/components/shared/newsletter/newsletter";
 import { BannerSkeleton } from "@/components/shared/ads/banner";
 import AdTop from "@/components/shared/ads/default/top";
-import AdMid from "@/components/shared/ads/default/mid";
-import AdBottom from "@/components/shared/ads/default/bottom";
 import PageHero from "@/components/shared/heroes/page-hero";
 import { guideLinks } from "@/components/shared/heroes/guide-links";
 import GuideListing from "@/components/features/guides/guide-listing";
@@ -41,13 +39,7 @@ export default async function WineAtlases() {
         uri="/vinatlas"
         idString="wineAtlas"
       />
-      <Suspense fallback={<BannerSkeleton />}>
-        <AdMid />
-      </Suspense>
       <Newsletter />
-      <Suspense fallback={<BannerSkeleton />}>
-        <AdBottom />
-      </Suspense>
     </>
   );
 }

@@ -1,16 +1,23 @@
 "use client";
 
+import Banner from "@/components/shared/ads/banner";
+import { listAd } from "@/components/shared/ads/list-ad";
 import PostCard, { PostCardSkeleton } from "@/components/shared/post/post-card";
 import { Button } from "@/components/ui/button";
 import { SearchInput } from "@/components/ui/search-input";
 import { Spinner } from "@/components/ui/spinner";
 import { useConnectionList } from "@/hooks/use-connection-list";
 import { useDebounceValue } from "@/hooks/use-debounce";
+import { useLoadOnScroll } from "@/hooks/use-load-on-scroll";
+import type { AdSlots } from "@/lib/api/ads/ad-slots";
 import {
   ARTICLES_PER_PAGE,
   articlesQueryOptions,
 } from "@/lib/queries/articles";
-import { useState } from "react";
+import { Fragment, useState } from "react";
+
+const gridClassName =
+  "grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
 
 function skeletons(prefix: string) {
   return Array.from({ length: ARTICLES_PER_PAGE }).map((_, i) => (
@@ -22,6 +29,8 @@ function skeletons(prefix: string) {
 type Props = {
   authorName?: string;
   title: string;
+  // An ad is shown after each page of articles.
+  ads: AdSlots;
 };
 export default function AllArticles(props: Props) {
   const authorName = props.authorName ?? "";
@@ -30,7 +39,7 @@ export default function AllArticles(props: Props) {
   const term = debouncedSearch.trim();
 
   const {
-    items: articles,
+    pages,
     total,
     error,
     isLoading,
@@ -39,6 +48,14 @@ export default function AllArticles(props: Props) {
     hasNextPage,
     fetchNextPage,
   } = useConnectionList(articlesQueryOptions({ search: term, authorName }));
+
+  const loadMoreRef = useLoadOnScroll({
+    loadedPages: pages.length,
+    hasNextPage,
+    isFetchingNextPage,
+    hasError: !!error,
+    fetchNextPage,
+  });
 
   const isSearching =
     isSearchPending || (isFetching && !isFetchingNextPage && !isLoading);
@@ -104,19 +121,32 @@ export default function AllArticles(props: Props) {
         </p>
       )}
 
-      <ul
+      <div
         aria-busy={isSearching}
-        className={`grid grid-cols-1 gap-2 transition-opacity duration-200 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ${isSearching ? "opacity-50" : "opacity-100"}`}
+        className={`transition-opacity duration-200 ${isSearching ? "opacity-50" : "opacity-100"}`}
       >
-        {isLoading && skeletons("")}
-        {articles.map((article) => (
-          <PostCard key={article.id} post={article} />
-        ))}
-        {isFetchingNextPage && skeletons("next-")}
-      </ul>
+        {isLoading && <ul className={gridClassName}>{skeletons("")}</ul>}
+        {pages.map((articles, chunk) => {
+          if (articles.length === 0) return null;
+          const ad = listAd(props.ads, chunk);
+          return (
+            <Fragment key={articles[0].id}>
+              <ul className={gridClassName}>
+                {articles.map((article) => (
+                  <PostCard key={article.id} post={article} />
+                ))}
+              </ul>
+              {ad && <Banner ad={ad} nested />}
+            </Fragment>
+          );
+        })}
+        {isFetchingNextPage && (
+          <ul className={gridClassName}>{skeletons("next-")}</ul>
+        )}
+      </div>
 
       {hasNextPage && (
-        <div className="mt-8 flex justify-center">
+        <div ref={loadMoreRef} className="mt-8 flex justify-center">
           <Button
             onClick={() => fetchNextPage()}
             disabled={isFetchingNextPage}

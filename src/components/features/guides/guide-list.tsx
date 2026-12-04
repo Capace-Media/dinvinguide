@@ -1,7 +1,9 @@
 "use client";
 
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { Fragment, useState } from "react";
+import Banner from "@/components/shared/ads/banner";
+import { listAd } from "@/components/shared/ads/list-ad";
 import {
   GuideCard,
   GuideCardSkeleton,
@@ -10,6 +12,8 @@ import { Button } from "@/components/ui/button";
 import { SearchInput } from "@/components/ui/search-input";
 import { Spinner } from "@/components/ui/spinner";
 import { useDebounceValue } from "@/hooks/use-debounce";
+import { useLoadOnScroll } from "@/hooks/use-load-on-scroll";
+import type { AdSlots } from "@/lib/api/ads/ad-slots";
 import {
   GUIDES_PER_PAGE,
   type GuideKey,
@@ -38,13 +42,18 @@ export interface GuideListProps {
   uri: string;
   // DOM id of the list.
   idString: string;
+  // An ad is shown after each page of guides.
+  ads: AdSlots;
 }
+
+const gridClassName = "grid gap-4 md:grid-cols-2 lg:grid-cols-4";
 
 export default function GuideList({
   guide,
   title,
   uri,
   idString,
+  ads,
 }: GuideListProps) {
   const [search, setSearch] = useState("");
   const [debouncedSearch, isSearchPending] = useDebounceValue(search, 400);
@@ -60,9 +69,18 @@ export default function GuideList({
     isFetchingNextPage,
   } = useInfiniteQuery(guideListQuery(guide, term, fetchGuideListPage));
 
-  const edges = data?.pages.flatMap((page) => page.edges) ?? [];
+  const pages = data?.pages ?? [];
+  const isEmpty = pages.every((page) => page.edges.length === 0);
   // Only the first page, which has no cursor, carries the overall count.
   const total = data?.pages[0]?.pageInfo.total ?? undefined;
+  const loadMoreRef = useLoadOnScroll({
+    loadedPages: pages.length,
+    hasNextPage,
+    isFetchingNextPage,
+    hasError: !!error,
+    fetchNextPage,
+  });
+
   const isSearching =
     isSearchPending || (isFetching && !isFetchingNextPage && !isLoading);
 
@@ -80,38 +98,55 @@ export default function GuideList({
 
       {error && <p role="alert">Något gick fel. Försök igen om en stund.</p>}
 
-      {!isLoading && !error && edges.length === 0 && (
+      {!isLoading && !error && isEmpty && (
         <p aria-live="polite" className="text-muted-foreground">
           Inga träffar{term ? ` för "${term}"` : ""}.
         </p>
       )}
 
-      <ul
+      <div
         id={idString}
         aria-busy={isSearching}
-        className={`grid gap-4 transition-opacity duration-200 md:grid-cols-2 lg:grid-cols-4 ${isSearching ? "opacity-50" : "opacity-100"}`}
+        className={`transition-opacity duration-200 ${isSearching ? "opacity-50" : "opacity-100"}`}
       >
-        {isLoading &&
-          Array.from({ length: GUIDES_PER_PAGE }).map((_, i) => (
-            <GuideCardSkeleton
-              // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton placeholders have no identity
-              key={i}
-            />
-          ))}
-        {edges.map((edge) => (
-          <GuideCard key={edge.node.id} item={edge} uri={uri} />
-        ))}
-        {isFetchingNextPage &&
-          Array.from({ length: GUIDES_PER_PAGE }).map((_, i) => (
-            <GuideCardSkeleton
-              // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton placeholders have no identity
-              key={`next-${i}`}
-            />
-          ))}
-      </ul>
+        {isLoading && (
+          <ul className={gridClassName}>
+            {Array.from({ length: GUIDES_PER_PAGE }).map((_, i) => (
+              <GuideCardSkeleton
+                // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton placeholders have no identity
+                key={i}
+              />
+            ))}
+          </ul>
+        )}
+        {pages.map((page, chunk) => {
+          if (page.edges.length === 0) return null;
+          const ad = listAd(ads, chunk);
+          return (
+            <Fragment key={page.edges[0].node.id}>
+              <ul className={gridClassName}>
+                {page.edges.map((edge) => (
+                  <GuideCard key={edge.node.id} item={edge} uri={uri} />
+                ))}
+              </ul>
+              {ad && <Banner ad={ad} nested />}
+            </Fragment>
+          );
+        })}
+        {isFetchingNextPage && (
+          <ul className={gridClassName}>
+            {Array.from({ length: GUIDES_PER_PAGE }).map((_, i) => (
+              <GuideCardSkeleton
+                // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton placeholders have no identity
+                key={`next-${i}`}
+              />
+            ))}
+          </ul>
+        )}
+      </div>
 
       {hasNextPage && (
-        <div className="flex justify-center py-10">
+        <div ref={loadMoreRef} className="flex justify-center py-10">
           <Button
             onClick={() => fetchNextPage()}
             disabled={isFetchingNextPage}

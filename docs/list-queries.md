@@ -24,6 +24,9 @@ Lists with search, filters and "Ladda fler" (articles, grapes, recipes, drinks, 
 - Filters are `Button`s with `aria-pressed` (selected: `default`, others: `outline`), not images.
 - A status line (`aria-live="polite"`) only when filtered.
 - A new search or filter keeps the old list on screen, dimmed with `aria-busy`. Skeletons are only for the first load and the next page.
+- The list loads by itself while the visitor scrolls (`useLoadOnScroll`), one page at a time, for the first `AUTO_LOAD_PAGES` pages. After that "Ladda fler" takes over, so the footer can be reached. The button is always there for keyboard and screen reader users.
+- Render the pages one `<ul>` per page (`pages` from `useConnectionList`) with an ad after each (`listAd`, `Banner nested`). The page passes `ads` from `getDefaultAds()`.
+- Do not virtualise the list (TanStack Virtual): the DOM only holds what has been loaded, and a responsive grid breaks Ctrl+F, screen readers and scroll position. Measure first.
 - Search and filters are not in the URL, so a filtered list cannot be linked. Mention it in the PR.
 
 ## Not migrated yet
