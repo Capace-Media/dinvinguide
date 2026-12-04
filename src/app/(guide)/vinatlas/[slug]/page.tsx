@@ -5,14 +5,18 @@ import { guideTrail } from "@/lib/utils/seo/schema/build-breadcrumb-schema";
 import PostTemplate from "@/components/shared/post/post-template";
 import { getWineAtlasPage } from "@/lib/api/pages/get-pages";
 import { notFound } from "next/navigation";
-import MorePosts from "@/components/features/vinatlas/more-posts";
+import GuideListing from "@/components/features/guides/guide-listing";
 
 type Props = {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{
-    [key: string]: string | string[] | any | undefined | null;
-  }>;
 };
+
+// Render each page the first time it is visited and cache it (ISR). A page that
+// renders on every request streams under the root `loading.tsx` with status 200,
+// so `notFound()` could not change the status. See `src/app/[...slug]/page.tsx`.
+export async function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { slug } = await props.params;
@@ -26,7 +30,6 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 export default async function SingleWineAtlas(props: Props) {
-  const searchParams = await props.searchParams;
   const params = await props.params;
   const data = await getWineAtlasPage(`/vinguide/vinatlas/${params.slug}`);
   if (!data) notFound();
@@ -45,11 +48,13 @@ export default async function SingleWineAtlas(props: Props) {
       />
 
       <div>
-        <MorePosts
-          params={params}
-          searchParams={searchParams}
-          pageId={data.id}
-          title={data.title ?? ""}
+        <GuideListing
+          guide="atlas"
+          parent={params.slug}
+          title={`Läs mer om ${data.title ?? ""}`}
+          uri={`/vinatlas/${params.slug}`}
+          idString="wineAtlas"
+          className="pb-10"
         />
       </div>
     </article>

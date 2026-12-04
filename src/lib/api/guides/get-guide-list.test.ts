@@ -2,7 +2,14 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const getWineAtlases = vi.hoisted(() => vi.fn());
 const getWineSchools = vi.hoisted(() => vi.fn());
-vi.mock("./get-guides", () => ({ getWineAtlases, getWineSchools }));
+const getChildPages = vi.hoisted(() => vi.fn());
+const getWineAtlasPage = vi.hoisted(() => vi.fn());
+vi.mock("./get-guides", () => ({
+  getWineAtlases,
+  getWineSchools,
+  getChildPages,
+}));
+vi.mock("@/lib/api/pages/get-pages", () => ({ getWineAtlasPage }));
 
 import { getGuideList } from "./get-guide-list";
 
@@ -22,6 +29,40 @@ describe("getGuideList", () => {
   beforeEach(() => {
     getWineAtlases.mockReset();
     getWineSchools.mockReset();
+    getChildPages.mockReset();
+    getWineAtlasPage.mockReset();
+  });
+
+  describe("with a parent", () => {
+    it("lists the child pages of the wine atlas page with that slug", async () => {
+      const result = page(["Piemonte"], "c2");
+      getWineAtlasPage.mockResolvedValue({ id: "page-id" });
+      getChildPages.mockResolvedValue(result);
+
+      expect(
+        await getGuideList({
+          guide: "atlas",
+          parent: "vinlandet-italien",
+          after: "c1",
+        }),
+      ).toBe(result);
+      expect(getWineAtlasPage).toHaveBeenCalledWith(
+        "/vinguide/vinatlas/vinlandet-italien",
+      );
+      expect(getChildPages).toHaveBeenCalledWith("page-id", {
+        first: 16,
+        after: "c1",
+      });
+    });
+
+    it("returns null when there is no such page", async () => {
+      getWineAtlasPage.mockResolvedValue(null);
+
+      expect(
+        await getGuideList({ guide: "atlas", parent: "finns-inte" }),
+      ).toBeNull();
+      expect(getChildPages).not.toHaveBeenCalled();
+    });
   });
 
   it("returns a page of 16 after the cursor without a search", async () => {
