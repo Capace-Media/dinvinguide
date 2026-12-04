@@ -35,15 +35,9 @@ export const WordQuery = graphql(`
 `);
 
 export const WordsByLetterQuery = graphql(`
-  query WordsByLetter(
-    $id: ID!
-    $after: String
-    $before: String
-    $first: Int
-    $last: Int
-  ) {
+  query WordsByLetter($id: ID!, $after: String, $first: Int) {
     letter(id: $id, idType: SLUG) {
-      glossaries(after: $after, before: $before, first: $first, last: $last) {
+      glossaries(after: $after, first: $first) {
         pageInfo {
           hasNextPage
           endCursor

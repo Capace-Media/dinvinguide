@@ -647,9 +647,7 @@ export type WordQuery = { glossary: { id: string, content: string | null, title:
 export type WordsByLetterQueryVariables = Exact<{
   id: string | number;
   after?: string | null | undefined;
-  before?: string | null | undefined;
   first?: number | null | undefined;
-  last?: number | null | undefined;
 }>;
 
 
@@ -4798,9 +4796,9 @@ fragment SeoFields on PostTypeSEO {
   twitterTitle
 }`) as unknown as TypedDocumentString<WordQuery, WordQueryVariables>;
 export const WordsByLetterDocument = new TypedDocumentString(`
-    query WordsByLetter($id: ID!, $after: String, $before: String, $first: Int, $last: Int) {
+    query WordsByLetter($id: ID!, $after: String, $first: Int) {
   letter(id: $id, idType: SLUG) {
-    glossaries(after: $after, before: $before, first: $first, last: $last) {
+    glossaries(after: $after, first: $first) {
       pageInfo {
         hasNextPage
         endCursor

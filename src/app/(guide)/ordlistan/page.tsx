@@ -1,25 +1,21 @@
-import GuideBreadcrumbs from "@/components/shared/breadcrumbs/guide-breadcrumbs";
-import { guideTrail } from "@/lib/utils/seo/schema/build-breadcrumb-schema";
-import { getPage } from "@/lib/api/pages/get-pages";
+import { dehydrate, HydrationBoundary, noop } from "@tanstack/react-query";
 import type { Metadata } from "next";
-import { buildMetadata } from "@/lib/utils/seo/build-metadata";
-
-import Newsletter from "@/components/shared/newsletter/newsletter";
-import { BannerSkeleton } from "@/components/shared/ads/banner";
-import AdTop from "@/components/shared/ads/default/top";
-import AdMid from "@/components/shared/ads/default/mid";
-import AdBottom from "@/components/shared/ads/default/bottom";
 import { Suspense } from "react";
-import PageHero from "@/components/shared/heroes/page-hero";
-import LetterFilter from "@/components/features/ordlistan/letter-filter";
-import WordsByLetter from "@/components/features/ordlistan/words-by-letter";
-import alphabet from "@/json/alphabet.json";
+import WordList from "@/components/features/ordlistan/word-list";
+import { BannerSkeleton } from "@/components/shared/ads/banner";
+import AdBottom from "@/components/shared/ads/default/bottom";
+import AdTop from "@/components/shared/ads/default/top";
+import GuideBreadcrumbs from "@/components/shared/breadcrumbs/guide-breadcrumbs";
 import { guideLinks } from "@/components/shared/heroes/guide-links";
-import type { RouteSearchParams } from "@/lib/utils/pagination-search-params";
-
-type Props = {
-  searchParams: Promise<RouteSearchParams>;
-};
+import PageHero from "@/components/shared/heroes/page-hero";
+import Newsletter from "@/components/shared/newsletter/newsletter";
+import { getDefaultAds } from "@/lib/api/ads/get-ads";
+import { getPage } from "@/lib/api/pages/get-pages";
+import { getWordList } from "@/lib/api/words/get-word-list";
+import { getQueryClient } from "@/lib/get-query-client";
+import { wordsQueryOptions } from "@/lib/queries/words";
+import { buildMetadata } from "@/lib/utils/seo/build-metadata";
+import { guideTrail } from "@/lib/utils/seo/schema/build-breadcrumb-schema";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage("/ordlistan");
@@ -31,11 +27,24 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function Words(props: Props) {
-  const searchParams = await props.searchParams;
-  const page = await getPage("/ordlistan");
-  const activeFilter =
-    typeof searchParams.filter === "string" ? searchParams.filter : undefined;
+export default async function Words() {
+  // Prefetch the words of the first letter on the server
+  const queryClient = getQueryClient();
+  const prefetch = queryClient
+    .infiniteQuery(
+      wordsQueryOptions("a", async ({ after }) => {
+        const words = await getWordList({ letter: "a", after });
+        if (!words) throw new Error("Kunde inte hämta orden");
+        return words;
+      }),
+    )
+    // A failed prefetch leaves the list to load in the client.
+    .catch(noop);
+  const [page, ads] = await Promise.all([
+    getPage("/ordlistan"),
+    getDefaultAds(),
+    prefetch,
+  ]);
 
   return (
     <>
@@ -48,23 +57,9 @@ export default async function Words(props: Props) {
       <Suspense fallback={<BannerSkeleton />}>
         <AdTop />
       </Suspense>
-      <div className="layout bg-white">
-        <nav className="w-full">
-          <ul className="flex w-full flex-wrap justify-center gap-[1.6rem]">
-            {alphabet.map((letter) => (
-              <li key={letter.id}>
-                <LetterFilter letter={letter} activeFilter={activeFilter} />
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <section className="py-10">
-          <WordsByLetter searchParams={searchParams} />
-        </section>
-      </div>
-      <Suspense fallback={<BannerSkeleton />}>
-        <AdMid />
-      </Suspense>
+      <HydrationBoundary state={dehydrate(queryClient)}>
+        <WordList ads={ads} />
+      </HydrationBoundary>
       <Newsletter />
       <Suspense fallback={<BannerSkeleton />}>
         <AdBottom />
