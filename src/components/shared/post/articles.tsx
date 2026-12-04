@@ -2,53 +2,21 @@
 
 import PostCard, { PostCardSkeleton } from "@/components/shared/post/post-card";
 import { Button } from "@/components/ui/button";
-// import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { SearchInput } from "@/components/ui/search-input";
 import { Spinner } from "@/components/ui/spinner";
-import type { PostsResponse } from "@/app/api/posts/route";
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { useConnectionList } from "@/hooks/use-connection-list";
 import { useDebounceValue } from "@/hooks/use-debounce";
+import {
+  ARTICLES_PER_PAGE,
+  articlesQueryOptions,
+} from "@/lib/queries/articles";
 import { useState } from "react";
 
-const currentYear = new Date().getFullYear();
-// biome-ignore lint/correctness/noUnusedVariables: used by the year filter that is commented out in the JSX below until it is re-enabled
-const years = Array.from(
-  { length: currentYear - 2009 + 1 },
-  (_, i) => currentYear - i,
-);
-
-// biome-ignore lint/correctness/noUnusedVariables: used by the author filter that is commented out in the JSX below until it is re-enabled
-const authors = [
-  { name: "Alla skribenter", value: "" },
-  { name: "Fredrik Schelin", value: "fredrikschelin" }, // 1603
-  { name: "Sofia Ander", value: "sofiaander" }, // 1505
-  { name: "Magnus Reuterdahl", value: "magnus" }, // 932
-  { name: "Anders Levander", value: "anders" }, // 444
-  { name: "Karoline Nordefors", value: "nordefors" }, // 3112
-  { name: "Eva Weckström", value: "eva" }, // 224
-  { name: "Maja Berthas", value: "maja" }, // 401
-  { name: "Anette Rosvall", value: "anetterosvall" }, // 710
-  { name: "happyfoodbypetra", value: "happyfoodbypetra" }, // 138
-  { name: "Jerry Lindahl", value: "jerry" }, // 117
-  { name: "Tobias Pryssander", value: "tobias-pryssander" }, // 21
-  { name: "Anna-Antonia Svedberg", value: "annaantonia" }, // 7
-  { name: "Raphael", value: "raphael" }, // 4
-];
-
-function buildUrl(
-  first: number,
-  search: string,
-  year: string,
-  authorName: string,
-  after?: string,
-) {
-  const params = new URLSearchParams();
-  params.set("first", String(first));
-  if (search) params.set("search", search);
-  if (year) params.set("year", year);
-  if (authorName) params.set("authorName", authorName);
-  if (after) params.set("after", after);
-  return `/api/posts?${params.toString()}`;
+function skeletons(prefix: string) {
+  return Array.from({ length: ARTICLES_PER_PAGE }).map((_, i) => (
+    // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton placeholders have no identity
+    <PostCardSkeleton key={`${prefix}${i}`} />
+  ));
 }
 
 type Props = {
@@ -56,37 +24,26 @@ type Props = {
   title: string;
 };
 export default function AllArticles(props: Props) {
+  const authorName = props.authorName ?? "";
   const [search, setSearch] = useState("");
   const [debouncedSearch, isSearchPending] = useDebounceValue(search, 400);
-  const [year, setYear] = useState("");
-  const [authorName, setAuthorName] = useState(props.authorName || "");
+  const term = debouncedSearch.trim();
+
   const {
-    data,
+    items: articles,
+    total,
+    error,
     isLoading,
     isFetching,
-    error,
-    fetchNextPage,
-    hasNextPage,
     isFetchingNextPage,
-  } = useInfiniteQuery({
-    queryKey: ["articles", debouncedSearch, year, authorName],
-    queryFn: ({ pageParam }) =>
-      fetch(buildUrl(16, debouncedSearch, year, authorName, pageParam)).then(
-        (r) => r.json() as Promise<PostsResponse>,
-      ),
-    initialPageParam: "",
-    getNextPageParam: (lastPage) =>
-      lastPage?.posts?.pageInfo?.hasNextPage
-        ? (lastPage.posts.pageInfo.endCursor ?? undefined)
-        : undefined,
-  });
+    hasNextPage,
+    fetchNextPage,
+  } = useConnectionList(articlesQueryOptions({ search: term, authorName }));
 
-  const articles =
-    data?.pages.flatMap((page) => page?.posts?.edges ?? []) ?? [];
-  const total = data?.pages[0]?.posts?.pageInfo?.total ?? undefined;
   const isSearching =
     isSearchPending || (isFetching && !isFetchingNextPage && !isLoading);
-  const hasActiveFilters = !!(debouncedSearch || year || authorName);
+  // On an author's page the list is always filtered.
+  const hasActiveFilters = !!(term || authorName);
 
   return (
     <section className="m-auto bg-white px-1 md:px-8 lg:px-17 xl:max-w-444.25">
@@ -97,31 +54,11 @@ export default function AllArticles(props: Props) {
           </div>
 
           <div className="flex gap-3">
-            {(search || year) && (
-              <Button
-                variant="outline"
-                onClick={() => {
-                  setSearch("");
-                  setYear("");
-                  setAuthorName("");
-                }}
-              >
+            {search && (
+              <Button variant="outline" onClick={() => setSearch("")}>
                 Rensa filter
               </Button>
             )}
-            {/*
-                        <NativeSelect value={year} onChange={(e) => setYear(e.target.value)}>
-                        <NativeSelectOption value="">Alla år</NativeSelectOption>
-                        {years.map((y) => (
-                            <NativeSelectOption key={y} value={y}>{y}</NativeSelectOption>
-                        ))}
-                        </NativeSelect>
-                        <NativeSelect value={authorName} onChange={(e) => setAuthorName(e.target.value)}>
-                            {authors.map((author) => (
-                                <NativeSelectOption key={author.value} value={author.value}>{author.name}</NativeSelectOption>
-                            ))}
-                        </NativeSelect>
-                        */}
             <SearchInput
               placeholder="Sök artiklar..."
               value={search}
@@ -133,7 +70,7 @@ export default function AllArticles(props: Props) {
         <div className="my-3 h-1.25 w-full bg-brand-beige lg:col-span-5"></div>
       </div>
 
-      {error && <div>Fel: {error.message}</div>}
+      {error && <p role="alert">Något gick fel. Försök igen om en stund.</p>}
 
       {!isLoading && hasActiveFilters && (
         <p
@@ -145,26 +82,22 @@ export default function AllArticles(props: Props) {
           ) : total === 0 ? (
             <>
               Inga artiklar hittades
-              {debouncedSearch ? (
+              {term && (
                 <>
                   {" "}
-                  för <strong>&quot;{debouncedSearch}&quot;</strong>
+                  för <strong>&quot;{term}&quot;</strong>
                 </>
-              ) : (
-                ""
               )}
               . Prova ett annat sökord.
             </>
           ) : (
             <>
               Visar {total} {total === 1 ? "artikel" : "artiklar"}
-              {debouncedSearch ? (
+              {term && (
                 <>
                   {" "}
-                  för <strong>&quot;{debouncedSearch}&quot;</strong>
+                  för <strong>&quot;{term}&quot;</strong>
                 </>
-              ) : (
-                ""
               )}
             </>
           )}
@@ -175,23 +108,11 @@ export default function AllArticles(props: Props) {
         aria-busy={isSearching}
         className={`grid grid-cols-1 gap-2 transition-opacity duration-200 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ${isSearching ? "opacity-50" : "opacity-100"}`}
       >
-        {isLoading &&
-          Array.from({ length: 16 }).map((_, i) => (
-            <PostCardSkeleton
-              // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton placeholders have no identity
-              key={i}
-            />
-          ))}
+        {isLoading && skeletons("")}
         {articles.map((article) => (
-          <PostCard key={article.node.id} post={article.node} />
+          <PostCard key={article.id} post={article} />
         ))}
-        {isFetchingNextPage &&
-          Array.from({ length: 16 }).map((_, i) => (
-            <PostCardSkeleton
-              // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton placeholders have no identity
-              key={`next-${i}`}
-            />
-          ))}
+        {isFetchingNextPage && skeletons("next-")}
       </ul>
 
       {hasNextPage && (
