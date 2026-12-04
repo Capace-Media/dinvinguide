@@ -39,20 +39,35 @@ export default function GrapeList() {
 
   return (
     <section className="layout bg-white">
-      <h2 className="pb-6">Utforska druvor från hela världen</h2>
-      <div className="flex flex-col gap-4 pb-4 md:flex-row md:items-center md:justify-between">
+      <div className="pb-4 md:flex md:items-center md:justify-between">
+        <h2>Utforska druvor från hela världen</h2>
+        <div className="flex gap-3 max-md:pt-4">
+          {(search || type) && (
+            <Button
+              variant="outline"
+              onClick={() => {
+                setSearch("");
+                setType(undefined);
+              }}
+            >
+              Rensa filter
+            </Button>
+          )}
+          <SearchInput
+            placeholder="Sök druvor..."
+            value={search}
+            onChange={setSearch}
+            total={total}
+          />
+        </div>
+      </div>
+      <div className="pb-4">
         <GrapeFilter value={type} onChange={setType} />
-        <SearchInput
-          placeholder="Sök druvor..."
-          value={search}
-          onChange={setSearch}
-          clearable
-        />
       </div>
 
       {error && <p role="alert">Något gick fel. Försök igen om en stund.</p>}
 
-      {!isLoading && !error && (
+      {!isLoading && !error && (term || type) && (
         <p aria-live="polite" className="pb-6 text-sm text-muted-foreground">
           {isChanging ? (
             "Söker..."
@@ -69,7 +84,7 @@ export default function GrapeList() {
             </>
           ) : (
             <>
-              Visar {total} druvor
+              Visar {total} {total === 1 ? "druva" : "druvor"}
               {term && (
                 <>
                   {" "}
