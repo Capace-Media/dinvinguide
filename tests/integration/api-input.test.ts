@@ -343,6 +343,35 @@ describe("/api/drinks input", () => {
   );
 });
 
+describe("/api/words input", () => {
+  async function words(params: Record<string, string>) {
+    const { GET } = await import("../../src/app/api/words/route");
+    resetBackend();
+    const response = await GET(get("/api/words", params));
+    const [call] = backend.wpQuery.mock.calls as unknown as unknown[][];
+    return { status: response.status, variables: call?.[1] };
+  }
+
+  test("asks for the words of the letter", async () => {
+    const { variables } = await words({ letter: "a-3", after: "cursor-a" });
+    expect(variables).toEqual({ id: "a-3", first: 100, after: "cursor-a" });
+  });
+
+  test("ignores a page size sent by the client", async () => {
+    const { variables } = await words({ letter: "a", first: "5000" });
+    expect(variables).toMatchObject({ first: 100 });
+  });
+
+  test.each([[{}], [{ letter: "rott-vin" }], [{ letter: "../a" }]])(
+    "answers 400 without asking WordPress for %j",
+    async (params) => {
+      const { status, variables } = await words(params);
+      expect(status).toBe(400);
+      expect(variables).toBeUndefined();
+    },
+  );
+});
+
 describe("/api/draft input", () => {
   const secret = { secret: TEST_ENV.PREVIEW_TOKEN };
 
