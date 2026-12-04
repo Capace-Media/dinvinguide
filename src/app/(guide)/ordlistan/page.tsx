@@ -14,7 +14,7 @@ import PageHero from "@/components/shared/heroes/page-hero";
 import LetterFilter from "@/components/features/ordlistan/letter-filter";
 import WordsByLetter from "@/components/features/ordlistan/words-by-letter";
 import alphabet from "@/json/alphabet.json";
-import guides from "@/json/guides.json";
+import { guideLinks } from "@/components/shared/heroes/guide-links";
 import type { RouteSearchParams } from "@/lib/utils/pagination-search-params";
 
 type Props = {
@@ -42,7 +42,7 @@ export default async function Words(props: Props) {
       <PageHero
         breadcrumbs={<GuideBreadcrumbs crumbs={guideTrail("ordlistan")} />}
         page={page}
-        links={guides}
+        links={guideLinks}
         guide="Våra guider"
       />
       <Suspense fallback={<BannerSkeleton />}>

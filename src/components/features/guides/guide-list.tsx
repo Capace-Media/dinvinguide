@@ -5,9 +5,9 @@ import { Fragment, useState } from "react";
 import Banner from "@/components/shared/ads/banner";
 import { listAd } from "@/components/shared/ads/list-ad";
 import {
-  GuideCard,
-  GuideCardSkeleton,
-} from "@/components/shared/pagination/guide-pagination";
+  ContentCard,
+  ContentCardSkeleton,
+} from "@/components/shared/content-card";
 import { Button } from "@/components/ui/button";
 import { SearchInput } from "@/components/ui/search-input";
 import { Spinner } from "@/components/ui/spinner";
@@ -112,7 +112,7 @@ export default function GuideList({
         {isLoading && (
           <ul className={gridClassName}>
             {Array.from({ length: GUIDES_PER_PAGE }).map((_, i) => (
-              <GuideCardSkeleton
+              <ContentCardSkeleton
                 // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton placeholders have no identity
                 key={i}
               />
@@ -125,8 +125,13 @@ export default function GuideList({
           return (
             <Fragment key={page.edges[0].node.id}>
               <ul className={gridClassName}>
-                {page.edges.map((edge) => (
-                  <GuideCard key={edge.node.id} item={edge} uri={uri} />
+                {page.edges.map(({ node }) => (
+                  <ContentCard
+                    key={node.id}
+                    href={`${uri}/${node.slug}`}
+                    title={node.title ?? ""}
+                    image={node.featuredImage?.node}
+                  />
                 ))}
               </ul>
               {ad && <Banner ad={ad} nested />}
@@ -136,7 +141,7 @@ export default function GuideList({
         {isFetchingNextPage && (
           <ul className={gridClassName}>
             {Array.from({ length: GUIDES_PER_PAGE }).map((_, i) => (
-              <GuideCardSkeleton
+              <ContentCardSkeleton
                 // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton placeholders have no identity
                 key={`next-${i}`}
               />

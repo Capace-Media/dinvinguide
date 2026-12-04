@@ -20,7 +20,8 @@ Lists with search, filters and "Ladda fler" (articles, grapes, recipes, drinks, 
 
 ## Look and behaviour
 
-- Title and `SearchInput` (with `total`) on one row. "Rensa filter" appears next to it when something is filtered.
+- Items are `ContentCard`s (`src/components/shared/content-card.tsx`): image, a small label and a title. Map the resource to it in the list; do not write a new card.
+- The title has the thin beige line under it (`my-3 h-1.25 w-full bg-brand-beige`). Title and `SearchInput` (with `total`) on one row. A list with filters has the title on its own row, and the filters and the `SearchInput` on the row below, on the same level. "Rensa filter" appears next to it when something is filtered.
 - Filters are `Button`s with `aria-pressed` (selected: `default`, others: `outline`), not images.
 - A status line (`aria-live="polite"`) only when filtered.
 - A new search or filter keeps the old list on screen, dimmed with `aria-busy`. Skeletons are only for the first load and the next page.
