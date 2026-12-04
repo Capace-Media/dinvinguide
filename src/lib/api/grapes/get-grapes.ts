@@ -40,3 +40,5 @@ export async function getGrapes(
   const data = await wpQuery(GrapesQuery, variables);
   return data?.grapes ?? null;
 }
+
+export type GrapesPage = NonNullable<Awaited<ReturnType<typeof getGrapes>>>;

@@ -12,13 +12,12 @@ import AdMid from "@/components/shared/ads/default/mid";
 import AdBottom from "@/components/shared/ads/default/bottom";
 import PageHero from "@/components/shared/heroes/page-hero";
 import { guideLinks } from "@/components/shared/heroes/guide-links";
-import GrapePagination from "@/components/features/druvguiden/grape-pagination";
-import type { RouteSearchParams } from "@/lib/utils/pagination-search-params";
-
-type Props = {
-  searchParams: Promise<RouteSearchParams>;
-  params: Promise<{ id: string }>;
-};
+import GrapeList from "@/components/features/druvguiden/grape-list";
+import { getGrapes } from "@/lib/api/grapes/get-grapes";
+import { GRAPES_PER_PAGE } from "@/lib/api/grapes/grape-list-constants";
+import { getQueryClient } from "@/lib/get-query-client";
+import { grapesQueryOptions } from "@/lib/queries/grapes";
+import { dehydrate, HydrationBoundary, noop } from "@tanstack/react-query";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage("/druvguiden");
@@ -30,9 +29,25 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function Druvguiden(props: Props) {
-  const searchParams = await props.searchParams;
+export default async function Druvguiden() {
   const page = await getPage("/druvguiden");
+
+  // Prefetch the first page of grapes on the server
+  const queryClient = getQueryClient();
+  await queryClient
+    .infiniteQuery(
+      grapesQueryOptions({}, async ({ after }) => {
+        const grapes = await getGrapes(undefined, {
+          first: GRAPES_PER_PAGE,
+          after,
+          search: "",
+        });
+        if (!grapes) throw new Error("Kunde inte hämta druvorna");
+        return grapes;
+      }),
+    )
+    // A failed prefetch leaves the list to load in the client.
+    .catch(noop);
 
   return (
     <>
@@ -44,7 +59,9 @@ export default async function Druvguiden(props: Props) {
       <Suspense fallback={<BannerSkeleton />}>
         <AdTop />
       </Suspense>
-      <GrapePagination searchParams={searchParams} />
+      <HydrationBoundary state={dehydrate(queryClient)}>
+        <GrapeList />
+      </HydrationBoundary>
       <Suspense fallback={<BannerSkeleton />}>
         <AdMid />
       </Suspense>

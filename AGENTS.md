@@ -77,6 +77,7 @@ Read only the documentation relevant to the current task:
 * Before creating or modifying a route or React component, read `docs/component-architecture.md`.
 * Before creating or modifying user interface code, styles, icons, or loading states, read `docs/ui-conventions.md`.
 * Before creating or modifying tests, read `docs/testing.md`.
+* Before creating or modifying a list with search, filters, pagination or "Ladda fler" (infinite queries on articles, grapes, recipes, drinks and other post types), read `docs/list-queries.md`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

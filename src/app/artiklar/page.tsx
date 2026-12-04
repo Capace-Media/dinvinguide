@@ -2,7 +2,7 @@ import Line from "@/components/shared/line";
 import { getQueryClient } from "@/lib/get-query-client";
 import { getPage } from "@/lib/api/pages/get-pages";
 import { getPosts } from "@/lib/api/posts/get-posts";
-import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
+import { dehydrate, HydrationBoundary, noop } from "@tanstack/react-query";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/utils/seo/build-metadata";
 import Newsletter from "@/components/shared/newsletter/newsletter";
@@ -11,6 +11,10 @@ import AdTop from "@/components/shared/ads/default/top";
 import AdMid from "@/components/shared/ads/default/mid";
 import { Suspense } from "react";
 import AllArticles from "@/components/shared/post/articles";
+import {
+  ARTICLES_PER_PAGE,
+  articlesQueryOptions,
+} from "@/lib/queries/articles";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage("/artiklar");
@@ -22,25 +26,20 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-async function fetchPosts({ pageParam }: { pageParam: string }) {
-  const posts = await getPosts({ first: 16, after: pageParam || undefined });
-
-  return { posts };
-}
-
 export default async function Articles() {
   const queryClient = getQueryClient();
 
-  // Prefetch the initial page of articles on the server
-  await queryClient.prefetchInfiniteQuery({
-    queryKey: ["articles", "", "", ""],
-    queryFn: fetchPosts,
-    initialPageParam: "",
-    getNextPageParam: (lastPage: Awaited<ReturnType<typeof fetchPosts>>) =>
-      lastPage?.posts?.pageInfo?.hasNextPage
-        ? lastPage.posts.pageInfo.endCursor
-        : undefined,
-  });
+  // Prefetch the first page of articles on the server
+  await queryClient
+    .infiniteQuery(
+      articlesQueryOptions({}, async ({ after }) => {
+        const posts = await getPosts({ first: ARTICLES_PER_PAGE, after });
+        if (!posts) throw new Error("Kunde inte hämta artiklarna");
+        return posts;
+      }),
+    )
+    // A failed prefetch leaves the list to load in the client.
+    .catch(noop);
 
   return (
     <>

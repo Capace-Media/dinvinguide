@@ -1,0 +1,31 @@
+# List Queries
+
+Lists with search, filters and "Ladda fler" (articles, grapes, recipes, drinks, ...) work like `/artiklar` and `/druvguiden`. Copy those: `src/lib/queries/grapes.ts`, `src/app/api/grapes/route.ts`, `src/lib/api/grapes/grape-list-params.ts`, `src/app/(guide)/druvguiden/page.tsx` and `src/components/features/druvguiden/grape-list.tsx`.
+
+## Rules
+
+- The page renders the first page on the server (prefetch + `HydrationBoundary`). Search, filters and "Ladda fler" run in the client with TanStack Query against a `GET` route under `src/app/api`.
+- Never read `searchParams` for pagination, search or filters. It makes the page dynamic, so an unknown slug answers 200 instead of 404. A route with a slug exports `generateStaticParams` (`return []`).
+- Never use a Server Action to read a list (see `AGENTS.md`).
+- Use the shared `connectionQueryOptions` and `useConnectionList`. Do not add a hook or a generic list component per resource. Each resource has only a small `xQueryOptions` file, its own params parser and its own list markup.
+- Prefetch with `queryClient.infiniteQuery(...).catch(noop)`, not the deprecated `prefetchInfiniteQuery`, and await it so page 1 is in the HTML.
+- The data function must return `edges[].node` and `pageInfo { hasNextPage, endCursor, total }`.
+- Keep the page size and the filter values in a file without zod: the client imports it.
+
+## Public route
+
+- The client sends a slug or a value from an `as const` list, never a WordPress id. The page size is fixed on the server and a `first` from the client is ignored. `search` is trimmed and capped at 100 characters, `after` at 200. Bad input answers 400 without calling WordPress, and a WordPress failure answers 502.
+- Add the route to `PUBLIC_ROUTES` in `tests/integration/api-auth.test.ts` with a reason. Ask the repository owner first (see `AGENTS.md`).
+- Tests (`docs/testing.md`): the params parser, and `tests/integration/api-input.test.ts` for the route.
+
+## Look and behaviour
+
+- Title and `SearchInput` (with `total`) on one row. "Rensa filter" appears next to it when something is filtered.
+- Filters are `Button`s with `aria-pressed` (selected: `default`, others: `outline`), not images.
+- A status line (`aria-live="polite"`) only when filtered.
+- A new search or filter keeps the old list on screen, dimmed with `aria-busy`. Skeletons are only for the first load and the next page.
+- Search and filters are not in the URL, so a filtered list cannot be linked. Mention it in the PR.
+
+## Not migrated yet
+
+Recipes, drink tips, drink explorer, glossary (`ordlistan`), suppliers (`importorer`), `GuideList` and `/vinatlas/[slug]` still use `searchParams` or an older pattern. Move them when you touch them.
