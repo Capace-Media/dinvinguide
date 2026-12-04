@@ -1,88 +1,39 @@
 "use client";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import blue from "../../../../public/Images/blaa_druvor_kategori.webp";
-import green from "../../../../public/Images/grona_druvor_kategori.webp";
+import { Button } from "@/components/ui/button";
+import type { GrapeType } from "@/lib/api/grapes/grape-list-constants";
 
-export default function GrapeFilter() {
-  const router = useRouter();
+const FILTERS = [
+  { type: undefined, label: "Alla", dot: null },
+  { type: "grona-druvsorter", label: "Gröna", dot: "bg-green-600" },
+  { type: "bla-druvsorter", label: "Blå", dot: "bg-indigo-800" },
+] as const;
+
+export default function GrapeFilter({
+  value,
+  onChange,
+}: {
+  value: GrapeType | undefined;
+  onChange: (type: GrapeType | undefined) => void;
+}) {
   return (
-    <div className="py-10">
-      <h2 className="pb-10">Sortera efter druva</h2>
-      <nav>
-        <ul className="grid grid-cols-3 gap-4">
-          <li>
-            <button
-              type="button"
-              onClick={() => {
-                router.push(`/druvguiden`, { scroll: false });
-              }}
-              className="relative h-55.5 w-full"
-            >
-              <span className="absolute top-0 left-0 z-2 h-full w-full bg-[#3333335a]"></span>
-              <Image
-                src={green}
-                alt="bild på gröna druvor"
-                fill
-                style={{
-                  objectFit: "cover",
-                }}
-              />
-              <p className="center-x center-y absolute z-4 border-b-2 border-white font-sub text-[26px] text-white">
-                Alla Druvor
-              </p>
-            </button>
-          </li>
-          <li>
-            <button
-              type="button"
-              onClick={() => {
-                router.push(`/druvguiden?filter=grona-druvsorter`, {
-                  scroll: false,
-                });
-              }}
-              className="relative h-55.5 w-full"
-            >
-              <span className="absolute top-0 left-0 z-2 h-full w-full bg-[#3333335a]"></span>
-              <Image
-                src={green}
-                alt="bild på gröna druvor"
-                fill
-                style={{
-                  objectFit: "cover",
-                }}
-              />
-              <p className="center-x center-y absolute z-4 border-b-2 border-white font-sub text-[26px] text-white">
-                Gröna druvor
-              </p>
-            </button>
-          </li>
-          <li>
-            <button
-              type="button"
-              onClick={() => {
-                router.push(`/druvguiden?filter=bla-druvsorter`, {
-                  scroll: false,
-                });
-              }}
-              className="relative h-55.5 w-full"
-            >
-              <span className="absolute top-0 left-0 z-2 h-full w-full bg-[#3333335a]"></span>
-              <Image
-                src={blue}
-                alt="bild på blå druvor"
-                fill
-                style={{
-                  objectFit: "cover",
-                }}
-              />
-              <p className="center-x center-y absolute z-4 border-b-2 border-white font-sub text-[26px] text-white">
-                Blåa druvor
-              </p>
-            </button>
-          </li>
-        </ul>
-      </nav>
+    <div role="group" aria-label="Visa druvor" className="flex flex-wrap gap-2">
+      {FILTERS.map((filter) => {
+        const selected = value === filter.type;
+        return (
+          <Button
+            key={filter.label}
+            variant={selected ? "default" : "outline"}
+            className="rounded-full"
+            aria-pressed={selected}
+            onClick={() => onChange(filter.type)}
+          >
+            <span>
+              {filter.label}
+              <span className="max-md:sr-only"> druvor</span>
+            </span>
+          </Button>
+        );
+      })}
     </div>
   );
 }

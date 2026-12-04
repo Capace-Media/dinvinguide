@@ -169,6 +169,53 @@ describe("/api/guides input", () => {
   });
 });
 
+describe("/api/grapes input", () => {
+  async function grapes(params: Record<string, string>) {
+    const { GET } = await import("../../src/app/api/grapes/route");
+    resetBackend();
+    const response = await GET(get("/api/grapes", params));
+    const [call] = backend.wpQuery.mock.calls as unknown as unknown[][];
+    return { status: response.status, variables: call?.[1] };
+  }
+
+  test("asks for the first 16 grapes", async () => {
+    const { variables } = await grapes({});
+    expect(variables).toEqual({ first: 16, after: undefined, search: "" });
+  });
+
+  test("narrows to a grape type and passes the cursor on", async () => {
+    const { variables } = await grapes({
+      type: "bla-druvsorter",
+      after: "cursor-a",
+    });
+    expect(variables).toMatchObject({
+      id: "bla-druvsorter",
+      first: 16,
+      after: "cursor-a",
+    });
+  });
+
+  test("passes a trimmed search on, and none when it is empty", async () => {
+    expect((await grapes({ search: "  merlot " })).variables).toMatchObject({
+      search: "merlot",
+    });
+    expect((await grapes({ search: "  " })).variables).toMatchObject({
+      search: "",
+    });
+  });
+
+  test("ignores a page size sent by the client", async () => {
+    const { variables } = await grapes({ first: "5000" });
+    expect(variables).toMatchObject({ first: 16 });
+  });
+
+  test("answers 400 without asking WordPress for a grape type that is not listed", async () => {
+    const { status, variables } = await grapes({ type: "roda-druvsorter" });
+    expect(status).toBe(400);
+    expect(variables).toBeUndefined();
+  });
+});
+
 describe("/api/draft input", () => {
   const secret = { secret: TEST_ENV.PREVIEW_TOKEN };
 
