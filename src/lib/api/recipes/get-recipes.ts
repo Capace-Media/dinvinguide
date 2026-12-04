@@ -52,11 +52,13 @@ export async function getRecipesByCategory(
   return data?.recipeCategory?.recipes ?? null;
 }
 
+// `slug` is the chef's WordPress slug. WordPress does not find a chef by its
+// URI (`/gastskribent/<slug>/`), so the lookup is by slug.
 export async function getChefRecipes(
-  uri: string,
+  slug: string,
   variables: RecipesQueryVariables,
 ) {
-  const data = await wpQuery(ChefRecipesQuery, { ...variables, id: uri });
+  const data = await wpQuery(ChefRecipesQuery, { ...variables, id: slug });
   return data?.guestWriter ?? null;
 }
 

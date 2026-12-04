@@ -1,18 +1,17 @@
-import { getPage } from "@/lib/api/pages/get-pages";
+import { dehydrate, HydrationBoundary, noop } from "@tanstack/react-query";
 import type { Metadata } from "next";
-import { buildMetadata } from "@/lib/utils/seo/build-metadata";
-import Newsletter from "@/components/shared/newsletter/newsletter";
+import { Suspense } from "react";
+import RecipeList from "@/components/features/recept/recipe-list/recipe-list";
 import { BannerSkeleton } from "@/components/shared/ads/banner";
 import AdTop from "@/components/shared/ads/default/top";
-import AdMid from "@/components/shared/ads/default/mid";
-import { Suspense } from "react";
+import Newsletter from "@/components/shared/newsletter/newsletter";
 import SectionSeparator from "@/components/shared/section-separator";
-import RecipeBankRecipes from "@/components/features/recept/receptbanken/recipe-bank-recipes";
-import type { RouteSearchParams } from "@/lib/utils/pagination-search-params";
-
-type Props = {
-  searchParams: Promise<RouteSearchParams>;
-};
+import { getDefaultAds } from "@/lib/api/ads/get-ads";
+import { getPage } from "@/lib/api/pages/get-pages";
+import { getRecipeList } from "@/lib/api/recipes/get-recipe-list";
+import { getQueryClient } from "@/lib/get-query-client";
+import { recipesQueryOptions } from "@/lib/queries/recipes";
+import { buildMetadata } from "@/lib/utils/seo/build-metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage("/recept");
@@ -24,19 +23,38 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function RecipesBank(props: Props) {
-  const searchParams = await props.searchParams;
+export default async function RecipesBank() {
+  // Prefetch the first page of recipes on the server
+  const queryClient = getQueryClient();
+  const prefetch = queryClient
+    .infiniteQuery(
+      recipesQueryOptions({}, async ({ after }) => {
+        const recipes = await getRecipeList({ after });
+        if (!recipes) throw new Error("Kunde inte hämta recepten");
+        return recipes;
+      }),
+    )
+    // A failed prefetch leaves the list to load in the client.
+    .catch(noop);
+  const [ads] = await Promise.all([getDefaultAds(), prefetch]);
 
   return (
     <div>
       <Suspense fallback={<BannerSkeleton />}>
         <AdTop />
       </Suspense>
-      <RecipeBankRecipes searchParams={searchParams} />
+      <HydrationBoundary state={dehydrate(queryClient)}>
+        <RecipeList
+          heading={
+            <>
+              <p className="text-[14px] uppercase">receptbanken</p>
+              <h1>Utforska alla recept</h1>
+            </>
+          }
+          ads={ads}
+        />
+      </HydrationBoundary>
       <SectionSeparator />
-      <Suspense fallback={<BannerSkeleton />}>
-        <AdMid />
-      </Suspense>
       <Newsletter />
     </div>
   );

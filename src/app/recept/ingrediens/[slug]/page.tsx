@@ -5,10 +5,8 @@ import {
 } from "@/lib/api/recipes/get-recipes";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/utils/seo/build-metadata";
-import type { RouteSearchParams } from "@/lib/utils/pagination-search-params";
 
 type Props = {
-  searchParams: Promise<RouteSearchParams>;
   params: Promise<{ slug: string }>;
 };
 
@@ -30,14 +28,7 @@ export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
 }
 
-export default async function Maltider(props: Props) {
+export default async function Ingredients(props: Props) {
   const params = await props.params;
-  const searchParams = await props.searchParams;
-  return (
-    <RecipeCategoryTemplate
-      searchParams={searchParams}
-      params={params}
-      mainSlug="ingrediens"
-    />
-  );
+  return <RecipeCategoryTemplate slug={params.slug} mainSlug="ingrediens" />;
 }

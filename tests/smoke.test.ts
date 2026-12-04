@@ -97,7 +97,8 @@ const countAds = (html: string) => html.split('data-ad-slot="true"').length - 1;
 //
 // The pages with a list (/artiklar, /druvguiden, /vinatlas, /vinskolan) show the
 // top ad above the list and one ad after each page of the list. The first page
-// is in the HTML, so that is top + mid.
+// is in the HTML, so that is top + mid. The recipe lists (/recept/receptbanken,
+// /recept/drycker) work the same way.
 const ROUTES: Array<{ path: string; ads: number }> = [
   // default page type
   { path: "/", ads: 3 },
@@ -108,7 +109,7 @@ const ROUTES: Array<{ path: string; ads: number }> = [
   { path: "/guide", ads: 3 },
   { path: "/recept", ads: 3 },
   { path: "/recept/receptbanken", ads: 2 },
-  { path: "/recept/drycker", ads: 3 },
+  { path: "/recept/drycker", ads: 2 },
   { path: "/vinatlas", ads: 2 },
   { path: "/vin-tv", ads: 3 },
   { path: "/druvguiden", ads: 2 },

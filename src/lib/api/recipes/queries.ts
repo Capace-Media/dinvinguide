@@ -226,7 +226,7 @@ export const ChefRecipesQuery = graphql(`
     $last: Int
     $search: String
   ) {
-    guestWriter(id: $id, idType: URI) {
+    guestWriter(id: $id, idType: SLUG) {
       name
       recipes(
         after: $after

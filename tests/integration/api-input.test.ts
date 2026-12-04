@@ -216,6 +216,58 @@ describe("/api/grapes input", () => {
   });
 });
 
+describe("/api/recipes input", () => {
+  async function recipes(params: Record<string, string>) {
+    const { GET } = await import("../../src/app/api/recipes/route");
+    resetBackend();
+    const response = await GET(get("/api/recipes", params));
+    const [call] = backend.wpQuery.mock.calls as unknown as unknown[][];
+    return { status: response.status, variables: call?.[1] };
+  }
+
+  test("asks for the first 16 recipes", async () => {
+    const { variables } = await recipes({});
+    expect(variables).toEqual({ first: 16, after: undefined, search: "" });
+  });
+
+  test("reads a child category by its URI, with the cursor and search", async () => {
+    const { variables } = await recipes({
+      category: "frukost",
+      main: "maltider",
+      after: "cursor-a",
+      search: "  ägg ",
+    });
+    expect(variables).toEqual({
+      id: "/receptkategorier/maltider/frukost",
+      first: 16,
+      after: "cursor-a",
+      search: "ägg",
+    });
+  });
+
+  test("reads the recipes of a chef", async () => {
+    const { variables } = await recipes({ chef: "magnus" });
+    expect(variables).toMatchObject({ id: "magnus", first: 16 });
+  });
+
+  test("ignores a page size sent by the client", async () => {
+    const { variables } = await recipes({ first: "5000" });
+    expect(variables).toMatchObject({ first: 16 });
+  });
+
+  test.each([
+    [{ category: "/receptkategorier/maltider/frukost" }],
+    [{ chef: "../admin" }],
+    [{ category: "frukost", main: "drycker" }],
+    [{ category: "frukost", chef: "magnus" }],
+    [{ main: "maltider" }],
+  ])("answers 400 without asking WordPress for %j", async (params) => {
+    const { status, variables } = await recipes(params);
+    expect(status).toBe(400);
+    expect(variables).toBeUndefined();
+  });
+});
+
 describe("/api/draft input", () => {
   const secret = { secret: TEST_ENV.PREVIEW_TOKEN };
 

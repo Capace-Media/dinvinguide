@@ -137,12 +137,13 @@ export default function RecipeHero({
             </ul>
           </div>
           <div>
-            {author && (
+            {/* A recipe can lack a chef: the list is then empty, not null. */}
+            {author?.[0]?.slug && (
               <Link
                 className={`flex items-center gap-3 pt-10 text-[14px] text-brand-secondary italic lg:hover:underline`}
-                href={`/recept/kockar/${author[0]?.slug}`}
+                href={`/recept/kockar/${author[0].slug}`}
               >
-                recept av {author[0]?.name} <ArrowRight />
+                recept av {author[0].name} <ArrowRight />
               </Link>
             )}
           </div>
