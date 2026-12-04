@@ -32,4 +32,4 @@ Lists with search, filters and "Ladda fler" (articles, grapes, recipes, drinks, 
 
 ## Not migrated yet
 
-Drink explorer, glossary (`ordlistan`), suppliers (`importorer`) and `GuideList` (its own query, not `useConnectionList`) still use `searchParams` or an older pattern. Move them when you touch them.
+Glossary (`ordlistan`), suppliers (`importorer`) and `GuideList` (its own query, not `useConnectionList`) still use `searchParams` or an older pattern. Move them when you touch them.

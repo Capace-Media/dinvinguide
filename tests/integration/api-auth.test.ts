@@ -47,6 +47,7 @@ const PUBLIC_ROUTES: Readonly<Record<string, string>> = {
   "/api/grapes": "Read-only list of the grape guide pages.",
   "/api/recipes": "Read-only list of published recipes, by category or chef.",
   "/api/drink-tips": "Read-only list of published drink tips.",
+  "/api/drinks": "Read-only list of published drinks for the drink explorer.",
   "/api/search": "Read-only site search over published content.",
   "/api/disable-draft": "Only turns draft mode off; grants nothing.",
 };

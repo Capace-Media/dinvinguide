@@ -84,8 +84,8 @@ export const PreviewDrinkQuery = graphql(`
 `);
 
 export const DrinksQuery = graphql(`
-  query Drinks($after: String, $before: String, $first: Int, $last: Int) {
-    drinks(after: $after, before: $before, first: $first, last: $last) {
+  query Drinks($after: String, $first: Int, $search: String) {
+    drinks(after: $after, first: $first, where: { search: $search }) {
       pageInfo {
         endCursor
         hasNextPage
