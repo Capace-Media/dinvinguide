@@ -37,9 +37,8 @@ export type AuthorsQuery = { acfOptionsSkribenter: { acf_skribenter: { skribente
 
 export type DrinkTipsQueryVariables = Exact<{
   after?: string | null | undefined;
-  before?: string | null | undefined;
   first?: number | null | undefined;
-  last?: number | null | undefined;
+  search?: string | null | undefined;
 }>;
 
 
@@ -1940,8 +1939,8 @@ fragment PostCardFields on Post {
   }
 }`) as unknown as TypedDocumentString<AuthorsQuery, AuthorsQueryVariables>;
 export const DrinkTipsDocument = new TypedDocumentString(`
-    query DrinkTips($after: String, $before: String, $first: Int, $last: Int) {
-  drinktips(after: $after, before: $before, first: $first, last: $last) {
+    query DrinkTips($after: String, $first: Int, $search: String) {
+  drinktips(after: $after, first: $first, where: { search: $search }) {
     pageInfo {
       endCursor
       hasNextPage
