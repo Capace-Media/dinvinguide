@@ -32,4 +32,4 @@ Lists with search, filters and "Ladda fler" (articles, grapes, recipes, drinks, 
 
 ## Not migrated yet
 
-Recipes, drink tips, drink explorer, glossary (`ordlistan`), suppliers (`importorer`), `GuideList` and `/vinatlas/[slug]` still use `searchParams` or an older pattern. Move them when you touch them.
+Drink tips, drink explorer, glossary (`ordlistan`), suppliers (`importorer`), `GuideList` and `/vinatlas/[slug]` still use `searchParams` or an older pattern. Move them when you touch them.

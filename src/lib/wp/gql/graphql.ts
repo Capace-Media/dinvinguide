@@ -4173,7 +4173,7 @@ fragment RecipeListFields on RecipeConnection {
 }`) as unknown as TypedDocumentString<RecipesByCategoryQuery, RecipesByCategoryQueryVariables>;
 export const ChefRecipesDocument = new TypedDocumentString(`
     query ChefRecipes($id: ID!, $after: String, $before: String, $first: Int, $last: Int, $search: String) {
-  guestWriter(id: $id, idType: URI) {
+  guestWriter(id: $id, idType: SLUG) {
     name
     recipes(
       after: $after

@@ -74,5 +74,11 @@ export function connectionQueryOptions<TPage extends Connection>({
         : undefined,
     // While a new search loads, the previous list stays on screen.
     placeholderData: keepPreviousData,
+    // The first page comes from a cached page (ISR), so it is older than any
+    // short `staleTime` and would be fetched again on every visit. An open tab
+    // does not refetch its pages when it gets focus either, which for a list
+    // with several pages would be one request per page. A visitor sees newer
+    // items when the page is loaded again, and a new search is a new key.
+    staleTime: Infinity,
   });
 }
