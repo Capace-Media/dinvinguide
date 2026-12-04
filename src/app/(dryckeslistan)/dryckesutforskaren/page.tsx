@@ -1,27 +1,22 @@
-import { getPage } from "@/lib/api/pages/get-pages";
+import { dehydrate, HydrationBoundary, noop } from "@tanstack/react-query";
 import type { Metadata } from "next";
-import { buildMetadata } from "@/lib/utils/seo/build-metadata";
-import { BannerSkeleton } from "@/components/shared/ads/banner";
-import DlTop from "@/components/shared/ads/dl/top";
-import DlMid from "@/components/shared/ads/dl/mid";
-import DlBottom from "@/components/shared/ads/dl/bottom";
 import { Suspense } from "react";
+import DrinkList from "@/components/features/dryckesutforskaren/drink-list";
+import { BannerSkeleton } from "@/components/shared/ads/banner";
+import DlBottom from "@/components/shared/ads/dl/bottom";
+import DlTop from "@/components/shared/ads/dl/top";
 import DLHero from "@/components/shared/heroes/dl-hero";
 import TopListLinks from "@/components/shared/top-list-links";
-import WineExplorer from "@/components/features/dryckesutforskaren/wine-explorer";
+import { getDlAds } from "@/lib/api/ads/get-ads";
+import { getDrinkList } from "@/lib/api/drinks/get-drink-list";
+import { getPage } from "@/lib/api/pages/get-pages";
+import { getQueryClient } from "@/lib/get-query-client";
+import { drinksQueryOptions } from "@/lib/queries/drinks";
 import handleParse from "@/lib/utils/handle-parse";
-import type { RouteSearchParams } from "@/lib/utils/pagination-search-params";
-async function getSEO() {
-  const data = await getPage("/dryckesutforskaren");
-  return data;
-}
-
-type Props = {
-  searchParams: Promise<RouteSearchParams>;
-};
+import { buildMetadata } from "@/lib/utils/seo/build-metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const page = await getSEO();
+  const page = await getPage("/dryckesutforskaren");
 
   return buildMetadata({
     path: "/dryckesutforskaren",
@@ -30,9 +25,24 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function Drinks(props: Props) {
-  const searchParams = await props.searchParams;
-  const page = await getSEO();
+export default async function Drinks() {
+  // Prefetch the first page of drinks on the server
+  const queryClient = getQueryClient();
+  const prefetch = queryClient
+    .infiniteQuery(
+      drinksQueryOptions({}, async ({ after }) => {
+        const drinks = await getDrinkList({ after });
+        if (!drinks) throw new Error("Kunde inte hämta dryckerna");
+        return drinks;
+      }),
+    )
+    // A failed prefetch leaves the list to load in the client.
+    .catch(noop);
+  const [page, ads] = await Promise.all([
+    getPage("/dryckesutforskaren"),
+    getDlAds(),
+    prefetch,
+  ]);
 
   return (
     <>
@@ -43,10 +53,9 @@ export default async function Drinks(props: Props) {
       <Suspense fallback={<BannerSkeleton tone="bg-brand-dl" />}>
         <DlTop />
       </Suspense>
-      <WineExplorer searchParams={searchParams} />
-      <Suspense fallback={<BannerSkeleton tone="bg-brand-dl" />}>
-        <DlMid />
-      </Suspense>
+      <HydrationBoundary state={dehydrate(queryClient)}>
+        <DrinkList ads={ads} />
+      </HydrationBoundary>
       <TopListLinks />
       <Suspense fallback={<BannerSkeleton tone="bg-brand-dl" />}>
         <DlBottom />
