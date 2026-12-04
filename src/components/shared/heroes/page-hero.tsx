@@ -1,8 +1,8 @@
 import handleParse from "@/lib/utils/handle-parse";
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import GuideLinkList from "./guide-link-list";
 import type { GuideLink } from "./guide-links";
 
 export interface PageHeroContent {
@@ -63,23 +63,7 @@ export default function PageHero({
               </div>
             </div>
 
-            <ul className="flex flex-wrap gap-3 pt-4">
-              {links?.map((node) => {
-                return (
-                  <li
-                    className="border-b-2 border-brand-primary"
-                    key={node?.id}
-                  >
-                    <Link
-                      className="text-[14px] text-brand-primary uppercase"
-                      href={`${node?.uri}`}
-                    >
-                      {node?.name}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+            {links && <GuideLinkList links={links} />}
           </div>
         </div>
 

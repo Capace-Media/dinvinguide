@@ -55,9 +55,11 @@ export default function GrapeList({ ads }: { ads: AdSlots }) {
 
   return (
     <section className="layout bg-white">
-      <div className="pb-4 md:flex md:items-center md:justify-between">
-        <h2>Utforska druvor från hela världen</h2>
-        <div className="flex gap-3 max-md:pt-4">
+      <h2>Utforska druvor från hela världen</h2>
+      <div className="my-3 h-1.25 w-full bg-brand-beige"></div>
+      <div className="flex flex-col gap-4 pb-4 md:flex-row md:items-center md:justify-between">
+        <GrapeFilter value={type} onChange={setType} />
+        <div className="flex gap-3">
           {(search || type) && (
             <Button
               variant="outline"
@@ -76,9 +78,6 @@ export default function GrapeList({ ads }: { ads: AdSlots }) {
             total={total}
           />
         </div>
-      </div>
-      <div className="pb-4">
-        <GrapeFilter value={type} onChange={setType} />
       </div>
 
       {error && <p role="alert">Något gick fel. Försök igen om en stund.</p>}

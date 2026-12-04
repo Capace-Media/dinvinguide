@@ -1,6 +1,7 @@
 import GuideBreadcrumbs from "@/components/shared/breadcrumbs/guide-breadcrumbs";
 import { guideTrail } from "@/lib/utils/seo/schema/build-breadcrumb-schema";
 import PageHero from "@/components/shared/heroes/page-hero";
+import { guideLinks } from "@/components/shared/heroes/guide-links";
 import { getPage } from "@/lib/api/pages/get-pages";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/utils/seo/build-metadata";
@@ -44,6 +45,7 @@ export default async function ProducenterPage() {
       <PageHero
         breadcrumbs={<GuideBreadcrumbs crumbs={guideTrail("importorer")} />}
         page={data}
+        links={guideLinks}
       />
       <Suspense fallback={<BannerSkeleton />}>
         <AdTop />

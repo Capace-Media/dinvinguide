@@ -11,6 +11,7 @@ import AdMid from "@/components/shared/ads/default/mid";
 import AdBottom from "@/components/shared/ads/default/bottom";
 import { Suspense } from "react";
 import PageHero from "@/components/shared/heroes/page-hero";
+import { guideLinks } from "@/components/shared/heroes/guide-links";
 import ExploreGuides from "@/components/shared/explore-guides";
 
 async function getGuidePage() {
@@ -38,6 +39,7 @@ export default async function GuidePage() {
       <PageHero
         breadcrumbs={<GuideBreadcrumbs crumbs={guideTrail()} />}
         page={page}
+        links={guideLinks}
       />
       <Suspense fallback={<BannerSkeleton />}>
         <AdTop />
