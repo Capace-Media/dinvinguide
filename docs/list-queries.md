@@ -20,6 +20,7 @@ Lists with search, filters and "Ladda fler" (articles, grapes, recipes, drinks, 
 
 ## Look and behaviour
 
+- Items are `ContentCard`s (`src/components/shared/content-card.tsx`): image, a small label and a title. Map the resource to it in the list; do not write a new card.
 - Title and `SearchInput` (with `total`) on one row. "Rensa filter" appears next to it when something is filtered.
 - Filters are `Button`s with `aria-pressed` (selected: `default`, others: `outline`), not images.
 - A status line (`aria-live="polite"`) only when filtered.

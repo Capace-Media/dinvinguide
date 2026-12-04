@@ -1,4 +1,4 @@
-import Recipe from "@/components/features/recept/recipe-list/recipe-list-item";
+import { ContentCard } from "@/components/shared/content-card";
 import { getDrinkRecipes } from "@/lib/api/recipes/get-recipes";
 import { MoveRight } from "lucide-react";
 import Link from "next/link";
@@ -20,13 +20,15 @@ export default async function Drinks() {
           </Link>
         </div>
         <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {recipes.map((recipe) => {
-            return (
-              <li key={recipe?.id} className="relative">
-                <Recipe recipe={recipe} />
-              </li>
-            );
-          })}
+          {recipes.map((recipe) => (
+            <ContentCard
+              key={recipe?.id}
+              href={`/recept/${recipe?.slug}`}
+              title={recipe?.title ?? ""}
+              label={recipe?.acf_recipe?.skrivetAv?.[0]?.name ?? "DinVinguide"}
+              image={recipe?.featuredImage?.node}
+            />
+          ))}
         </ul>
       </div>
     </div>
