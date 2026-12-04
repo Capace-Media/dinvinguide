@@ -4,9 +4,12 @@ import { getImageProps } from "next/image";
 export default function Banner({
   ad,
   priority = false,
+  nested = false,
 }: {
   ad: Ad;
   priority?: boolean;
+  // Inside a section that already has the page padding (an ad in a list).
+  nested?: boolean;
 }) {
   const mobile = ad.mobile ?? ad.desktop;
   const alt = mobile.altText || ad.title;
@@ -35,7 +38,10 @@ export default function Banner({
   return (
     // data-ad-slot is a stable hook for the smoke tests — counting <picture>
     // would break the moment anything else on the site uses one.
-    <div className="layout contain bg-white" data-ad-slot>
+    <div
+      className={nested ? "contain bg-white" : "layout contain bg-white"}
+      data-ad-slot
+    >
       <div className="flex items-center justify-center">
         <div className="block h-64 w-70 lg:h-50 lg:w-245 lg:duration-300 lg:ease-in-out lg:hover:scale-[1.01] lg:hover:shadow-lg">
           <a

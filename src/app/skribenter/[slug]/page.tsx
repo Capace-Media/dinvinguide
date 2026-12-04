@@ -1,11 +1,10 @@
+import { getDefaultAds } from "@/lib/api/ads/get-ads";
 import { getAuthor } from "@/lib/api/authors/get-authors";
 
 import ExplorePages from "@/components/shared/explore-pages";
 import Newsletter from "@/components/shared/newsletter/newsletter";
 import { BannerSkeleton } from "@/components/shared/ads/banner";
 import AdTop from "@/components/shared/ads/default/top";
-import AdMid from "@/components/shared/ads/default/mid";
-import AdBottom from "@/components/shared/ads/default/bottom";
 import { Suspense } from "react";
 
 import type { Metadata } from "next";
@@ -68,7 +67,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function SingleAuthorPage(props: Props) {
   const params = await props.params;
 
-  const data = await getAuthorData(params?.slug);
+  const [data, ads] = await Promise.all([
+    getAuthorData(params?.slug),
+    getDefaultAds(),
+  ]);
 
   if (!data) {
     return notFound();
@@ -94,15 +96,10 @@ export default async function SingleAuthorPage(props: Props) {
         <AllArticles
           authorName={params?.slug}
           title={`${data?.firstName + (data?.firstName?.endsWith("s") ? "" : "s")} artiklar`}
+          ads={ads}
         />
       </div>
-      <Suspense fallback={<BannerSkeleton />}>
-        <AdMid />
-      </Suspense>
       <ExplorePages />
-      <Suspense fallback={<BannerSkeleton />}>
-        <AdBottom />
-      </Suspense>
       <Newsletter />
     </div>
   );

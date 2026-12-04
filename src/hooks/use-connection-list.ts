@@ -11,7 +11,8 @@ type NodeOf<TPage extends Connection> = TPage["edges"][number]["node"];
 
 function selectItems<TPage extends Connection>(data: InfiniteData<TPage>) {
   return {
-    items: data.pages.flatMap((page) =>
+    // The items of each loaded page, so a list can put something between pages.
+    pages: data.pages.map((page) =>
       page.edges.map(
         (edge: TPage["edges"][number]): NodeOf<TPage> => edge.node,
       ),
@@ -21,7 +22,7 @@ function selectItems<TPage extends Connection>(data: InfiniteData<TPage>) {
   };
 }
 
-// A cursor-paged list from WordPress: the items of every loaded page, and what
+// A cursor-paged list from WordPress: the items of each loaded page, and what
 // is needed to load more. Pass the options of a resource, for example
 // `useConnectionList(articlesQueryOptions({ search }))`. Lists with the same
 // options share their cache, and with the server prefetch.
@@ -40,7 +41,7 @@ export function useConnectionList<TPage extends Connection>(
   });
 
   return {
-    items: query.data?.items ?? [],
+    pages: query.data?.pages ?? [],
     total: query.data?.total,
     error: query.error,
     isLoading: query.isLoading,

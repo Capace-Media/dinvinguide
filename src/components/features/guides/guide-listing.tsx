@@ -1,4 +1,5 @@
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
+import { getDefaultAds } from "@/lib/api/ads/get-ads";
 import { getGuideList } from "@/lib/api/guides/get-guide-list";
 import { getQueryClient } from "@/lib/get-query-client";
 import GuideList, { type GuideListProps } from "./guide-list";
@@ -6,9 +7,9 @@ import { guideListQuery } from "./guide-list-query";
 
 // Prefetches the first page on the server so the list is in the HTML, then
 // hands over to the client list for "Ladda fler" and search.
-export default async function GuideListing(props: GuideListProps) {
+export default async function GuideListing(props: Omit<GuideListProps, "ads">) {
   const queryClient = getQueryClient();
-  await queryClient.prefetchInfiniteQuery(
+  const prefetch = queryClient.prefetchInfiniteQuery(
     guideListQuery(props.guide, "", async ({ guide, after, search }) => {
       const page = await getGuideList({
         guide,
@@ -19,10 +20,11 @@ export default async function GuideListing(props: GuideListProps) {
       return page;
     }),
   );
+  const [ads] = await Promise.all([getDefaultAds(), prefetch]);
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <GuideList {...props} />
+      <GuideList {...props} ads={ads} />
     </HydrationBoundary>
   );
 }

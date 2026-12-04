@@ -1,5 +1,6 @@
 import GuideBreadcrumbs from "@/components/shared/breadcrumbs/guide-breadcrumbs";
 import { guideTrail } from "@/lib/utils/seo/schema/build-breadcrumb-schema";
+import { getDefaultAds } from "@/lib/api/ads/get-ads";
 import { getPage } from "@/lib/api/pages/get-pages";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/utils/seo/build-metadata";
@@ -8,8 +9,6 @@ import { Suspense } from "react";
 import Newsletter from "@/components/shared/newsletter/newsletter";
 import { BannerSkeleton } from "@/components/shared/ads/banner";
 import AdTop from "@/components/shared/ads/default/top";
-import AdMid from "@/components/shared/ads/default/mid";
-import AdBottom from "@/components/shared/ads/default/bottom";
 import PageHero from "@/components/shared/heroes/page-hero";
 import { guideLinks } from "@/components/shared/heroes/guide-links";
 import GrapeList from "@/components/features/druvguiden/grape-list";
@@ -34,7 +33,7 @@ export default async function Druvguiden() {
 
   // Prefetch the first page of grapes on the server
   const queryClient = getQueryClient();
-  await queryClient
+  const prefetch = queryClient
     .infiniteQuery(
       grapesQueryOptions({}, async ({ after }) => {
         const grapes = await getGrapes(undefined, {
@@ -48,6 +47,7 @@ export default async function Druvguiden() {
     )
     // A failed prefetch leaves the list to load in the client.
     .catch(noop);
+  const [ads] = await Promise.all([getDefaultAds(), prefetch]);
 
   return (
     <>
@@ -60,15 +60,9 @@ export default async function Druvguiden() {
         <AdTop />
       </Suspense>
       <HydrationBoundary state={dehydrate(queryClient)}>
-        <GrapeList />
+        <GrapeList ads={ads} />
       </HydrationBoundary>
-      <Suspense fallback={<BannerSkeleton />}>
-        <AdMid />
-      </Suspense>
       <Newsletter />
-      <Suspense fallback={<BannerSkeleton />}>
-        <AdBottom />
-      </Suspense>
     </>
   );
 }
