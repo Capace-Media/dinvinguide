@@ -23,10 +23,12 @@ import { type GuideListFetcher, guideListQuery } from "./guide-list-query";
 
 const fetchGuideListPage: GuideListFetcher = async ({
   guide,
+  parent,
   after,
   search,
 }) => {
   const params = new URLSearchParams({ guide });
+  if (parent) params.set("parent", parent);
   if (after) params.set("after", after);
   if (search) params.set("search", search);
 
@@ -42,6 +44,10 @@ export interface GuideListProps {
   uri: string;
   // DOM id of the list.
   idString: string;
+  // The slug of a wine atlas page: lists its child pages, without a search.
+  parent?: string;
+  // Classes of the section. Use it where the list sits inside a `layout`.
+  className?: string;
   // An ad is shown after each page of guides.
   ads: AdSlots;
 }
@@ -53,6 +59,8 @@ export default function GuideList({
   title,
   uri,
   idString,
+  parent,
+  className = "layout bg-white",
   ads,
 }: GuideListProps) {
   const [search, setSearch] = useState("");
@@ -67,7 +75,7 @@ export default function GuideList({
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = useInfiniteQuery(guideListQuery(guide, term, fetchGuideListPage));
+  } = useInfiniteQuery(guideListQuery(guide, term, fetchGuideListPage, parent));
 
   const pages = data?.pages ?? [];
   const isEmpty = pages.every((page) => page.edges.length === 0);
@@ -85,15 +93,17 @@ export default function GuideList({
     isSearchPending || (isFetching && !isFetchingNextPage && !isLoading);
 
   return (
-    <section className="layout bg-white">
+    <section className={className}>
       <div className="flex items-center justify-between pb-10">
         <h2>{title}</h2>
-        <SearchInput
-          placeholder="Sök..."
-          value={search}
-          onChange={setSearch}
-          total={term ? total : undefined}
-        />
+        {!parent && (
+          <SearchInput
+            placeholder="Sök..."
+            value={search}
+            onChange={setSearch}
+            total={term ? total : undefined}
+          />
+        )}
       </div>
 
       {error && <p role="alert">Något gick fel. Försök igen om en stund.</p>}

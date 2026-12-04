@@ -149,13 +149,20 @@ describe("/api/guides input", () => {
     expect(variables).toMatchObject({ first: 16, search: undefined });
   });
 
-  test("ignores a page size or parent sent by the client", async () => {
-    const { variables } = await guides({
+  test("ignores a page size sent by the client", async () => {
+    const { variables } = await guides({ guide: "atlas", first: "5000" });
+    expect(variables).toMatchObject({ first: 16, parent: ATLAS_PARENT });
+  });
+
+  // `parent` is the slug of a wine atlas page. A WordPress id is not one, so
+  // the client still cannot point the route at another page.
+  test("answers 400 for a WordPress id as parent, without asking WordPress", async () => {
+    const { status, variables } = await guides({
       guide: "atlas",
-      first: "5000",
       parent: SCHOOL_PARENT,
     });
-    expect(variables).toMatchObject({ first: 16, parent: ATLAS_PARENT });
+    expect(status).toBe(400);
+    expect(variables).toBeUndefined();
   });
 
   test.each<Record<string, string>>([

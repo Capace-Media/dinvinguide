@@ -43,6 +43,38 @@ describe("parseGuideListParams", () => {
     );
   });
 
+  describe("parent", () => {
+    it("accepts the slug of a wine atlas page", () => {
+      expect(
+        parseGuideListParams({ guide: "atlas", parent: "vinlandet-italien" })
+          ?.parent,
+      ).toBe("vinlandet-italien");
+    });
+
+    // The route is public: only a slug is accepted, never a path or an id.
+    it("rejects anything that is not a plain slug", () => {
+      for (const parent of [
+        "",
+        "../vinatlas",
+        "a/b",
+        "A B",
+        "cG9zdDo0NzcyMQ==",
+        "a".repeat(101),
+      ]) {
+        expect(parseGuideListParams({ guide: "atlas", parent })).toBeNull();
+      }
+    });
+
+    it("only applies to the wine atlas, and without a search", () => {
+      expect(
+        parseGuideListParams({ guide: "school", parent: "alsace-skolan" }),
+      ).toBeNull();
+      expect(
+        parseGuideListParams({ guide: "atlas", parent: "x", search: "a" }),
+      ).toBeNull();
+    });
+  });
+
   it("ignores page sizes sent by the client", () => {
     expect(
       parseGuideListParams({ guide: "atlas", first: "5000" }),

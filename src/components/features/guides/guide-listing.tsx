@@ -9,18 +9,33 @@ import { guideListQuery } from "./guide-list-query";
 // hands over to the client list for "Ladda fler" and search.
 export default async function GuideListing(props: Omit<GuideListProps, "ads">) {
   const queryClient = getQueryClient();
-  const prefetch = queryClient.prefetchInfiniteQuery(
-    guideListQuery(props.guide, "", async ({ guide, after, search }) => {
+  const query = guideListQuery(
+    props.guide,
+    "",
+    async ({ guide, parent, after, search }) => {
       const page = await getGuideList({
         guide,
+        parent,
         after,
         search: search || undefined,
       });
       if (!page) throw new Error("Kunde inte hämta guiderna");
       return page;
-    }),
+    },
+    props.parent,
   );
-  const [ads] = await Promise.all([getDefaultAds(), prefetch]);
+  const [ads] = await Promise.all([
+    getDefaultAds(),
+    queryClient.prefetchInfiniteQuery(query),
+  ]);
+
+  // A page without child pages shows no list at all.
+  if (
+    props.parent &&
+    !queryClient.getQueryData(query.queryKey)?.pages[0]?.edges.length
+  ) {
+    return null;
+  }
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>

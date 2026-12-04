@@ -1,5 +1,6 @@
 import "server-only";
-import { getWineAtlases, getWineSchools } from "./get-guides";
+import { getWineAtlasPage } from "@/lib/api/pages/get-pages";
+import { getChildPages, getWineAtlases, getWineSchools } from "./get-guides";
 import { GUIDES_PER_PAGE } from "./guide-list-constants";
 import type { GuideListParams } from "./guide-list-params";
 
@@ -27,9 +28,17 @@ function normalize(text: string) {
 // children of the guide and filters them by title here.
 export async function getGuideList({
   guide,
+  parent,
   after,
   search,
 }: GuideListParams): Promise<GuideListPage | null> {
+  // The child pages of one wine atlas page, for example the regions of a country.
+  if (parent) {
+    const page = await getWineAtlasPage(`/vinguide/vinatlas/${parent}`);
+    if (!page) return null;
+    return getChildPages(page.id, { first: GUIDES_PER_PAGE, after });
+  }
+
   const fetchChildren = guide === "atlas" ? getWineAtlases : getWineSchools;
 
   if (!search) return fetchChildren({ first: GUIDES_PER_PAGE, after });

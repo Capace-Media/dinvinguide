@@ -4,6 +4,7 @@ import type { GuideKey } from "@/lib/api/guides/guide-list-constants";
 
 export type GuideListFetcher = (request: {
   guide: GuideKey;
+  parent?: string;
   after?: string;
   search: string;
 }) => Promise<GuideListPage>;
@@ -14,11 +15,12 @@ export function guideListQuery(
   guide: GuideKey,
   search: string,
   fetchPage: GuideListFetcher,
+  parent?: string,
 ) {
   return infiniteQueryOptions({
-    queryKey: ["guides", guide, search],
+    queryKey: ["guides", guide, parent ?? null, search],
     queryFn: ({ pageParam }) =>
-      fetchPage({ guide, after: pageParam || undefined, search }),
+      fetchPage({ guide, parent, after: pageParam || undefined, search }),
     initialPageParam: "",
     getNextPageParam: (lastPage) =>
       lastPage.pageInfo.hasNextPage
