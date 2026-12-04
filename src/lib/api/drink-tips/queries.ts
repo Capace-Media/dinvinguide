@@ -1,8 +1,8 @@
 import { graphql } from "@/lib/wp/gql";
 
 export const DrinkTipsQuery = graphql(`
-  query DrinkTips($after: String, $before: String, $first: Int, $last: Int) {
-    drinktips(after: $after, before: $before, first: $first, last: $last) {
+  query DrinkTips($after: String, $first: Int, $search: String) {
+    drinktips(after: $after, first: $first, where: { search: $search }) {
       pageInfo {
         endCursor
         hasNextPage
