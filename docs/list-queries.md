@@ -32,4 +32,4 @@ Lists with search, filters and "Ladda fler" (articles, grapes, recipes, drinks, 
 
 ## Not migrated yet
 
-Suppliers (`importorer`) and `GuideList` (its own query, not `useConnectionList`) still use `searchParams` or an older pattern. Move them when you touch them.
+`GuideList` (vinskolan, vinatlas) still uses its own query instead of `useConnectionList`. Move them when you touch them.
