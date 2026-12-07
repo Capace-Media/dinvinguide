@@ -8,6 +8,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return schools.map((school) => ({
     url: `${baseUrl}/vinskolan/${school.slug}`,
     lastModified: school.modifiedGmt ?? undefined,
-    priority: 1,
   }));
 }

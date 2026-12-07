@@ -6,35 +6,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const recipes = await getRecipeSitemap();
 
-  const recipeURL = recipes.map((post) => {
-    return {
-      url: `${baseUrl}/recept/${post?.slug}`,
-      lastModified: post.modifiedGmt ?? undefined,
-      priority: 0.8,
-    };
-  });
+  const recipeURL = recipes.map((post) => ({
+    url: `${baseUrl}/recept/${post.slug}`,
+    lastModified: post.modifiedGmt ?? undefined,
+  }));
 
   return [
-    {
-      url: `${baseUrl}/recept/drycker`,
-      lastModified: new Date(),
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/recept/ingrediens`,
-      lastModified: new Date(),
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/recept/maltider`,
-      lastModified: new Date(),
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/recept/receptbanken`,
-      lastModified: new Date(),
-      priority: 1,
-    },
+    { url: `${baseUrl}/recept/drycker` },
+    { url: `${baseUrl}/recept/receptbanken` },
     ...recipeURL,
   ];
 }
