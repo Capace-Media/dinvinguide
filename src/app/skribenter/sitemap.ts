@@ -1,4 +1,5 @@
 import { getPostSitemap } from "@/lib/api/sitemaps/get-sitemaps";
+import { gmtToLastModified } from "@/lib/utils/seo/sitemaps";
 import type { MetadataRoute } from "next";
 
 const AUTHOR_SLUGS: readonly string[] = [
@@ -16,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const articlesURL = articles.map((post) => ({
     url: `${baseUrl}/skribenter/${post.author?.node?.slug}/${post.slug}`,
-    lastModified: post.modifiedGmt ?? undefined,
+    lastModified: gmtToLastModified(post.modifiedGmt),
   }));
 
   return [

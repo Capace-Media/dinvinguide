@@ -1,4 +1,5 @@
 import { getSupplierSitemap } from "@/lib/api/sitemaps/get-sitemaps";
+import { gmtToLastModified } from "@/lib/utils/seo/sitemaps";
 import type { MetadataRoute } from "next";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -7,6 +8,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return suppliers.map((supplier) => ({
     url: `${baseUrl}/importorer/${supplier.slug}`,
-    lastModified: supplier.modifiedGmt ?? undefined,
+    lastModified: gmtToLastModified(supplier.modifiedGmt),
   }));
 }

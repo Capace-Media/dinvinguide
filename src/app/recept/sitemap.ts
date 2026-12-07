@@ -1,4 +1,5 @@
 import { getRecipeSitemap } from "@/lib/api/sitemaps/get-sitemaps";
+import { gmtToLastModified } from "@/lib/utils/seo/sitemaps";
 import type { MetadataRoute } from "next";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -8,7 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const recipeURL = recipes.map((post) => ({
     url: `${baseUrl}/recept/${post.slug}`,
-    lastModified: post.modifiedGmt ?? undefined,
+    lastModified: gmtToLastModified(post.modifiedGmt),
   }));
 
   return [
