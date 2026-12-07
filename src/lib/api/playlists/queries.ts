@@ -1,7 +1,7 @@
 import { graphql } from "@/lib/wp/gql";
 
 export const PlaylistQuery = graphql(`
-  query Playlist($id: ID!) {
+  query Playlist($slug: ID!) {
     acfOptionsInstallningarTv {
       tvOptionsPage {
         vintvTitle
@@ -16,7 +16,7 @@ export const PlaylistQuery = graphql(`
         vintvBillboardText
       }
     }
-    playlist(idType: URI, id: $id) {
+    playlist(idType: SLUG, id: $slug) {
       name
       slug
       description

@@ -9,6 +9,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return data.map((topList) => ({
     url: `${baseUrl}/topplistor/${topList.slug}`,
     lastModified: topList.modifiedGmt ?? undefined,
-    priority: 1,
   }));
 }

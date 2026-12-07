@@ -1,6 +1,6 @@
 import "server-only";
 import { wpQuery } from "@/lib/wp/client";
-import type { RecipeSitemapQuery as RecipeSitemapData } from "@/lib/wp/gql/graphql";
+import type { TypedDocumentString } from "@/lib/wp/gql/graphql";
 import {
   WINE_ATLAS_PAGE_ID,
   WINE_SCHOOL_PAGE_ID,
@@ -12,6 +12,7 @@ import {
   PlaylistSitemapQuery,
   PostSitemapQuery,
   RecipeSitemapQuery,
+  SupplierSitemapQuery,
   WineAtlasSitemapQuery,
   WineSchoolSitemapQuery,
   WordSitemapQuery,
@@ -22,24 +23,20 @@ export async function getGrapeSitemap() {
   return data?.grapes?.nodes ?? [];
 }
 
-export async function getDrinkSitemap() {
-  const data = await wpQuery(DrinkSitemapQuery);
-  return data?.drinks?.nodes ?? [];
+export function getDrinkSitemap() {
+  return fetchAllPages(DrinkSitemapQuery, (data) => data.drinks);
 }
 
-export async function getDrinkTipSitemap() {
-  const data = await wpQuery(DrinkTipSitemapQuery);
-  return data?.drinktips?.nodes ?? [];
+export function getDrinkTipSitemap() {
+  return fetchAllPages(DrinkTipSitemapQuery, (data) => data.drinktips);
 }
 
-export async function getWordSitemap() {
-  const data = await wpQuery(WordSitemapQuery);
-  return data?.glossaries?.nodes ?? [];
+export function getWordSitemap() {
+  return fetchAllPages(WordSitemapQuery, (data) => data.glossaries);
 }
 
-export async function getPostSitemap() {
-  const data = await wpQuery(PostSitemapQuery);
-  return data?.posts?.nodes ?? [];
+export function getPostSitemap() {
+  return fetchAllPages(PostSitemapQuery, (data) => data.posts);
 }
 
 export async function getPlaylistSitemap() {
@@ -61,29 +58,58 @@ export async function getWineSchoolSitemap() {
   return data?.pages?.nodes ?? [];
 }
 
-type RecipeSitemapNode = { slug: string | null; modifiedGmt: string | null };
+interface SitemapConnection<TNode> {
+  readonly pageInfo: {
+    readonly hasNextPage: boolean;
+    readonly endCursor: string | null;
+  };
+  readonly nodes: readonly TNode[];
+}
 
-// Pages through every recipe so the sitemap isn't truncated as the number of
-// recipes grows. `MAX_PAGES` only guards against an endless loop.
-export async function getRecipeSitemap(): Promise<RecipeSitemapNode[]> {
-  const PAGE_SIZE = 1000;
-  const MAX_PAGES = 20;
-  const nodes: RecipeSitemapNode[] = [];
+interface PageVariables {
+  first: number;
+  after?: string | null;
+}
+
+// Pages through a whole WordPress connection so a sitemap isn't truncated as
+// the content grows. WordPress answers 500 on drink pages of 500, so pages
+// hold 250. `MAX_PAGES` guards against an endless loop and stops at 50,000
+// URLs, the most one sitemap may hold. When WordPress fails midway, the pages
+// already read are kept.
+async function fetchAllPages<TResult, TNode>(
+  query: TypedDocumentString<TResult, PageVariables>,
+  selectConnection: (data: TResult) => SitemapConnection<TNode> | null,
+): Promise<TNode[]> {
+  const PAGE_SIZE = 250;
+  const MAX_PAGES = 200;
+  const nodes: TNode[] = [];
   let after: string | null = null;
 
   for (let page = 0; page < MAX_PAGES; page++) {
-    const data: RecipeSitemapData | null = await wpQuery(RecipeSitemapQuery, {
+    const data: TResult | null = await wpQuery(query, {
       first: PAGE_SIZE,
       after,
     });
-    const recipes: RecipeSitemapData["recipes"] = data?.recipes ?? null;
-    if (!recipes) break;
+    const connection: SitemapConnection<TNode> | null = data
+      ? selectConnection(data)
+      : null;
+    if (!connection) break;
 
-    nodes.push(...recipes.nodes);
+    nodes.push(...connection.nodes);
 
-    if (!recipes.pageInfo.hasNextPage || !recipes.pageInfo.endCursor) break;
-    after = recipes.pageInfo.endCursor;
+    if (!connection.pageInfo.hasNextPage || !connection.pageInfo.endCursor) {
+      break;
+    }
+    after = connection.pageInfo.endCursor;
   }
 
   return nodes;
+}
+
+export function getRecipeSitemap() {
+  return fetchAllPages(RecipeSitemapQuery, (data) => data.recipes);
+}
+
+export function getSupplierSitemap() {
+  return fetchAllPages(SupplierSitemapQuery, (data) => data.suppliers);
 }

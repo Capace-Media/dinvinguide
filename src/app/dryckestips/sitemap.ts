@@ -8,6 +8,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return nodes.map((node) => ({
     url: `${baseUrl}/dryckestips/${node.slug}`,
     lastModified: node.modifiedGmt ?? undefined,
-    priority: 0.8,
   }));
 }

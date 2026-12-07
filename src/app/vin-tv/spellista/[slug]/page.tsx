@@ -19,7 +19,7 @@ export async function generateStaticParams() {
 
 export default async function Playlist(props: Props) {
   const params = await props.params;
-  const playlist = await getPlaylist(`/spellistor/${params.slug}`);
+  const playlist = await getPlaylist(params.slug);
 
   if (!playlist) {
     notFound();

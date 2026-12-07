@@ -8,6 +8,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return nodes.map((node) => ({
     url: `${baseUrl}/ordlistan/${node.slug}`,
     lastModified: node.modifiedGmt ?? undefined,
-    priority: 0.5,
   }));
 }

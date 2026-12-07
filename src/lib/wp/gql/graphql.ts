@@ -255,7 +255,7 @@ export type WineAtlasPageQuery = { page: { title: string | null, content: string
        | null> | null } | null } | null };
 
 export type PlaylistQueryVariables = Exact<{
-  id: string | number;
+  slug: string | number;
 }>;
 
 
@@ -555,20 +555,29 @@ export type GrapeSitemapQueryVariables = Exact<{ [key: string]: never; }>;
 
 export type GrapeSitemapQuery = { grapes: { nodes: Array<{ slug: string | null, modifiedGmt: string | null }> } | null };
 
-export type DrinkSitemapQueryVariables = Exact<{ [key: string]: never; }>;
+export type DrinkSitemapQueryVariables = Exact<{
+  first: number;
+  after?: string | null | undefined;
+}>;
 
 
-export type DrinkSitemapQuery = { drinks: { nodes: Array<{ slug: string | null, modifiedGmt: string | null }> } | null };
+export type DrinkSitemapQuery = { drinks: { pageInfo: { hasNextPage: boolean, endCursor: string | null }, nodes: Array<{ slug: string | null, modifiedGmt: string | null }> } | null };
 
-export type DrinkTipSitemapQueryVariables = Exact<{ [key: string]: never; }>;
-
-
-export type DrinkTipSitemapQuery = { drinktips: { nodes: Array<{ slug: string | null, modifiedGmt: string | null }> } | null };
-
-export type WordSitemapQueryVariables = Exact<{ [key: string]: never; }>;
+export type DrinkTipSitemapQueryVariables = Exact<{
+  first: number;
+  after?: string | null | undefined;
+}>;
 
 
-export type WordSitemapQuery = { glossaries: { nodes: Array<{ slug: string | null, modifiedGmt: string | null }> } | null };
+export type DrinkTipSitemapQuery = { drinktips: { pageInfo: { hasNextPage: boolean, endCursor: string | null }, nodes: Array<{ slug: string | null, modifiedGmt: string | null }> } | null };
+
+export type WordSitemapQueryVariables = Exact<{
+  first: number;
+  after?: string | null | undefined;
+}>;
+
+
+export type WordSitemapQuery = { glossaries: { pageInfo: { hasNextPage: boolean, endCursor: string | null }, nodes: Array<{ slug: string | null, modifiedGmt: string | null }> } | null };
 
 export type RecipeSitemapQueryVariables = Exact<{
   first: number;
@@ -578,10 +587,13 @@ export type RecipeSitemapQueryVariables = Exact<{
 
 export type RecipeSitemapQuery = { recipes: { pageInfo: { hasNextPage: boolean, endCursor: string | null }, nodes: Array<{ slug: string | null, modifiedGmt: string | null }> } | null };
 
-export type PostSitemapQueryVariables = Exact<{ [key: string]: never; }>;
+export type PostSitemapQueryVariables = Exact<{
+  first: number;
+  after?: string | null | undefined;
+}>;
 
 
-export type PostSitemapQuery = { posts: { nodes: Array<{ slug: string | null, modifiedGmt: string | null, author: { node: { slug: string | null } } | null }> } | null };
+export type PostSitemapQuery = { posts: { pageInfo: { hasNextPage: boolean, endCursor: string | null }, nodes: Array<{ slug: string | null, modifiedGmt: string | null, author: { node: { slug: string | null } } | null }> } | null };
 
 export type PlaylistSitemapQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -615,6 +627,14 @@ export type WineSchoolSitemapQueryVariables = Exact<{
 
 
 export type WineSchoolSitemapQuery = { pages: { nodes: Array<{ slug: string | null, modifiedGmt: string | null }> } | null };
+
+export type SupplierSitemapQueryVariables = Exact<{
+  first: number;
+  after?: string | null | undefined;
+}>;
+
+
+export type SupplierSitemapQuery = { suppliers: { pageInfo: { hasNextPage: boolean, endCursor: string | null }, nodes: Array<{ slug: string | null, modifiedGmt: string | null }> } | null };
 
 export type SuppliersQueryVariables = Exact<{
   after?: string | null | undefined;
@@ -3097,7 +3117,7 @@ fragment LinkedCardImage on NodeWithFeaturedImage {
   }
 }`) as unknown as TypedDocumentString<WineAtlasPageQuery, WineAtlasPageQueryVariables>;
 export const PlaylistDocument = new TypedDocumentString(`
-    query Playlist($id: ID!) {
+    query Playlist($slug: ID!) {
   acfOptionsInstallningarTv {
     tvOptionsPage {
       vintvTitle
@@ -3112,7 +3132,7 @@ export const PlaylistDocument = new TypedDocumentString(`
       vintvBillboardText
     }
   }
-  playlist(idType: URI, id: $id) {
+  playlist(idType: SLUG, id: $slug) {
     name
     slug
     description
@@ -4520,8 +4540,12 @@ export const GrapeSitemapDocument = new TypedDocumentString(`
 }
     `) as unknown as TypedDocumentString<GrapeSitemapQuery, GrapeSitemapQueryVariables>;
 export const DrinkSitemapDocument = new TypedDocumentString(`
-    query DrinkSitemap {
-  drinks(first: 1000) {
+    query DrinkSitemap($first: Int!, $after: String) {
+  drinks(first: $first, after: $after) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
     nodes {
       slug
       modifiedGmt
@@ -4530,8 +4554,12 @@ export const DrinkSitemapDocument = new TypedDocumentString(`
 }
     `) as unknown as TypedDocumentString<DrinkSitemapQuery, DrinkSitemapQueryVariables>;
 export const DrinkTipSitemapDocument = new TypedDocumentString(`
-    query DrinkTipSitemap {
-  drinktips(first: 1000) {
+    query DrinkTipSitemap($first: Int!, $after: String) {
+  drinktips(first: $first, after: $after) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
     nodes {
       slug
       modifiedGmt
@@ -4540,8 +4568,12 @@ export const DrinkTipSitemapDocument = new TypedDocumentString(`
 }
     `) as unknown as TypedDocumentString<DrinkTipSitemapQuery, DrinkTipSitemapQueryVariables>;
 export const WordSitemapDocument = new TypedDocumentString(`
-    query WordSitemap {
-  glossaries(first: 100) {
+    query WordSitemap($first: Int!, $after: String) {
+  glossaries(first: $first, after: $after) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
     nodes {
       slug
       modifiedGmt
@@ -4564,8 +4596,12 @@ export const RecipeSitemapDocument = new TypedDocumentString(`
 }
     `) as unknown as TypedDocumentString<RecipeSitemapQuery, RecipeSitemapQueryVariables>;
 export const PostSitemapDocument = new TypedDocumentString(`
-    query PostSitemap {
-  posts(first: 1000) {
+    query PostSitemap($first: Int!, $after: String) {
+  posts(first: $first, after: $after) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
     nodes {
       slug
       modifiedGmt
@@ -4613,6 +4649,20 @@ export const WineSchoolSitemapDocument = new TypedDocumentString(`
   }
 }
     `) as unknown as TypedDocumentString<WineSchoolSitemapQuery, WineSchoolSitemapQueryVariables>;
+export const SupplierSitemapDocument = new TypedDocumentString(`
+    query SupplierSitemap($first: Int!, $after: String) {
+  suppliers: leverantRer(first: $first, after: $after) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      slug
+      modifiedGmt
+    }
+  }
+}
+    `) as unknown as TypedDocumentString<SupplierSitemapQuery, SupplierSitemapQueryVariables>;
 export const SuppliersDocument = new TypedDocumentString(`
     query Suppliers($after: String, $first: Int, $search: String) {
   suppliers: leverantRer(after: $after, first: $first, where: { search: $search }) {

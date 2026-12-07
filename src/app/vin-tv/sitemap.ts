@@ -6,7 +6,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const playlists = await getPlaylistSitemap();
 
   return playlists.map((playlist) => ({
-    url: `${baseUrl}/vin-tv/spellistan/${playlist.slug}`,
-    priority: 0.1,
+    url: `${baseUrl}/vin-tv/spellista/${playlist.slug}`,
   }));
 }
