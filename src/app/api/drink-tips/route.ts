@@ -2,14 +2,17 @@ import {
   type DrinkTipsPage,
   getDrinkTipList,
 } from "@/lib/api/drink-tips/get-drink-tip-list";
-import { parseDrinkTipListParams } from "@/lib/api/drink-tips/drink-tip-list-params";
+import { listParamsSchema, parseListParams } from "@/lib/api/list-params";
 
 export type DrinkTipsResponse = { drinkTips: DrinkTipsPage };
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
 
-  const params = parseDrinkTipListParams(Object.fromEntries(searchParams));
+  const params = parseListParams(
+    listParamsSchema,
+    Object.fromEntries(searchParams),
+  );
   if (!params) {
     return Response.json({ error: "Invalid parameters" }, { status: 400 });
   }

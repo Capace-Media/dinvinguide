@@ -2,14 +2,18 @@ import {
   getGuideList,
   type GuideListPage,
 } from "@/lib/api/guides/get-guide-list";
-import { parseGuideListParams } from "@/lib/api/guides/guide-list-params";
+import { guideListParamsSchema } from "@/lib/api/guides/guide-list-params";
+import { parseListParams } from "@/lib/api/list-params";
 
 export type GuideListResponse = { guides: GuideListPage };
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
 
-  const params = parseGuideListParams(Object.fromEntries(searchParams));
+  const params = parseListParams(
+    guideListParamsSchema,
+    Object.fromEntries(searchParams),
+  );
   if (!params) {
     return Response.json({ error: "Invalid parameters" }, { status: 400 });
   }

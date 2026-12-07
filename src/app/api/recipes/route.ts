@@ -1,13 +1,17 @@
 import { getRecipeList } from "@/lib/api/recipes/get-recipe-list";
 import type { RecipesPage } from "@/lib/api/recipes/get-recipe-list";
-import { parseRecipeListParams } from "@/lib/api/recipes/recipe-list-params";
+import { recipeListParamsSchema } from "@/lib/api/recipes/recipe-list-params";
+import { parseListParams } from "@/lib/api/list-params";
 
 export type RecipesResponse = { recipes: RecipesPage };
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
 
-  const params = parseRecipeListParams(Object.fromEntries(searchParams));
+  const params = parseListParams(
+    recipeListParamsSchema,
+    Object.fromEntries(searchParams),
+  );
   if (!params) {
     return Response.json({ error: "Invalid parameters" }, { status: 400 });
   }

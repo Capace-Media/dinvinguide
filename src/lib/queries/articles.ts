@@ -1,7 +1,6 @@
 import type { PostsPage } from "@/lib/api/posts/get-posts";
+import { ARTICLES_PER_PAGE } from "@/lib/api/posts/post-list-constants";
 import { connectionQueryOptions } from "@/lib/queries/connection-query";
-
-export const ARTICLES_PER_PAGE = 16;
 
 // `fetchPage` is for the server prefetch, which reads WordPress directly.
 export function articlesQueryOptions(

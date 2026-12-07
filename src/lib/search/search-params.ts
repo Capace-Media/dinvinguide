@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { RouteSearchParams } from "@/lib/utils/pagination-search-params";
+import type { RouteSearchParams } from "@/lib/utils/route-search-params";
 import { normalizeQuery, SEARCH_TYPES, type SearchType } from "./search-types";
 
 export { SEARCH_TYPES, type SearchType };

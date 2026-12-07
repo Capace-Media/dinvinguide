@@ -1,12 +1,16 @@
 import { getWordList, type WordsPage } from "@/lib/api/words/get-word-list";
-import { parseWordListParams } from "@/lib/api/words/word-list-params";
+import { wordListParamsSchema } from "@/lib/api/words/word-list-params";
+import { parseListParams } from "@/lib/api/list-params";
 
 export type WordsResponse = { words: WordsPage };
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
 
-  const params = parseWordListParams(Object.fromEntries(searchParams));
+  const params = parseListParams(
+    wordListParamsSchema,
+    Object.fromEntries(searchParams),
+  );
   if (!params) {
     return Response.json({ error: "Invalid parameters" }, { status: 400 });
   }

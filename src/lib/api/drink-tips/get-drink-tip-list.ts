@@ -1,6 +1,6 @@
 import "server-only";
+import type { ListParams } from "@/lib/api/list-params";
 import { DRINK_TIPS_PER_PAGE } from "./drink-tip-list-constants";
-import type { DrinkTipListParams } from "./drink-tip-list-params";
 import { getDrinkTips } from "./get-drink-tips";
 
 export type DrinkTipsPage = NonNullable<
@@ -8,7 +8,7 @@ export type DrinkTipsPage = NonNullable<
 >;
 
 // One page of drink tips, `null` when WordPress fails.
-export function getDrinkTipList({ after, search }: DrinkTipListParams = {}) {
+export function getDrinkTipList({ after, search }: ListParams = {}) {
   return getDrinkTips({
     first: DRINK_TIPS_PER_PAGE,
     after,

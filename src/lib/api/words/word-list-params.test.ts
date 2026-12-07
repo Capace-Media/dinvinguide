@@ -1,14 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { parseWordListParams } from "./word-list-params";
+import { parseListParams } from "@/lib/api/list-params";
+import { wordListParamsSchema } from "./word-list-params";
 
-describe("parseWordListParams", () => {
+const parse = (params: Record<string, string>) =>
+  parseListParams(wordListParamsSchema, params);
+
+describe("wordListParamsSchema", () => {
   it("accepts a letter of the glossary, also the Swedish ones", () => {
-    expect(parseWordListParams({ letter: "a" })).toEqual({ letter: "a" });
-    expect(parseWordListParams({ letter: "o-2" })).toEqual({ letter: "o-2" });
+    expect(parse({ letter: "a" })).toEqual({ letter: "a" });
+    expect(parse({ letter: "o-2" })).toEqual({ letter: "o-2" });
   });
 
   it("accepts a cursor", () => {
-    expect(parseWordListParams({ letter: "b", after: "c1" })).toEqual({
+    expect(parse({ letter: "b", after: "c1" })).toEqual({
       letter: "b",
       after: "c1",
     });
@@ -23,11 +27,11 @@ describe("parseWordListParams", () => {
     ["an empty cursor", { letter: "a", after: "" }],
     ["a too long cursor", { letter: "a", after: "x".repeat(201) }],
   ])("rejects %s", (_, params) => {
-    expect(parseWordListParams(params)).toBeNull();
+    expect(parse(params)).toBeNull();
   });
 
   it("ignores a page size sent by the client", () => {
-    expect(parseWordListParams({ letter: "a", first: "5000" })).toEqual({
+    expect(parse({ letter: "a", first: "5000" })).toEqual({
       letter: "a",
     });
   });
