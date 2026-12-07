@@ -1,4 +1,4 @@
-import { parseDrinkListParams } from "@/lib/api/drinks/drink-list-params";
+import { listParamsSchema, parseListParams } from "@/lib/api/list-params";
 import { type DrinksPage, getDrinkList } from "@/lib/api/drinks/get-drink-list";
 
 export type DrinksResponse = { drinks: DrinksPage };
@@ -6,7 +6,10 @@ export type DrinksResponse = { drinks: DrinksPage };
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
 
-  const params = parseDrinkListParams(Object.fromEntries(searchParams));
+  const params = parseListParams(
+    listParamsSchema,
+    Object.fromEntries(searchParams),
+  );
   if (!params) {
     return Response.json({ error: "Invalid parameters" }, { status: 400 });
   }

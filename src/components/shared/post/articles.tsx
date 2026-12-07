@@ -10,10 +10,8 @@ import { useConnectionList } from "@/hooks/use-connection-list";
 import { useDebounceValue } from "@/hooks/use-debounce";
 import { useLoadOnScroll } from "@/hooks/use-load-on-scroll";
 import type { AdSlots } from "@/lib/api/ads/ad-slots";
-import {
-  ARTICLES_PER_PAGE,
-  articlesQueryOptions,
-} from "@/lib/queries/articles";
+import { ARTICLES_PER_PAGE } from "@/lib/api/posts/post-list-constants";
+import { articlesQueryOptions } from "@/lib/queries/articles";
 import { Fragment, useState } from "react";
 
 const gridClassName =

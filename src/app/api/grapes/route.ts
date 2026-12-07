@@ -1,14 +1,18 @@
 import { getGrapes } from "@/lib/api/grapes/get-grapes";
 import type { GrapesPage } from "@/lib/api/grapes/get-grapes";
 import { GRAPES_PER_PAGE } from "@/lib/api/grapes/grape-list-constants";
-import { parseGrapeListParams } from "@/lib/api/grapes/grape-list-params";
+import { grapeListParamsSchema } from "@/lib/api/grapes/grape-list-params";
+import { parseListParams } from "@/lib/api/list-params";
 
 export type GrapesResponse = { grapes: GrapesPage };
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
 
-  const params = parseGrapeListParams(Object.fromEntries(searchParams));
+  const params = parseListParams(
+    grapeListParamsSchema,
+    Object.fromEntries(searchParams),
+  );
   if (!params) {
     return Response.json({ error: "Invalid parameters" }, { status: 400 });
   }

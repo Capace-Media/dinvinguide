@@ -39,65 +39,59 @@ beforeEach(() => {
   resetBackend();
 });
 
-// What the route asked WordPress for. The mocked client returns null, so the
-// route itself answers 502; only the variables matter here.
-async function postsVariables(params: Record<string, string>) {
-  const { GET } = await import("../../src/app/api/posts/route");
-  resetBackend();
-  await GET(get("/api/posts", params));
-  const [call] = backend.wpQuery.mock.calls as unknown as unknown[][];
-  return call?.[1];
-}
-
 describe("/api/posts input", () => {
-  test("uses defaults when no params are given", async () => {
-    expect(await postsVariables({})).toEqual({ first: 16 });
+  async function posts(params: Record<string, string>) {
+    const { GET } = await import("../../src/app/api/posts/route");
+    resetBackend();
+    const response = await GET(get("/api/posts", params));
+    const [call] = backend.wpQuery.mock.calls as unknown as unknown[][];
+    return { status: response.status, variables: call?.[1] };
+  }
+
+  test("asks for the first 16 articles", async () => {
+    const { variables } = await posts({});
+    expect(variables).toEqual({ first: 16 });
   });
 
-  test("passes valid params on to WordPress", async () => {
-    expect(
-      await postsVariables({
-        first: "20",
-        after: "cursor-a",
-        before: "cursor-b",
-        search: "rioja",
-        year: "2020",
-        authorName: "fredrikschelin",
-      }),
-    ).toEqual({
-      first: 20,
+  test("passes the cursor, the search and the writer on", async () => {
+    const { variables } = await posts({
       after: "cursor-a",
-      before: "cursor-b",
+      search: " rioja ",
+      authorName: "fredrikschelin",
+    });
+    expect(variables).toEqual({
+      first: 16,
+      after: "cursor-a",
       search: "rioja",
-      year: 2020,
       authorName: "fredrikschelin",
     });
   });
 
-  test("caps first at 50", async () => {
-    expect(await postsVariables({ first: "500" })).toEqual({ first: 50 });
+  test("ignores a page size, a backwards cursor and a year", async () => {
+    const { variables } = await posts({
+      first: "500",
+      before: "cursor-b",
+      year: "2020",
+    });
+    expect(variables).toEqual({ first: 16 });
   });
 
-  test.each(["-5", "0", "1.5", "abc", ""])(
-    "falls back to 16 for first=%j",
-    async (first) => {
-      expect(await postsVariables({ first })).toEqual({ first: 16 });
-    },
-  );
-
-  test.each(["abc", "", "20.5", "-2020", "99999"])(
-    "drops an invalid year=%j instead of sending NaN or 0",
-    async (year) => {
-      expect(await postsVariables({ year })).toEqual({ first: 16 });
-    },
-  );
-
   test("cuts search at 100 characters and ignores an empty search", async () => {
-    expect(await postsVariables({ search: "x".repeat(250) })).toEqual({
+    expect((await posts({ search: "x".repeat(250) })).variables).toEqual({
       first: 16,
       search: "x".repeat(100),
     });
-    expect(await postsVariables({ search: "" })).toEqual({ first: 16 });
+    expect((await posts({ search: "" })).variables).toEqual({ first: 16 });
+  });
+
+  test.each([
+    [{ after: "" }],
+    [{ after: "x".repeat(201) }],
+    [{ authorName: "../admin" }],
+  ])("answers 400 without asking WordPress for %j", async (params) => {
+    const { status, variables } = await posts(params);
+    expect(status).toBe(400);
+    expect(variables).toBeUndefined();
   });
 });
 

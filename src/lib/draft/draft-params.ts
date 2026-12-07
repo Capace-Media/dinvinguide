@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { RouteSearchParams } from "@/lib/utils/pagination-search-params";
+import type { RouteSearchParams } from "@/lib/utils/route-search-params";
 
 export const DRAFT_TYPES = [
   "post",

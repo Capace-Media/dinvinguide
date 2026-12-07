@@ -1,7 +1,3 @@
-export { default as ArrowNextActive } from "./arrow-next-active";
-export { default as ArrowNextDis } from "./arrow-next-dis";
-export { default as ArrowPrevActive } from "./arrow-prev-active";
-export { default as ArrowPrevDis } from "./arrow-prev-dis";
 export { default as ArrowRight } from "./arrow-right";
 export { default as Avbrytare } from "./avbrytare";
 export { default as BcTopNav } from "./bc-top-nav";

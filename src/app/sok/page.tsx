@@ -13,7 +13,7 @@ import {
   searchSite,
   warmSearchIndex,
 } from "@/lib/search/search-service";
-import type { RouteSearchParams } from "@/lib/utils/pagination-search-params";
+import type { RouteSearchParams } from "@/lib/utils/route-search-params";
 
 // Result pages are endless variations of the same content; keep them out of
 // search engines (crawling is also disallowed in `app/robots.ts`).

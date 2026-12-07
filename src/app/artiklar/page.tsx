@@ -11,10 +11,8 @@ import { BannerSkeleton } from "@/components/shared/ads/banner";
 import AdTop from "@/components/shared/ads/default/top";
 import { Suspense } from "react";
 import AllArticles from "@/components/shared/post/articles";
-import {
-  ARTICLES_PER_PAGE,
-  articlesQueryOptions,
-} from "@/lib/queries/articles";
+import { ARTICLES_PER_PAGE } from "@/lib/api/posts/post-list-constants";
+import { articlesQueryOptions } from "@/lib/queries/articles";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage("/artiklar");
