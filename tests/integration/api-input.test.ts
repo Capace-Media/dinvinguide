@@ -372,6 +372,40 @@ describe("/api/words input", () => {
   );
 });
 
+describe("/api/suppliers input", () => {
+  async function suppliers(params: Record<string, string>) {
+    const { GET } = await import("../../src/app/api/suppliers/route");
+    resetBackend();
+    const response = await GET(get("/api/suppliers", params));
+    const [call] = backend.wpQuery.mock.calls as unknown as unknown[][];
+    return { status: response.status, variables: call?.[1] };
+  }
+
+  test("asks for the first 16 suppliers", async () => {
+    const { variables } = await suppliers({});
+    expect(variables).toEqual({ first: 16, after: undefined, search: "" });
+  });
+
+  test("passes the cursor on and trims the search", async () => {
+    const { variables } = await suppliers({ after: "cursor-a", search: " x " });
+    expect(variables).toEqual({ first: 16, after: "cursor-a", search: "x" });
+  });
+
+  test("ignores a page size sent by the client", async () => {
+    const { variables } = await suppliers({ first: "5000" });
+    expect(variables).toMatchObject({ first: 16 });
+  });
+
+  test.each([[{ after: "" }], [{ after: "x".repeat(201) }]])(
+    "answers 400 without asking WordPress for %j",
+    async (params) => {
+      const { status, variables } = await suppliers(params);
+      expect(status).toBe(400);
+      expect(variables).toBeUndefined();
+    },
+  );
+});
+
 describe("/api/draft input", () => {
   const secret = { secret: TEST_ENV.PREVIEW_TOKEN };
 

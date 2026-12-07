@@ -618,13 +618,12 @@ export type WineSchoolSitemapQuery = { pages: { nodes: Array<{ slug: string | nu
 
 export type SuppliersQueryVariables = Exact<{
   after?: string | null | undefined;
-  before?: string | null | undefined;
   first?: number | null | undefined;
-  last?: number | null | undefined;
+  search?: string | null | undefined;
 }>;
 
 
-export type SuppliersQuery = { suppliers: { pageInfo: { endCursor: string | null, hasNextPage: boolean, hasPreviousPage: boolean, startCursor: string | null }, edges: Array<{ node: { excerpt: string | null, id: string, slug: string | null, title: string | null, featuredImage: { node: { id: string, altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null } }> } | null };
+export type SuppliersQuery = { suppliers: { pageInfo: { endCursor: string | null, hasNextPage: boolean, total: number | null }, edges: Array<{ node: { id: string, slug: string | null, title: string | null, featuredImage: { node: { id: string, altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null } }> } | null };
 
 export type SupplierQueryVariables = Exact<{
   id: string | number;
@@ -4615,22 +4614,15 @@ export const WineSchoolSitemapDocument = new TypedDocumentString(`
 }
     `) as unknown as TypedDocumentString<WineSchoolSitemapQuery, WineSchoolSitemapQueryVariables>;
 export const SuppliersDocument = new TypedDocumentString(`
-    query Suppliers($after: String, $before: String, $first: Int, $last: Int) {
-  suppliers: leverantRer(
-    after: $after
-    before: $before
-    first: $first
-    last: $last
-  ) {
+    query Suppliers($after: String, $first: Int, $search: String) {
+  suppliers: leverantRer(after: $after, first: $first, where: { search: $search }) {
     pageInfo {
       endCursor
       hasNextPage
-      hasPreviousPage
-      startCursor
+      total
     }
     edges {
       node {
-        excerpt
         id
         slug
         title

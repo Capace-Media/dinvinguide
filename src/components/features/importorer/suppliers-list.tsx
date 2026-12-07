@@ -1,249 +1,154 @@
 "use client";
 
-import { getSuppliers } from "@/app/actions/suppliers";
-
+import { Fragment, useState } from "react";
+import Banner from "@/components/shared/ads/banner";
+import { listAd } from "@/components/shared/ads/list-ad";
 import {
-  ArrowNextActive,
-  ArrowNextDis,
-  ArrowPrevActive,
-  ArrowPrevDis,
-} from "@/components/icons";
-import handleParse from "@/lib/utils/handle-parse";
-import { truncateText } from "@/lib/utils/utils";
-import { useQuery } from "@tanstack/react-query";
-import Image from "next/image";
-import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+  ContentCard,
+  ContentCardSkeleton,
+} from "@/components/shared/content-card";
+import { Button } from "@/components/ui/button";
+import { SearchInput } from "@/components/ui/search-input";
+import { Spinner } from "@/components/ui/spinner";
+import { useConnectionList } from "@/hooks/use-connection-list";
+import { useDebounceValue } from "@/hooks/use-debounce";
+import { useLoadOnScroll } from "@/hooks/use-load-on-scroll";
+import type { AdSlots } from "@/lib/api/ads/ad-slots";
+import { SUPPLIERS_PER_PAGE } from "@/lib/api/suppliers/supplier-list-constants";
+import { suppliersQueryOptions } from "@/lib/queries/suppliers";
 
-export default function SuppliersList() {
-  const searchParams = useSearchParams();
-  const router = useRouter();
-  const pathname = usePathname();
+const gridClassName = "grid gap-4 md:grid-cols-2 lg:grid-cols-4";
 
-  // Get cursor values from URL
-  const after = searchParams.get("after") || undefined;
-  const before = searchParams.get("before") || undefined;
-  const pageSize = Number(searchParams.get("pageSize") || 8);
+type Props = {
+  // An ad is shown after each page of suppliers.
+  ads: AdSlots;
+};
 
-  // Add state to track current page
-  const currentPage = Number(searchParams.get("page") || 1);
+export default function SuppliersList({ ads }: Props) {
+  const [search, setSearch] = useState("");
+  const [debouncedSearch, isSearchPending] = useDebounceValue(search, 400);
+  const term = debouncedSearch.trim();
 
-  // Create a function to update URL search params
-  const createQueryString = (params: Record<string, string | null>) => {
-    const newParams = new URLSearchParams(searchParams.toString());
+  const {
+    pages,
+    total,
+    error,
+    isLoading,
+    isFetching,
+    isFetchingNextPage,
+    hasNextPage,
+    fetchNextPage,
+  } = useConnectionList(suppliersQueryOptions({ search: term }));
 
-    // Update or delete provided parameters
-    Object.entries(params).forEach(([key, value]) => {
-      if (value === null) {
-        newParams.delete(key);
-      } else {
-        newParams.set(key, value);
-      }
-    });
-
-    return newParams.toString();
-  };
-
-  const { data, error, status, isFetching } = useQuery({
-    queryKey: ["suppliers", after, before, pageSize],
-    queryFn: () =>
-      getSuppliers({
-        after,
-        before,
-        first: before ? undefined : pageSize,
-        last: before ? pageSize : undefined,
-      }),
-    refetchOnMount: false,
-    refetchOnWindowFocus: false,
-    refetchOnReconnect: true,
-    staleTime: 24 * 60 * 60 * 1000,
-    gcTime: 7 * 24 * 60 * 60 * 1000,
+  const loadMoreRef = useLoadOnScroll({
+    loadedPages: pages.length,
+    hasNextPage,
+    isFetchingNextPage,
+    hasError: !!error,
+    fetchNextPage,
   });
 
-  // Handle navigation to next page
-  const handleNextPage = () => {
-    if (data?.pageInfo?.hasNextPage) {
-      router.push(
-        `${pathname}?${createQueryString({
-          after: data.pageInfo.endCursor,
-          before: null,
-          page: String(currentPage + 1),
-        })}`,
-        { scroll: false },
-      );
-    }
-  };
+  // A new search is on its way or loading; the previous list stays on screen.
+  const isSearching =
+    isSearchPending || (isFetching && !isFetchingNextPage && !isLoading);
+  const isEmpty = !isLoading && !error && total === 0;
 
-  // Handle navigation to previous page
-  const handlePreviousPage = () => {
-    if (data?.pageInfo?.hasPreviousPage) {
-      router.push(
-        `${pathname}?${createQueryString({
-          after: null,
-          before: data.pageInfo.startCursor,
-          page: String(currentPage - 1),
-        })}`,
-        { scroll: false },
-      );
-    }
-  };
-
-  if (status === "pending")
-    return (
-      <section className="layout contain bg-white">
-        <div>
-          <h2 className="pb-10 text-[2rem] font-bold">
-            Utforska våra importörer
-          </h2>
+  return (
+    <section className="layout bg-white">
+      <div className="md:flex md:items-center md:justify-between">
+        <h2>Utforska våra importörer</h2>
+        <div className="flex gap-3 max-md:pt-4">
+          {search && (
+            <Button variant="outline" onClick={() => setSearch("")}>
+              Rensa filter
+            </Button>
+          )}
+          <SearchInput
+            placeholder="Sök importörer..."
+            value={search}
+            onChange={setSearch}
+            total={total}
+          />
         </div>
+      </div>
+      <div className="my-3 h-1.25 w-full bg-brand-beige"></div>
 
-        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {Array(pageSize)
-            .fill(0)
-            .map((_, index) => (
-              <li
-                // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton placeholders have no identity
-                key={`skeleton-${index}`}
-                className="group"
-              >
-                <SkeletonCard />
-              </li>
+      {error && <p role="alert">Något gick fel. Försök igen om en stund.</p>}
+
+      {!isLoading && !error && (term || isEmpty) && (
+        <p aria-live="polite" className="pb-4 text-sm text-muted-foreground">
+          {isSearching ? (
+            "Söker..."
+          ) : isEmpty ? (
+            term ? (
+              <>
+                Inga importörer hittades för <strong>&quot;{term}&quot;</strong>
+                . Prova ett annat sökord.
+              </>
+            ) : (
+              "Inga importörer hittades..."
+            )
+          ) : (
+            <>
+              Visar {total} importörer för <strong>&quot;{term}&quot;</strong>
+            </>
+          )}
+        </p>
+      )}
+
+      <div
+        aria-busy={isSearching}
+        className={`transition-opacity duration-200 ${isSearching ? "opacity-50" : "opacity-100"}`}
+      >
+        {isLoading && (
+          <ul className={gridClassName}>
+            {Array.from({ length: SUPPLIERS_PER_PAGE }).map((_, i) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton placeholders have no identity
+              <ContentCardSkeleton key={i} />
             ))}
-        </ul>
-
-        <div className="flex items-center justify-center gap-2 py-10">
-          {/* Skeleton pagination */}
-          <div className="rounded-xs bg-gray-200 p-2.5"></div>
-          <div className="flex items-center justify-center gap-3">
-            <div className="h-7 w-7 rounded-xs bg-gray-200"></div>
-          </div>
-          <div className="rounded-xs bg-gray-200 p-2.5"></div>
-        </div>
-      </section>
-    );
-  if (status === "error") return <div>Error: {error.message}</div>;
-
-  return (
-    <section className="layout contain bg-white">
-      <div>
-        <h2 className="pb-10 text-[2rem] font-bold">
-          Utforska våra importörer
-        </h2>
-      </div>
-
-      <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {data?.edges?.map((supplier) => (
-          <li
-            key={supplier.node.id}
-            className="group lg:duration-200 lg:ease-in-out lg:hover:-translate-y-1.75"
-          >
-            <Link href={`/importorer/${supplier.node.slug}`}>
-              <div className="relative h-50 w-full rounded-t-[10px] bg-[#F5F5F5]">
-                {supplier.node.featuredImage?.node?.mediaItemUrl ? (
-                  <Image
-                    src={supplier.node.featuredImage.node.mediaItemUrl}
-                    alt={
-                      supplier.node.featuredImage.node.altText ||
-                      `Bild på ${supplier.node.title}`
-                    }
-                    fill
-                    style={{
-                      objectFit: "cover",
-                      borderRadius: "5px 5px 0px 0px",
-                    }}
+          </ul>
+        )}
+        {pages.map((suppliers, chunk) => {
+          if (suppliers.length === 0) return null;
+          const ad = listAd(ads, chunk);
+          return (
+            <Fragment key={suppliers[0].id}>
+              <ul className={gridClassName}>
+                {suppliers.map((supplier) => (
+                  <ContentCard
+                    key={supplier.id}
+                    href={`/importorer/${supplier.slug}`}
+                    title={supplier.title ?? ""}
+                    image={supplier.featuredImage?.node}
                   />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center">
-                    <span className="text-gray-400">Ingen bild</span>
-                  </div>
-                )}
-              </div>
-              <div className="h-22.25 w-full rounded-b-[10px] bg-[#F5F5F5] p-2">
-                <h3 className="text-[18px] md:group-hover:underline">
-                  {supplier.node.title}
-                </h3>
-                <div>
-                  {handleParse(truncateText(supplier.node.excerpt || "", 90))}
-                </div>
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ul>
+                ))}
+              </ul>
+              {ad && <Banner ad={ad} nested />}
+            </Fragment>
+          );
+        })}
+        {isFetchingNextPage && (
+          <ul className={gridClassName}>
+            {Array.from({ length: SUPPLIERS_PER_PAGE }).map((_, i) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton placeholders have no identity
+              <ContentCardSkeleton key={`next-${i}`} />
+            ))}
+          </ul>
+        )}
+      </div>
 
-      <div className="flex items-center justify-center gap-2 py-10">
-        <button
-          type="button"
-          onClick={handlePreviousPage}
-          disabled={!data?.pageInfo?.hasPreviousPage || isFetching}
-          className="flex items-center justify-center p-2.5"
-        >
-          {!data?.pageInfo?.hasPreviousPage || isFetching ? (
-            <ArrowPrevDis />
-          ) : (
-            <ArrowPrevActive />
-          )}
-          <span className="sr-only">Föregående i listan</span>
-        </button>
-
-        <div className="flex items-center justify-center gap-3">
-          {/* Show previous page number if available */}
-          {currentPage > 1 && (
-            <button
-              type="button"
-              onClick={handlePreviousPage}
-              className="flex h-7 w-7 items-center justify-center rounded-xs text-gray-600 hover:bg-gray-100"
-              disabled={!data?.pageInfo?.hasPreviousPage || isFetching}
-            >
-              {currentPage - 1}
-            </button>
-          )}
-
-          {/* Current page */}
-          <span className="flex h-7 w-7 items-center justify-center bg-brand-secondary text-white">
-            {currentPage}
-          </span>
-
-          {/* Show next page number if available */}
-          {data?.pageInfo?.hasNextPage && (
-            <button
-              type="button"
-              onClick={handleNextPage}
-              className="flex h-7 w-7 items-center justify-center rounded-xs text-gray-600 hover:bg-gray-100"
-              disabled={isFetching}
-            >
-              {currentPage + 1}
-            </button>
-          )}
+      {hasNextPage && (
+        <div ref={loadMoreRef} className="flex justify-center py-10">
+          <Button
+            onClick={() => fetchNextPage()}
+            disabled={isFetchingNextPage}
+            variant="outline"
+          >
+            {isFetchingNextPage ? <Spinner /> : ""}
+            Ladda fler
+          </Button>
         </div>
-
-        <button
-          type="button"
-          onClick={handleNextPage}
-          disabled={!data?.pageInfo?.hasNextPage || isFetching}
-          className="flex items-center justify-center p-2.5"
-        >
-          {!data?.pageInfo?.hasNextPage || isFetching ? (
-            <ArrowNextDis />
-          ) : (
-            <ArrowNextActive />
-          )}
-          <span className="sr-only">Nästa i listan</span>
-        </button>
-      </div>
+      )}
     </section>
-  );
-}
-
-function SkeletonCard() {
-  return (
-    <div className="animate-pulse">
-      <div className="h-50 w-full rounded-t-[10px] bg-gray-300"></div>
-      <div className="h-22.25 w-full rounded-b-[10px] bg-gray-200 p-2">
-        <div className="mb-2 h-5 w-3/4 rounded-sm bg-gray-300"></div>
-        <div className="mb-1 h-3 w-full rounded-sm bg-gray-300"></div>
-        <div className="h-3 w-2/3 rounded-sm bg-gray-300"></div>
-      </div>
-    </div>
   );
 }

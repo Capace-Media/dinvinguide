@@ -1,22 +1,19 @@
 import { graphql } from "@/lib/wp/gql";
 
 export const SuppliersQuery = graphql(`
-  query Suppliers($after: String, $before: String, $first: Int, $last: Int) {
+  query Suppliers($after: String, $first: Int, $search: String) {
     suppliers: leverantRer(
       after: $after
-      before: $before
       first: $first
-      last: $last
+      where: { search: $search }
     ) {
       pageInfo {
         endCursor
         hasNextPage
-        hasPreviousPage
-        startCursor
+        total
       }
       edges {
         node {
-          excerpt
           id
           slug
           title
