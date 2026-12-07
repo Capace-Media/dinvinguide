@@ -1,4 +1,5 @@
 import { getToplistPaths } from "@/lib/api/drinks/get-drinks";
+import { gmtToLastModified } from "@/lib/utils/seo/sitemaps";
 import type { MetadataRoute } from "next";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -8,6 +9,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return data.map((topList) => ({
     url: `${baseUrl}/topplistor/${topList.slug}`,
-    lastModified: topList.modifiedGmt ?? undefined,
+    lastModified: gmtToLastModified(topList.modifiedGmt),
   }));
 }

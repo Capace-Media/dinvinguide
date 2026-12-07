@@ -1,6 +1,10 @@
 import { globSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { SITEMAP_PATHS, buildSitemapIndex } from "./sitemaps";
+import {
+  SITEMAP_PATHS,
+  buildSitemapIndex,
+  gmtToLastModified,
+} from "./sitemaps";
 
 // The path a `sitemap.ts` is served at: route groups like `(guide)` are not
 // part of the URL.
@@ -42,4 +46,30 @@ describe("buildSitemapIndex", () => {
 
     expect(xml).toContain("<loc>https://dinvinguide.se/a?b=1&amp;c=2</loc>");
   });
+});
+
+describe("gmtToLastModified", () => {
+  // Google rejects a <lastmod> with a time but no time zone ("Ogiltigt
+  // datum"), and WordPress sends `modifiedGmt` without one.
+  it("marks a WordPress GMT date as UTC", () => {
+    expect(gmtToLastModified("2026-12-07T08:29:37")).toBe(
+      "2026-12-07T08:29:37Z",
+    );
+  });
+
+  it("keeps a date that already has a time zone", () => {
+    expect(gmtToLastModified("2026-12-07T08:29:37Z")).toBe(
+      "2026-12-07T08:29:37Z",
+    );
+    expect(gmtToLastModified("2026-12-07T09:29:37+01:00")).toBe(
+      "2026-12-07T09:29:37+01:00",
+    );
+  });
+
+  it.each([null, undefined, "", "not a date"])(
+    "leaves out a missing or invalid date (%s)",
+    (value) => {
+      expect(gmtToLastModified(value)).toBeUndefined();
+    },
+  );
 });

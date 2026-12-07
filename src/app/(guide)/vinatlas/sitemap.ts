@@ -1,4 +1,5 @@
 import { getWineAtlasSitemap } from "@/lib/api/sitemaps/get-sitemaps";
+import { gmtToLastModified } from "@/lib/utils/seo/sitemaps";
 import type { MetadataRoute } from "next";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -8,11 +9,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return regions.flatMap((region) => [
     {
       url: `${baseUrl}/vinatlas/${region.slug}`,
-      lastModified: region.modifiedGmt ?? undefined,
+      lastModified: gmtToLastModified(region.modifiedGmt),
     },
     ...(region.children?.nodes ?? []).map((child) => ({
       url: `${baseUrl}/vinatlas/${region.slug}/${child.slug}`,
-      lastModified: child.modifiedGmt ?? undefined,
+      lastModified: gmtToLastModified(child.modifiedGmt),
     })),
   ]);
 }

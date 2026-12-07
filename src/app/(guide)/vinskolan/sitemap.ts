@@ -1,4 +1,5 @@
 import { getWineSchoolSitemap } from "@/lib/api/sitemaps/get-sitemaps";
+import { gmtToLastModified } from "@/lib/utils/seo/sitemaps";
 import type { MetadataRoute } from "next";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -7,6 +8,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return schools.map((school) => ({
     url: `${baseUrl}/vinskolan/${school.slug}`,
-    lastModified: school.modifiedGmt ?? undefined,
+    lastModified: gmtToLastModified(school.modifiedGmt),
   }));
 }

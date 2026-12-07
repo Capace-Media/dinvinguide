@@ -44,3 +44,13 @@ ${entries}
 </sitemapindex>
 `;
 }
+
+// A WordPress `modifiedGmt` (`2026-12-07T08:29:37`) as a sitemap <lastmod>.
+// The value is UTC but carries no time zone, and Google rejects a time
+// without one, so `Z` is added. A missing or invalid date is left out.
+export function gmtToLastModified(
+  gmt: string | null | undefined,
+): string | undefined {
+  if (!gmt || Number.isNaN(Date.parse(gmt))) return undefined;
+  return /(Z|[+-]\d{2}:\d{2})$/.test(gmt) ? gmt : `${gmt}Z`;
+}
