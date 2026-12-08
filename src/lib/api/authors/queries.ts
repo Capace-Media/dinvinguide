@@ -3,6 +3,7 @@ import { graphql } from "@/lib/wp/gql";
 export const AuthorQuery = graphql(`
   query Author($id: ID!, $search: String) {
     user(id: $id, idType: USERNAME) {
+      databaseId
       username
       name
       firstName

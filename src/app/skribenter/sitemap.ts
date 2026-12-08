@@ -15,10 +15,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const articles = await getPostSitemap();
 
-  const articlesURL = articles.map((post) => ({
-    url: `${baseUrl}/skribenter/${post.author?.node?.slug}/${post.slug}`,
-    lastModified: gmtToLastModified(post.modifiedGmt),
-  }));
+  // An article without an author or a slug has no `/skribenter` URL. Leave it
+  // out, so the sitemap never lists `/skribenter/undefined/<slug>` (a 404).
+  const articlesURL = articles.flatMap((post) => {
+    const author = post.author?.node?.slug;
+    if (!author || !post.slug) return [];
+    return {
+      url: `${baseUrl}/skribenter/${author}/${post.slug}`,
+      lastModified: gmtToLastModified(post.modifiedGmt),
+    };
+  });
 
   return [
     ...AUTHOR_SLUGS.map((slug) => ({ url: `${baseUrl}/skribenter/${slug}` })),

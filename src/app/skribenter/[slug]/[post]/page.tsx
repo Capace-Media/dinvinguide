@@ -1,3 +1,4 @@
+import JsonLd from "@/components/shared/json-ld";
 import PostTemplate from "@/components/shared/post/post-template";
 import {
   getPost,
@@ -70,7 +71,8 @@ export default async function Articlepost(props: Props) {
   const jsonLd = generateArticleSchema({
     title: post?.title,
     description: post?.acf_posts?.ingress,
-    url: `${process.env.NEXT_PUBLIC_SITE_URL}${post?.uri}`,
+    // Not `post.uri`: WordPress still has the old `/<author>/<slug>/` URL, which redirects.
+    url: `${process.env.NEXT_PUBLIC_SITE_URL}/skribenter/${params.slug}/${params.post}`,
     images: [post?.featuredImage?.node?.mediaItemUrl],
     datePublished: post?.modifiedGmt,
     dateModified: post?.modifiedGmt,
@@ -83,11 +85,7 @@ export default async function Articlepost(props: Props) {
 
   return (
     <article className="layout bg-white">
-      <script
-        type="application/ld+json"
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD built by generateArticleSchema
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      {jsonLd && <JsonLd json={jsonLd} />}
 
       <PostTemplate post={post} />
     </article>

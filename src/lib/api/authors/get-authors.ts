@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { wpQuery } from "@/lib/wp/client";
 import { isPresent } from "@/lib/utils/is-present";
+import { HIDDEN_AUTHOR_ID } from "./hidden-author";
 import { AuthorQuery, AuthorsQuery } from "./queries";
 
 // Cached per request so `generateMetadata` and the page share one fetch.
@@ -11,7 +12,8 @@ export const getAuthor = cache(async (username: string, search?: string) => {
     { id: username, search },
     { tags: ["post"] },
   );
-  return data?.user ?? null;
+  const user = data?.user;
+  return user && user.databaseId !== HIDDEN_AUTHOR_ID ? user : null;
 });
 
 // The writers listed on /skribenter, in the order set in WordPress.

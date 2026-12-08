@@ -4,7 +4,7 @@ const wpQuery = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/wp/client", () => ({ wpQuery }));
 vi.mock("server-only", () => ({}));
 
-import { getSchoolPosts } from "./get-posts";
+import { getPost, getSchoolPosts } from "./get-posts";
 
 const post = {
   __typename: "Post",
@@ -47,5 +47,40 @@ describe("getSchoolPosts", () => {
       post,
       page,
     ]);
+  });
+});
+
+function postBy(databaseId: number) {
+  return {
+    post: {
+      slug: "detta-ar-ett-test",
+      author: { node: { databaseId, slug: "someone" } },
+    },
+  };
+}
+
+describe("getPost", () => {
+  beforeEach(() => {
+    wpQuery.mockReset();
+  });
+
+  it("returns a post by a writer", async () => {
+    wpQuery.mockResolvedValue(postBy(12));
+
+    expect(await getPost("/anders/a")).toMatchObject({
+      slug: "detta-ar-ett-test",
+    });
+  });
+
+  it("returns nothing for a post by cmadmin, the IT account, so it is a 404", async () => {
+    wpQuery.mockResolvedValue(postBy(50));
+
+    expect(await getPost("/cmadmin/detta-ar-ett-test")).toBeNull();
+  });
+
+  it("returns nothing when the post does not exist", async () => {
+    wpQuery.mockResolvedValue({ post: null });
+
+    expect(await getPost("/anders/missing")).toBeNull();
   });
 });

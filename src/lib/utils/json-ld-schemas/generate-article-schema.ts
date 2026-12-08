@@ -1,6 +1,9 @@
+import type { Article, WithContext } from "schema-dts";
+
 type ArticleSchemaProps = {
   title?: string | null;
   description?: string | null;
+  // The page's own absolute URL, not the WordPress `uri`, which redirects.
   url?: string | null;
   images?: readonly (string | null | undefined)[];
   datePublished?: string | null;
@@ -12,7 +15,8 @@ type ArticleSchemaProps = {
   articleBody?: string | null;
 };
 
-const generateArticleSchema = ({
+// Returns the schema as an object. Serialize it once, with `JsonLd`.
+export default function generateArticleSchema({
   title,
   description,
   url,
@@ -23,18 +27,21 @@ const generateArticleSchema = ({
   publisherName,
   publisherLogo,
   articleBody,
-}: ArticleSchemaProps): string | null => {
+}: ArticleSchemaProps): WithContext<Article> | null {
   if (!title || !description || !url || !datePublished || !authorName) {
     return null;
   }
-  const schema: any = {
+
+  const image = images?.filter((src): src is string => Boolean(src));
+
+  return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: title,
-    description: description,
-    image: images,
-    url: url,
-    datePublished: datePublished,
+    description,
+    ...(image?.length ? { image } : {}),
+    url,
+    datePublished,
     dateModified: dateModified || datePublished,
     author: {
       "@type": "Person",
@@ -48,18 +55,6 @@ const generateArticleSchema = ({
         url: publisherLogo,
       },
     },
-
-    articleBody: articleBody,
+    ...(articleBody ? { articleBody } : {}),
   };
-
-  // Remove undefined or null properties
-  Object.keys(schema).forEach((key) => {
-    if (schema[key] === undefined || schema[key] === null) {
-      delete schema[key];
-    }
-  });
-
-  return JSON.stringify(schema);
-};
-
-export default generateArticleSchema;
+}
