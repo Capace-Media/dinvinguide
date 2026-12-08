@@ -3,6 +3,7 @@ import { cache } from "react";
 import { wpQuery } from "@/lib/wp/client";
 import type { PostsQueryVariables } from "@/lib/wp/gql/graphql";
 import { isPresent } from "@/lib/utils/is-present";
+import { HIDDEN_AUTHOR_ID } from "@/lib/api/authors/hidden-author";
 import {
   PostPathsQuery,
   PostQuery,
@@ -14,7 +15,10 @@ import {
 // Cached per request so `generateMetadata` and the page share one fetch.
 export const getPost = cache(async (uri: string) => {
   const data = await wpQuery(PostQuery, { id: uri }, { tags: ["post"] });
-  return data?.post ?? null;
+  const post = data?.post;
+  return post && post.author?.node?.databaseId !== HIDDEN_AUTHOR_ID
+    ? post
+    : null;
 });
 
 // Draft mode: the latest revision if there is one, otherwise the post itself.

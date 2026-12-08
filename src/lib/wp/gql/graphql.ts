@@ -28,7 +28,7 @@ export type AuthorQueryVariables = Exact<{
 }>;
 
 
-export type AuthorQuery = { user: { username: string | null, name: string | null, firstName: string | null, description: string | null, seo: { metaDesc: string | null, title: string | null, social: { facebook: string | null, instagram: string | null, linkedIn: string | null, mySpace: string | null, soundCloud: string | null, pinterest: string | null, twitter: string | null, wikipedia: string | null, youTube: string | null } | null } | null, acf_user: { email: string | null, extratitel: string | null, facebook: string | null, instagram: string | null, kortBeskrivning: string | null, twitter: string | null, bildExtra: { title: string | null, altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null, bild: { title: string | null, altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null } | null, posts: { pageInfo: { total: number | null } } | null } | null };
+export type AuthorQuery = { user: { databaseId: number, username: string | null, name: string | null, firstName: string | null, description: string | null, seo: { metaDesc: string | null, title: string | null, social: { facebook: string | null, instagram: string | null, linkedIn: string | null, mySpace: string | null, soundCloud: string | null, pinterest: string | null, twitter: string | null, wikipedia: string | null, youTube: string | null } | null } | null, acf_user: { email: string | null, extratitel: string | null, facebook: string | null, instagram: string | null, kortBeskrivning: string | null, twitter: string | null, bildExtra: { title: string | null, altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null, bild: { title: string | null, altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null } | null, posts: { pageInfo: { total: number | null } } | null } | null };
 
 export type AuthorsQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -167,14 +167,14 @@ export type ChildPagesQueryVariables = Exact<{
 
 export type ChildPagesQuery = { pages: { edges: Array<{ node: { id: string, uri: string | null, slug: string | null, title: string | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null } }>, pageInfo: { endCursor: string | null, hasNextPage: boolean, hasPreviousPage: boolean, startCursor: string | null, total: number | null } } | null };
 
-export type AuthorFieldsFragment = { username: string | null, nicename: string | null, slug: string | null, name: string | null, description: string | null, acf_user: { email: string | null, facebook: string | null, instagram: string | null, kortBeskrivning: string | null, bild: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null } | null };
+export type AuthorFieldsFragment = { databaseId: number, username: string | null, nicename: string | null, slug: string | null, name: string | null, description: string | null, acf_user: { email: string | null, facebook: string | null, instagram: string | null, kortBeskrivning: string | null, bild: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null } | null };
 
 export type PageQueryVariables = Exact<{
   id: string | number;
 }>;
 
 
-export type PageQuery = { page: { slug: string | null, title: string | null, content: string | null, page_content: { intro: string | null } | null, acf_explorer: { slogan: string | null } | null, author: { node: { username: string | null, nicename: string | null, slug: string | null, name: string | null, description: string | null, acf_user: { email: string | null, facebook: string | null, instagram: string | null, kortBeskrivning: string | null, bild: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null } | null } } | null, seo: { canonical: string | null, cornerstone: boolean | null, focuskw: string | null, metaDesc: string | null, metaKeywords: string | null, metaRobotsNofollow: string | null, metaRobotsNoindex: string | null, opengraphAuthor: string | null, opengraphDescription: string | null, opengraphModifiedTime: string | null, opengraphPublishedTime: string | null, opengraphPublisher: string | null, opengraphSiteName: string | null, opengraphTitle: string | null, opengraphType: string | null, opengraphUrl: string | null, readingTime: number | null, title: string | null, twitterDescription: string | null, twitterTitle: string | null, breadcrumbs: Array<{ text: string | null, url: string | null } | null> | null, opengraphImage: { altText: string | null, mediaItemUrl: string | null } | null, twitterImage: { altText: string | null, mediaItemUrl: string | null } | null } | null, featuredImage: { node: { title: string | null, altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null } | null };
+export type PageQuery = { page: { slug: string | null, title: string | null, content: string | null, page_content: { intro: string | null } | null, acf_explorer: { slogan: string | null } | null, author: { node: { databaseId: number, username: string | null, nicename: string | null, slug: string | null, name: string | null, description: string | null, acf_user: { email: string | null, facebook: string | null, instagram: string | null, kortBeskrivning: string | null, bild: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null } | null } } | null, seo: { canonical: string | null, cornerstone: boolean | null, focuskw: string | null, metaDesc: string | null, metaKeywords: string | null, metaRobotsNofollow: string | null, metaRobotsNoindex: string | null, opengraphAuthor: string | null, opengraphDescription: string | null, opengraphModifiedTime: string | null, opengraphPublishedTime: string | null, opengraphPublisher: string | null, opengraphSiteName: string | null, opengraphTitle: string | null, opengraphType: string | null, opengraphUrl: string | null, readingTime: number | null, title: string | null, twitterDescription: string | null, twitterTitle: string | null, breadcrumbs: Array<{ text: string | null, url: string | null } | null> | null, opengraphImage: { altText: string | null, mediaItemUrl: string | null } | null, twitterImage: { altText: string | null, mediaItemUrl: string | null } | null } | null, featuredImage: { node: { title: string | null, altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null } | null };
 
 export type FrontPageDrinktipFieldsFragment = { __typename: 'Drinktip', id: string, title: string | null, slug: string | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null, acf_dryckestips: { betyget: number | null, dryckestyper: string | null, forpackningar: string | null } | null };
 
@@ -239,7 +239,7 @@ export type WineAtlasPageQueryVariables = Exact<{
 export type WineAtlasPageQuery = { page: { title: string | null, content: string | null, id: string, uri: string | null, slug: string | null, modifiedGmt: string | null, seo: { canonical: string | null, cornerstone: boolean | null, focuskw: string | null, metaDesc: string | null, metaKeywords: string | null, metaRobotsNofollow: string | null, metaRobotsNoindex: string | null, opengraphAuthor: string | null, opengraphDescription: string | null, opengraphModifiedTime: string | null, opengraphPublishedTime: string | null, opengraphPublisher: string | null, opengraphSiteName: string | null, opengraphTitle: string | null, opengraphType: string | null, opengraphUrl: string | null, readingTime: number | null, title: string | null, twitterDescription: string | null, twitterTitle: string | null, breadcrumbs: Array<{ text: string | null, url: string | null } | null> | null, opengraphImage: { altText: string | null, mediaItemUrl: string | null } | null, twitterImage: { altText: string | null, mediaItemUrl: string | null } | null } | null, parent: { node:
         | { title: string | null }
         | Record<PropertyKey, never>
-       } | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null, author: { node: { username: string | null, nicename: string | null, slug: string | null, name: string | null, description: string | null, acf_user: { email: string | null, facebook: string | null, instagram: string | null, kortBeskrivning: string | null, bild: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null } | null } } | null, acf_overviewPage: { ingress: string | null } | null, acf_posts: { sektioner: Array<
+       } | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null, author: { node: { databaseId: number, username: string | null, nicename: string | null, slug: string | null, name: string | null, description: string | null, acf_user: { email: string | null, facebook: string | null, instagram: string | null, kortBeskrivning: string | null, bild: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null } | null } } | null, acf_overviewPage: { ingress: string | null } | null, acf_posts: { sektioner: Array<
         | { text: string | null, fieldGroupName: string | null }
         | { fieldGroupName: string | null, text: string | null }
         | { fieldGroupName: string | null, extraPuff: Array<
@@ -280,7 +280,7 @@ export type PostBodyFieldsFragment = { acf_posts: { ingress: string | null, lasM
       | { fieldGroupName: string | null, iGalleri: boolean | null, img: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null }
       | { fieldGroupName: string | null, url: string | null }
       | Record<PropertyKey, never>
-     | null> | null } | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null, author: { node: { username: string | null, nicename: string | null, slug: string | null, name: string | null, description: string | null, acf_user: { email: string | null, facebook: string | null, instagram: string | null, kortBeskrivning: string | null, bild: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null } | null } } | null };
+     | null> | null } | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null, author: { node: { databaseId: number, username: string | null, nicename: string | null, slug: string | null, name: string | null, description: string | null, acf_user: { email: string | null, facebook: string | null, instagram: string | null, kortBeskrivning: string | null, bild: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null } | null } } | null };
 
 export type PostQueryVariables = Exact<{
   id: string | number;
@@ -306,7 +306,7 @@ export type PostQuery = { post: { title: string | null, slug: string | null, uri
         | { fieldGroupName: string | null, iGalleri: boolean | null, img: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null }
         | { fieldGroupName: string | null, url: string | null }
         | Record<PropertyKey, never>
-       | null> | null } | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null, author: { node: { username: string | null, nicename: string | null, slug: string | null, name: string | null, description: string | null, acf_user: { email: string | null, facebook: string | null, instagram: string | null, kortBeskrivning: string | null, bild: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null } | null } } | null } | null };
+       | null> | null } | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null, author: { node: { databaseId: number, username: string | null, nicename: string | null, slug: string | null, name: string | null, description: string | null, acf_user: { email: string | null, facebook: string | null, instagram: string | null, kortBeskrivning: string | null, bild: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null } | null } } | null } | null };
 
 export type PreviewPostFieldsFragment = { title: string | null, slug: string | null, uri: string | null, modifiedGmt: string | null, acf_posts: { ingress: string | null, lasMer: Array<
       | { __typename: 'Grape', id: string, title: string | null, slug: string | null, uri: string | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null }
@@ -327,7 +327,7 @@ export type PreviewPostFieldsFragment = { title: string | null, slug: string | n
       | { fieldGroupName: string | null, iGalleri: boolean | null, img: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null }
       | { fieldGroupName: string | null, url: string | null }
       | Record<PropertyKey, never>
-     | null> | null } | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null, author: { node: { username: string | null, nicename: string | null, slug: string | null, name: string | null, description: string | null, acf_user: { email: string | null, facebook: string | null, instagram: string | null, kortBeskrivning: string | null, bild: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null } | null } } | null };
+     | null> | null } | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null, author: { node: { databaseId: number, username: string | null, nicename: string | null, slug: string | null, name: string | null, description: string | null, acf_user: { email: string | null, facebook: string | null, instagram: string | null, kortBeskrivning: string | null, bild: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null } | null } } | null };
 
 export type PreviewPostQueryVariables = Exact<{
   id: string | number;
@@ -353,7 +353,7 @@ export type PreviewPostQuery = { post: { title: string | null, slug: string | nu
             | { fieldGroupName: string | null, iGalleri: boolean | null, img: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null }
             | { fieldGroupName: string | null, url: string | null }
             | Record<PropertyKey, never>
-           | null> | null } | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null, author: { node: { username: string | null, nicename: string | null, slug: string | null, name: string | null, description: string | null, acf_user: { email: string | null, facebook: string | null, instagram: string | null, kortBeskrivning: string | null, bild: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null } | null } } | null } } | null, acf_posts: { ingress: string | null, lasMer: Array<
+           | null> | null } | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null, author: { node: { databaseId: number, username: string | null, nicename: string | null, slug: string | null, name: string | null, description: string | null, acf_user: { email: string | null, facebook: string | null, instagram: string | null, kortBeskrivning: string | null, bild: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null } | null } } | null } } | null, acf_posts: { ingress: string | null, lasMer: Array<
         | { __typename: 'Grape', id: string, title: string | null, slug: string | null, uri: string | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null }
         | { __typename: 'Page', id: string, title: string | null, slug: string | null, uri: string | null, author: { node: { name: string | null } } | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null }
         | { __typename: 'Post', uri: string | null, id: string, title: string | null, slug: string | null, modifiedGmt: string | null, author: { node: { nicename: string | null, name: string | null, slug: string | null } } | null, acf_posts: { ingress: string | null } | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null }
@@ -372,7 +372,7 @@ export type PreviewPostQuery = { post: { title: string | null, slug: string | nu
         | { fieldGroupName: string | null, iGalleri: boolean | null, img: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null }
         | { fieldGroupName: string | null, url: string | null }
         | Record<PropertyKey, never>
-       | null> | null } | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null, author: { node: { username: string | null, nicename: string | null, slug: string | null, name: string | null, description: string | null, acf_user: { email: string | null, facebook: string | null, instagram: string | null, kortBeskrivning: string | null, bild: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null } | null } } | null } | null };
+       | null> | null } | null, featuredImage: { node: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } } | null, author: { node: { databaseId: number, username: string | null, nicename: string | null, slug: string | null, name: string | null, description: string | null, acf_user: { email: string | null, facebook: string | null, instagram: string | null, kortBeskrivning: string | null, bild: { altText: string | null, mediaItemUrl: string | null, mediaDetails: { width: number | null, height: number | null } | null } | null } | null } } | null } | null };
 
 export type PostsQueryVariables = Exact<{
   after?: string | null | undefined;
@@ -1040,6 +1040,7 @@ export const PostCardFieldsFragmentDoc = new TypedDocumentString(`
 }`, {"fragmentName":"PostCardFields"}) as unknown as TypedDocumentString<PostCardFieldsFragment, unknown>;
 export const AuthorFieldsFragmentDoc = new TypedDocumentString(`
     fragment AuthorFields on User {
+  databaseId
   username
   nicename
   slug
@@ -1266,6 +1267,7 @@ fragment PostCardFields on Post {
   }
 }
 fragment AuthorFields on User {
+  databaseId
   username
   nicename
   slug
@@ -1318,6 +1320,7 @@ fragment PostCardFields on Post {
   }
 }
 fragment AuthorFields on User {
+  databaseId
   username
   nicename
   slug
@@ -1825,6 +1828,7 @@ fragment AdMittenbannerFields on Ad {
 export const AuthorDocument = new TypedDocumentString(`
     query Author($id: ID!, $search: String) {
   user(id: $id, idType: USERNAME) {
+    databaseId
     username
     name
     firstName
@@ -2735,6 +2739,7 @@ fragment SeoFields on PostTypeSEO {
   twitterTitle
 }
 fragment AuthorFields on User {
+  databaseId
   username
   nicename
   slug
@@ -3094,6 +3099,7 @@ fragment SeoFields on PostTypeSEO {
   twitterTitle
 }
 fragment AuthorFields on User {
+  databaseId
   username
   nicename
   slug
@@ -3254,6 +3260,7 @@ fragment PostCardFields on Post {
   }
 }
 fragment AuthorFields on User {
+  databaseId
   username
   nicename
   slug
@@ -3482,6 +3489,7 @@ fragment PostCardFields on Post {
   }
 }
 fragment AuthorFields on User {
+  databaseId
   username
   nicename
   slug
@@ -4597,7 +4605,7 @@ export const RecipeSitemapDocument = new TypedDocumentString(`
     `) as unknown as TypedDocumentString<RecipeSitemapQuery, RecipeSitemapQueryVariables>;
 export const PostSitemapDocument = new TypedDocumentString(`
     query PostSitemap($first: Int!, $after: String) {
-  posts(first: $first, after: $after) {
+  posts(first: $first, after: $after, where: { authorNotIn: [50] }) {
     pageInfo {
       hasNextPage
       endCursor

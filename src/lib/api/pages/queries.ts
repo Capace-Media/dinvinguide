@@ -2,6 +2,7 @@ import { graphql } from "@/lib/wp/gql";
 
 export const AuthorFieldsFragment = graphql(`
   fragment AuthorFields on User {
+    databaseId
     username
     nicename
     slug

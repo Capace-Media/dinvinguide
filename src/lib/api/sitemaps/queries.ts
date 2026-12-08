@@ -77,7 +77,7 @@ export const RecipeSitemapQuery = graphql(`
 
 export const PostSitemapQuery = graphql(`
   query PostSitemap($first: Int!, $after: String) {
-    posts(first: $first, after: $after) {
+    posts(first: $first, after: $after, where: { authorNotIn: [50] }) {
       pageInfo {
         hasNextPage
         endCursor
