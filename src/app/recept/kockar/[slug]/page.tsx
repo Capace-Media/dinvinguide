@@ -1,4 +1,5 @@
 import { dehydrate, HydrationBoundary, noop } from "@tanstack/react-query";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import Ingredients from "@/components/features/recept/ingredients";
@@ -12,6 +13,7 @@ import { getChefRecipes } from "@/lib/api/recipes/get-recipes";
 import { RECIPES_PER_PAGE } from "@/lib/api/recipes/recipe-list-constants";
 import { getQueryClient } from "@/lib/get-query-client";
 import { recipesQueryOptions } from "@/lib/queries/recipes";
+import { buildMetadata } from "@/lib/utils/seo/build-metadata";
 
 // The chefs are rendered on the first visit and cached (ISR). A page that
 // renders on every request streams under the root `loading.tsx` with status
@@ -24,6 +26,19 @@ export async function generateStaticParams() {
 type Props = {
   params: Promise<{ slug: string }>;
 };
+
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const { slug } = await props.params;
+  const chef = await getChefRecipes(slug, {
+    first: RECIPES_PER_PAGE,
+    search: "",
+  });
+
+  return buildMetadata({
+    path: `/recept/kockar/${slug}`,
+    fallback: { title: chef?.name ? `Recept av ${chef.name}` : "Kockar" },
+  });
+}
 
 export default async function Chef(props: Props) {
   const { slug } = await props.params;

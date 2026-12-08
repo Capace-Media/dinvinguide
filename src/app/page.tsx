@@ -25,6 +25,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: page?.seo?.title || FALLBACK_TITLE,
     description: page?.seo?.metaDesc || FALLBACK_DESCRIPTION,
+    // Without it, `/?p=1`, `/?s=` and other query strings are separate pages.
+    alternates: { canonical: "/" },
     openGraph: image?.mediaItemUrl
       ? {
           images: [

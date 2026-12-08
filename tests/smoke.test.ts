@@ -180,3 +180,77 @@ smoke("an address that does not exist answers 404", async () => {
   const { status } = await get("/den-har-sidan-finns-inte-smoke");
   expect(status).toBe(404);
 });
+
+// Search Console reported pages as "Duplicate without user-selected canonical"
+// when a route sent no canonical URL. Only the path is compared: the origin
+// comes from `NEXT_PUBLIC_SITE_URL`, which a preview deployment does not share.
+function canonicalPath(html: string) {
+  const href = html.match(/<link rel="canonical" href="([^"]*)"/)?.[1];
+  return href ? new URL(href).pathname : null;
+}
+
+smoke(
+  "the home page has a canonical URL, with or without a query string",
+  async () => {
+    expect(canonicalPath((await get("/")).html)).toBe("/");
+    expect(canonicalPath((await get("/?p=1&utm_source=smoke")).html)).toBe("/");
+  },
+);
+
+// A page's own path, found on a listing page or in a sitemap. `null` when the
+// section has none, which is a content problem and not a code problem.
+async function discover(from: string, pattern: RegExp) {
+  return (await get(from)).html.match(pattern)?.[1] ?? null;
+}
+
+// Chefs are linked only from recipes that have a chef, so look through the
+// first few recipes for one.
+async function discoverChef() {
+  const recipes = (await get("/recept/receptbanken")).html.matchAll(
+    /href="(\/recept\/(?!kockar|receptbanken|drycker|maltider)[^"?#/]+)"/g,
+  );
+  for (const [, recipe] of Array.from(recipes).slice(0, 12)) {
+    const chef = await discover(recipe, /href="(\/recept\/kockar\/[^"?#]+)"/);
+    if (chef) return chef;
+  }
+  return null;
+}
+
+const CANONICAL: Array<{ name: string; find: () => Promise<string | null> }> = [
+  { name: "a chef", find: discoverChef },
+  {
+    name: "a toplist",
+    find: () => discover("/dryckeslistan", /href="(\/topplistor\/[^"?#]+)"/),
+  },
+  {
+    name: "a Vin-TV playlist",
+    find: async () => {
+      const url = await discover(
+        "/vin-tv/sitemap.xml",
+        /<loc>([^<]*\/vin-tv\/spellista\/[^<]+)<\/loc>/,
+      );
+      return url ? new URL(url).pathname : null;
+    },
+  },
+  {
+    name: "an author",
+    find: () => discover("/skribenter", /href="(\/skribenter\/[^"?#/]+)"/),
+  },
+];
+
+for (const { name, find } of CANONICAL) {
+  smoke(`${name} page has a canonical URL on its own path`, async () => {
+    const path = await find();
+
+    if (!path) {
+      console.warn(`  skipped: found no page for ${name}`);
+      return;
+    }
+
+    expect(canonicalPath((await get(path)).html)).toBe(path);
+    // A tracking parameter must not make it a different page.
+    expect(canonicalPath((await get(`${path}?utm_source=smoke`)).html)).toBe(
+      path,
+    );
+  });
+}
