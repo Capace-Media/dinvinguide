@@ -1,6 +1,7 @@
 import handleParse from "@/lib/utils/handle-parse";
+import type { BlockProps } from "../block-types";
 
-export default function Faktalada({ content }: any) {
+export default function Faktalada({ content }: BlockProps) {
   if (!content.text) {
     return null;
   }

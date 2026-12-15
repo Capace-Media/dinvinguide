@@ -43,7 +43,7 @@ export default async function Authors() {
 
   return (
     <>
-      <AuthorsHero promise={pageData} />
+      <AuthorsHero page={pageData} />
       <Suspense fallback={<BannerSkeleton />}>
         <AdTop />
       </Suspense>

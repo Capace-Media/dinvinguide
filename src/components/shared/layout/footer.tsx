@@ -71,7 +71,7 @@ export default function Footer() {
           <h2 className="font-sub text-xl text-inherit">Information</h2>
 
           <ul className="flex flex-col gap-2 text-center lg:text-start">
-            {menuItems?.menu?.map((item: any) => {
+            {menuItems?.menu?.map((item) => {
               return (
                 <li key={item.id}>
                   <Link className="text-inherit" href={item.uri}>

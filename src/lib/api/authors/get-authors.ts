@@ -16,6 +16,8 @@ export const getAuthor = cache(async (username: string, search?: string) => {
   return user && user.databaseId !== HIDDEN_AUTHOR_ID ? user : null;
 });
 
+export type Author = NonNullable<Awaited<ReturnType<typeof getAuthor>>>;
+
 // The writers listed on /skribenter, in the order set in WordPress.
 export async function getWriters() {
   const data = await wpQuery(AuthorsQuery);

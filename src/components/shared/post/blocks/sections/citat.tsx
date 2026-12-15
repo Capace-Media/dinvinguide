@@ -1,10 +1,7 @@
 import handleParse from "@/lib/utils/handle-parse";
+import type { BlockProps } from "../block-types";
 
-interface CitatProps {
-  content: any;
-}
-
-export default function Citat({ content }: CitatProps) {
+export default function Citat({ content }: BlockProps) {
   if (!content?.text) {
     return null;
   }

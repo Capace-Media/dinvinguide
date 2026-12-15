@@ -4,45 +4,40 @@ import handleParseClient from "@/lib/utils/handle-parse-client";
 
 import Image from "next/image";
 import Link from "next/link";
+import type { AcfRecipe, Recipe } from "./types";
 
 interface RecipeHeroProps {
-  title?: string | any;
-  image?: string | any;
-  desc?: string | any;
-  rating?: string | any;
-  ratingAmount?: string | any;
-  time?: string | any;
-  categories?: any;
-  author?: any;
-  handlePrint: any;
+  title?: Recipe["title"];
+  image?: NonNullable<Recipe["featuredImage"]>["node"];
+  desc?: AcfRecipe["desc"];
+  time?: AcfRecipe["time"];
+  categories?: AcfRecipe["recepieCategories"];
+  author?: AcfRecipe["skrivetAv"];
+  handlePrint: () => void;
 }
 
-interface Category {
-  id: string;
-  slug: string;
-  uri: string;
-  name: string;
-}
+type Category = NonNullable<
+  NonNullable<AcfRecipe["recepieCategories"]>[number]
+>;
 
 function updateCategoriesUri(
-  categories: Category[] | null,
+  categories: AcfRecipe["recepieCategories"] | undefined,
   excludeNames: string[],
-): Category[] | null {
-  if (!categories || categories.length === 0) {
-    return null;
-  }
-
-  const filteredCategories = categories.filter(
-    (category) => !excludeNames?.includes(category?.slug),
+) {
+  const filteredCategories = (categories ?? []).filter(
+    (category): category is Category =>
+      category !== null &&
+      category !== undefined &&
+      !excludeNames.includes(category.slug ?? ""),
   );
 
-  if (filteredCategories?.length === 0) {
+  if (filteredCategories.length === 0) {
     return null;
   }
 
-  return filteredCategories?.map((category) => ({
+  return filteredCategories.map((category) => ({
     ...category,
-    uri: category.uri.replace("/receptkategorier", ""),
+    uri: category.uri?.replace("/receptkategorier", ""),
   }));
 }
 
@@ -64,8 +59,7 @@ export default function RecipeHero({
   ];
   const updatedCategories = updateCategoriesUri(categories, excludeNames);
 
-  const cookingTime =
-    parseInt(time?.cookingTime, 10) + parseInt(time?.prepTime, 10) || null;
+  const cookingTime = (time?.cookingTime ?? 0) + (time?.prepTime ?? 0) || null;
 
   return (
     <div className="layout w-full bg-white py-18.25 md:pt-43">
@@ -94,7 +88,7 @@ export default function RecipeHero({
             </h1>
             <div className="flex flex-col gap-6">
               <div className="parsed text-[14px]">
-                {handleParseClient(desc as string)}
+                {handleParseClient(desc ?? undefined)}
               </div>
             </div>
             <ul className="flex items-center gap-3">
@@ -119,7 +113,7 @@ export default function RecipeHero({
             </ul>
 
             <ul className="flex flex-wrap gap-3 pt-4">
-              {updatedCategories?.map((node: any) => {
+              {updatedCategories?.map((node) => {
                 return (
                   <li
                     className="border-b-2 border-brand-primary"

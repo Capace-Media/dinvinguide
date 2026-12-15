@@ -1,6 +1,7 @@
 "use client";
 import parse, {
   type DOMNode,
+  Element,
   type HTMLReactParserOptions,
 } from "html-react-parser";
 
@@ -8,10 +9,10 @@ export default function handleParseClient(content?: string) {
   if (!content) return null;
 
   const options: HTMLReactParserOptions = {
-    replace: (node: DOMNode | any) => {
-      if (node.type !== "tag") return;
+    replace: (node: DOMNode) => {
+      if (!(node instanceof Element)) return;
 
-      const { name, attribs = {} } = node;
+      const { name, attribs } = node;
 
       if (name === "img" && attribs.src) {
         let src: string = attribs.src;

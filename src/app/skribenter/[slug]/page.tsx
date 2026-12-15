@@ -78,7 +78,7 @@ export default async function SingleAuthorPage(props: Props) {
 
   return (
     <div key={params?.slug}>
-      <AuthorHero promise={data} />
+      <AuthorHero author={data} />
       <Suspense fallback={<BannerSkeleton />}>
         <AdTop />
       </Suspense>

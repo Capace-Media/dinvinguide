@@ -1,14 +1,11 @@
 "use client";
-import { type FC, Suspense, memo } from "react";
+import { type ComponentType, Suspense } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
+import type { BlockProps, BlockSection } from "./block-types";
 import { componentsMap, extractComponentKey } from "./component-config";
 
-interface Section {
-  fieldGroupName: string;
-}
-
 interface BlocksProps {
-  blocks: Section[];
+  blocks: BlockSection[];
 }
 
 export default function Blocks({ blocks }: BlocksProps) {
@@ -25,19 +22,13 @@ export default function Blocks({ blocks }: BlocksProps) {
   );
 }
 
-interface ComponentProps {
-  content: Section;
+interface SectionBlockProps {
+  section: BlockSection;
 }
 
-interface BlockProps {
-  section: Section;
-}
-
-const Block: FC<BlockProps> = memo(({ section }) => {
-  const componentKey: any = extractComponentKey(section.fieldGroupName);
-  const Component: any = componentsMap[componentKey] as
-    | FC<ComponentProps>
-    | undefined;
+function Block({ section }: SectionBlockProps) {
+  const Component: ComponentType<BlockProps> | undefined =
+    componentsMap[extractComponentKey(section.fieldGroupName)];
 
   return Component ? (
     <Suspense fallback={<Skeleton className="h-40 w-full" />}>
@@ -46,5 +37,4 @@ const Block: FC<BlockProps> = memo(({ section }) => {
   ) : (
     <p>{section.fieldGroupName}</p>
   );
-});
-Block.displayName = "Block"; // Add display name
+}

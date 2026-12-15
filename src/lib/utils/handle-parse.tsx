@@ -1,35 +1,40 @@
 import parse, {
   type DOMNode,
+  domToReact,
+  Element,
   type HTMLReactParserOptions,
+  Text,
 } from "html-react-parser";
 import Image from "next/image";
 
-// Helper function to check if a node contains block elements (recursively)
-function containsBlockElements(node: any): boolean {
-  if (!node?.children) return false;
+const BLOCK_ELEMENTS = [
+  "div",
+  "section",
+  "article",
+  "ul",
+  "ol",
+  "table",
+  "blockquote",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+];
 
-  const blockElements = [
-    "div",
-    "section",
-    "article",
-    "ul",
-    "ol",
-    "table",
-    "blockquote",
-    "h1",
-    "h2",
-    "h3",
-    "h4",
-    "h5",
-    "h6",
-  ];
+const INLINE_PARENTS = ["a", "span", "strong", "em", "b", "i", "u", "code"];
+
+// Helper function to check if a node contains block elements (recursively)
+function containsBlockElements(node: DOMNode): boolean {
+  if (!(node instanceof Element)) return false;
 
   for (const child of node.children) {
-    if (child.name && blockElements.includes(child.name)) {
+    if (child instanceof Element && BLOCK_ELEMENTS.includes(child.name)) {
       return true;
     }
     // Recursively check children
-    if (containsBlockElements(child)) {
+    if (containsBlockElements(child as DOMNode)) {
       return true;
     }
   }
@@ -51,43 +56,37 @@ export default function handleParse(
 
   // Skip preprocessing entirely - let html-react-parser handle it with strict options
   const options: HTMLReactParserOptions = {
-    replace: (domNode: DOMNode | any) => {
-      if (
-        domNode.type === "text" &&
-        typeof domNode.data === "string" &&
-        LEFTOVER_SHORTCODES.test(domNode.data)
-      ) {
+    replace: (domNode: DOMNode) => {
+      if (domNode instanceof Text && LEFTOVER_SHORTCODES.test(domNode.data)) {
         LEFTOVER_SHORTCODES.lastIndex = 0;
         return <>{domNode.data.replace(LEFTOVER_SHORTCODES, "")}</>;
       }
 
+      if (!(domNode instanceof Element)) return;
+
       // Force all problematic nesting to be valid
-      if (domNode.name === "p" && domNode.children) {
+      if (domNode.name === "p") {
         // Check if p contains ANY block elements (even nested ones)
         if (containsBlockElements(domNode)) {
           return (
-            <div className={domNode.attribs?.class}>{domNode.children}</div>
+            <div className={domNode.attribs?.class}>
+              {domToReact(domNode.children as DOMNode[], options)}
+            </div>
           );
         }
       }
 
       // Convert div inside inline elements to span
-      if (domNode.name === "div" && domNode.parent) {
-        const inlineParents = [
-          "a",
-          "span",
-          "strong",
-          "em",
-          "b",
-          "i",
-          "u",
-          "code",
-        ];
-        if (inlineParents.includes(domNode.parent.name)) {
-          return (
-            <span className={domNode.attribs?.class}>{domNode.children}</span>
-          );
-        }
+      if (
+        domNode.name === "div" &&
+        domNode.parent instanceof Element &&
+        INLINE_PARENTS.includes(domNode.parent.name)
+      ) {
+        return (
+          <span className={domNode.attribs?.class}>
+            {domToReact(domNode.children as DOMNode[], options)}
+          </span>
+        );
       }
 
       // ... rest of your existing image/link logic ...
@@ -128,21 +127,13 @@ export default function handleParse(
           : 600;
 
         // Check if the image is inside a paragraph
-        const isInsideParagraph = domNode.parent?.name === "p";
+        const isInsideParagraph =
+          domNode.parent instanceof Element && domNode.parent.name === "p";
 
         // Check if we're inside an inline parent element
-        const inlineParents = [
-          "a",
-          "span",
-          "strong",
-          "em",
-          "b",
-          "i",
-          "u",
-          "code",
-        ];
         const isInsideInlineElement =
-          domNode.parent && inlineParents.includes(domNode.parent.name);
+          domNode.parent instanceof Element &&
+          INLINE_PARENTS.includes(domNode.parent.name);
 
         const imageComponent = (
           <Image
@@ -198,8 +189,9 @@ export default function handleParse(
       }
 
       if (domNode.name === "a") {
-        const imgChild = Array.from(domNode.children).find(
-          (childNode: any) => childNode?.name === "img",
+        const imgChild = domNode.children.find(
+          (childNode) =>
+            childNode instanceof Element && childNode.name === "img",
         );
 
         if (imgChild) {

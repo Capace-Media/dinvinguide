@@ -5,19 +5,13 @@ import handleParse from "@/lib/utils/handle-parse";
 import heroImage from "../../../../../public/Images/Vinsamling-korkar.jpeg";
 import { Button } from "@/components/ui/button";
 import { ArrowDown } from "lucide-react";
-import { useEffect, useState } from "react";
+import type { Author } from "@/lib/api/authors/get-authors";
 
 interface AuthorHeroProps {
-  promise?: any;
+  author: Pick<Author, "name" | "firstName" | "description" | "acf_user">;
 }
 
-export default function AuthorHero({ promise }: AuthorHeroProps) {
-  const [data, setData] = useState(promise);
-
-  useEffect(() => {
-    setData(promise);
-  }, [promise]);
-
+export default function AuthorHero({ author: data }: AuthorHeroProps) {
   const scrollToArticles = () => {
     const articles = document.getElementById("articles");
     if (articles) {
@@ -53,8 +47,8 @@ export default function AuthorHero({ promise }: AuthorHeroProps) {
                     ? data.acf_user.bild.altText
                     : `bild på ${data?.name}`
                 }
-                width={data?.acf_user?.bild?.mediaDetails?.width}
-                height={data?.acf_user?.bild?.mediaDetails?.height}
+                width={data?.acf_user?.bild?.mediaDetails?.width ?? undefined}
+                height={data?.acf_user?.bild?.mediaDetails?.height ?? undefined}
                 className="h-full w-full object-cover"
               />
             )}

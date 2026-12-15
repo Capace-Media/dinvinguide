@@ -5,6 +5,7 @@ import {
   getRecipeSlugs,
 } from "@/lib/api/recipes/get-recipes";
 import type { Metadata } from "next";
+import type { RouteSearchParams } from "@/lib/utils/route-search-params";
 import { buildMetadata } from "@/lib/utils/seo/build-metadata";
 import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
@@ -14,7 +15,7 @@ import JsonLd from "@/components/shared/json-ld";
 
 interface RecipeProps {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ [key: string]: string | string[] | any | undefined }>;
+  searchParams: Promise<RouteSearchParams>;
 }
 
 export async function generateMetadata(props: RecipeProps): Promise<Metadata> {

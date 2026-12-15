@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { SearchRecord } from "@/lib/search/search-records";
-import PrettyDate from "@/lib/utils/pretty-date";
+import prettyDate from "@/lib/utils/pretty-date";
 import { SEARCH_TYPE_ITEM_LABELS } from "./search-query";
 import { SearchResultThumbnail } from "./search-result-thumbnail";
 
@@ -21,7 +21,7 @@ export function SearchResultItem({ hit }: { hit: SearchRecord }) {
             {hit.date && (
               <>
                 <span aria-hidden> · </span>
-                <time dateTime={hit.date}>{PrettyDate(hit.date)}</time>
+                <time dateTime={hit.date}>{prettyDate(hit.date)}</time>
               </>
             )}
           </p>

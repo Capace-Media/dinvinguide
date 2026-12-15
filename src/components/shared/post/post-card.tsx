@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, DvLogoWhiteMini } from "@/components/icons";
 
 import { Badge } from "@/components/ui/badge";
-import PrettyDate from "@/lib/utils/pretty-date";
+import prettyDate from "@/lib/utils/pretty-date";
 import { Skeleton } from "@/components/ui/skeleton";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -69,7 +69,7 @@ export default function PostCard({ post }: { post: PostCardPost }) {
                     dateTime={post.modifiedGmt}
                     className="text-xs text-muted-foreground"
                   >
-                    {PrettyDate(post.modifiedGmt)}
+                    {prettyDate(post.modifiedGmt)}
                   </time>
                 )}
                 <h3 className="line-clamp-2 text-xl font-bold">

@@ -1,13 +1,13 @@
 import handleParse from "@/lib/utils/handle-parse";
 import Image from "next/image";
 import Link from "next/link";
+import type { Page } from "@/lib/api/pages/get-pages";
 import links from "./authors-hero-links.json";
 interface AuthorsHeroProps {
-  promise?: any;
+  page: Page | null;
 }
 
-export default async function AuthorsHero({ promise }: AuthorsHeroProps) {
-  const data = await promise;
+export default function AuthorsHero({ page: data }: AuthorsHeroProps) {
   return (
     <div className="layout w-full bg-white pt-10 pb-[73px]">
       <div className="order-last grid gap-10 md:order-first md:grid-cols-2 lg:gap-[180px]">
@@ -15,7 +15,7 @@ export default async function AuthorsHero({ promise }: AuthorsHeroProps) {
           <div className="flex flex-col gap-6">
             <div className="front-parse">{handleParse(data?.content)}</div>
             <ul className="flex flex-wrap gap-4 font-main font-medium whitespace-nowrap text-brand-primary uppercase">
-              {links?.authors?.map((link: any) => {
+              {links?.authors?.map((link) => {
                 return (
                   <li
                     key={link?.id}
