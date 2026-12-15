@@ -43,3 +43,10 @@ CLAUDE.md
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.agents
+.claude
+
+# playwright walkthrough screenshots
+.screenshots/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
