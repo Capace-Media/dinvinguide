@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildMetadata } from "./build-metadata";
+import { buildMetadata, SITE_ROBOTS } from "./build-metadata";
 
 const fallback = { title: "Zilga", description: "Om druvan Zilga" };
 
@@ -155,6 +155,28 @@ describe("buildMetadata", () => {
 
       expect(meta.openGraph).toMatchObject({ type: "website" });
       expect(meta.openGraph).not.toHaveProperty("publishedTime");
+    });
+  });
+});
+
+describe("SITE_ROBOTS", () => {
+  it("lets Google show large image previews, full snippets and video previews", () => {
+    expect(SITE_ROBOTS).toMatchObject({
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    });
+  });
+
+  it("gives Googlebot the same directives", () => {
+    expect(SITE_ROBOTS.googleBot).toMatchObject({
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
     });
   });
 });
