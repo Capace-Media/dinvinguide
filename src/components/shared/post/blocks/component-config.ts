@@ -1,7 +1,9 @@
 "use client";
 import dynamic from "next/dynamic";
+import type { ComponentType } from "react";
+import type { BlockProps } from "./block-types";
 
-export const componentsMap: any = {
+export const componentsMap: Record<string, ComponentType<BlockProps>> = {
   Brodtext: dynamic(() => import("./sections/brodtext"), {
     ssr: false,
   }),

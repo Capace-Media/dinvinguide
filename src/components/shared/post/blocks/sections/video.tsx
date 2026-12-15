@@ -1,8 +1,6 @@
-interface VideoProps {
-  content: any; // You might want to define a more specific type for content
-}
+import type { BlockProps } from "../block-types";
 
-export default function Video({ content }: VideoProps) {
+export default function Video({ content }: BlockProps) {
   if (!content.url) {
     return null;
   }

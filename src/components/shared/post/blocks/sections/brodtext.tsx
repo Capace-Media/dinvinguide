@@ -1,10 +1,7 @@
 import handleParse from "@/lib/utils/handle-parse";
+import type { BlockProps } from "../block-types";
 
-interface BrodtextProps {
-  content: any;
-}
-
-export default function Brodtext({ content }: BrodtextProps) {
+export default function Brodtext({ content }: BlockProps) {
   if (!content.text) {
     return null;
   }

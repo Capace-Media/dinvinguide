@@ -3,7 +3,7 @@ import { guideTrail } from "@/lib/utils/seo/schema/build-breadcrumb-schema";
 import type { getWord } from "@/lib/api/words/get-words";
 import handleParse from "@/lib/utils/handle-parse";
 import { isPresent } from "@/lib/utils/is-present";
-import PrettyDate from "@/lib/utils/pretty-date";
+import prettyDate from "@/lib/utils/pretty-date";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -39,7 +39,7 @@ export default function WordArticle({ word }: WordArticleProps) {
             className="text-[14px]"
             dateTime={word.modifiedGmt ?? undefined}
           >
-            {PrettyDate(word.modifiedGmt)}
+            {prettyDate(word.modifiedGmt)}
           </time>
         </div>
 

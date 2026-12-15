@@ -1,16 +1,17 @@
 "use client";
 import Line from "@/components/shared/line";
 import handleParse from "@/lib/utils/handle-parse";
-import PrettyDate from "@/lib/utils/pretty-date";
+import prettyDate from "@/lib/utils/pretty-date";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import type { BlockSection } from "@/components/shared/post/blocks/block-types";
 import Blocks from "@/components/shared/post/blocks/post-blocks";
 import Aside, { type PostAuthor, type RelatedPost } from "./post-aside";
 
-interface PostSection {
-  fieldGroupName?: string | null;
-}
+type PostSection = Omit<BlockSection, "fieldGroupName"> & {
+  readonly fieldGroupName?: string | null;
+};
 
 // Structural on purpose: rendered for pages, posts, draft previews and wine
 // atlas pages, each with its own codegen type.
@@ -44,8 +45,7 @@ const isAuthorEdge = (author: PostAuthor | AuthorEdge): author is AuthorEdge =>
 
 const hasFieldGroupName = (
   section: PostSection | null,
-): section is PostSection & { fieldGroupName: string } =>
-  typeof section?.fieldGroupName === "string";
+): section is BlockSection => typeof section?.fieldGroupName === "string";
 
 export default function PostTemplate({ post, breadcrumbs }: PostTemplateProps) {
   // Routes either pass the WPGraphQL `author { node }` edge or an already
@@ -104,7 +104,7 @@ export default function PostTemplate({ post, breadcrumbs }: PostTemplateProps) {
             className="text-[14px]"
             dateTime={post?.modifiedGmt ?? undefined}
           >
-            {PrettyDate(post?.modifiedGmt)}
+            {prettyDate(post?.modifiedGmt)}
           </time>
         </div>
 

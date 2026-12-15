@@ -1,6 +1,6 @@
 import DrinkLayout from "@/components/shared/drink-layout/drink-layout";
 import handleParse from "@/lib/utils/handle-parse";
-import PrettyDate from "@/lib/utils/pretty-date";
+import prettyDate from "@/lib/utils/pretty-date";
 import Link from "next/link";
 import type { Drink } from "./types";
 
@@ -23,7 +23,7 @@ export default function DrinkDetails({ drink }: DrinkDetailsProps) {
       orderUrl={acf?.bolagetAdress}
       eyebrow={
         <div>
-          <p>{PrettyDate(drink.date)}</p>
+          <p>{prettyDate(drink.date)}</p>
         </div>
       }
     >

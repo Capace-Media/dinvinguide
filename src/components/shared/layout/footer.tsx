@@ -71,7 +71,7 @@ export default function Footer() {
           <h2 className="font-sub text-xl text-inherit">Information</h2>
 
           <ul className="flex flex-col gap-2 text-center lg:text-start">
-            {menuItems?.menu?.map((item: any) => {
+            {menuItems?.menu?.map((item) => {
               return (
                 <li key={item.id}>
                   <Link className="text-inherit" href={item.uri}>
@@ -122,7 +122,7 @@ export default function Footer() {
         <p className="text-inherit">
           {currentYear} © Copyright - DinVinguide.se
         </p>
-        <p className="text-inherit text-[14px]">
+        <p className="text-[14px] text-inherit">
           Byggd med ♥ av{" "}
           <a
             href="https://capace.se/"

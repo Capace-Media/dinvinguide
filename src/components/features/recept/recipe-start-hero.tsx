@@ -3,9 +3,10 @@ import handleParse from "@/lib/utils/handle-parse";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
+import type { RecipePage } from "@/lib/api/pages/get-pages";
 import links from "./recipe-start-hero-links.json";
 interface RecipeHeroProps {
-  promise?: any;
+  promise: Promise<RecipePage | null>;
 }
 
 export default async function RecipeHero({ promise }: RecipeHeroProps) {
@@ -20,7 +21,7 @@ export default async function RecipeHero({ promise }: RecipeHeroProps) {
               {handleParse(data?.page?.page_content?.intro)}
             </div>
             <ul className="flex flex-wrap gap-4 font-main font-medium whitespace-nowrap text-brand-primary uppercase">
-              {links?.recipeCategories?.map((link: any) => {
+              {links?.recipeCategories?.map((link) => {
                 return (
                   <li
                     key={link.id}
@@ -37,7 +38,7 @@ export default async function RecipeHero({ promise }: RecipeHeroProps) {
 
         <div className="relative order-first h-92.5 w-full md:order-last lg:h-130">
           <ul className="center-y pointer-events-none absolute left-0 z-10 grid h-[89%] w-full grid-cols-2 grid-rows-2 gap-2">
-            {data?.recipes?.nodes?.map((recipe: any, index: number) => {
+            {data?.recipes?.nodes?.map((recipe, index) => {
               return (
                 <li
                   key={recipe.id}

@@ -8,11 +8,12 @@ import {
 import generateArticleSchema from "@/lib/utils/json-ld-schemas/generate-article-schema";
 
 import type { Metadata } from "next";
+import type { RouteSearchParams } from "@/lib/utils/route-search-params";
 import { buildMetadata } from "@/lib/utils/seo/build-metadata";
 import { draftMode } from "next/headers";
 type Props = {
   params: Promise<{ slug: string; post: string }>;
-  searchParams: Promise<{ [key: string]: string | string[] | any | undefined }>;
+  searchParams: Promise<RouteSearchParams>;
 };
 export async function generateStaticParams() {
   const posts = await getPostPaths();

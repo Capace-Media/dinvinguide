@@ -1,7 +1,7 @@
 import type { getDrinkTip } from "@/lib/api/drink-tips/get-drink-tips";
 import DrinkLayout from "@/components/shared/drink-layout/drink-layout";
 import handleParse from "@/lib/utils/handle-parse";
-import PrettyDate from "@/lib/utils/pretty-date";
+import prettyDate from "@/lib/utils/pretty-date";
 import Link from "next/link";
 
 export type DrinkTip = NonNullable<Awaited<ReturnType<typeof getDrinkTip>>>;
@@ -44,7 +44,7 @@ export default function DrinkTipDetails({ drinkTip }: DrinkTipDetailsProps) {
           className="text-[14px]"
           dateTime={drinkTip.modifiedGmt ?? undefined}
         >
-          {PrettyDate(drinkTip.modifiedGmt)}
+          {prettyDate(drinkTip.modifiedGmt)}
         </time>
       </div>
 

@@ -57,7 +57,8 @@
         "noArrayIndexKey": "warn",
         "useIterableCallbackReturn": "warn",
         "noAssignInExpressions": "warn",
-        "noEmptyInterface": "warn"
+        "noEmptyInterface": "warn",
+        "noExplicitAny": "error"
       },
       "security": {
         "noBlankTarget": "warn",
@@ -67,11 +68,64 @@
         "useExhaustiveDependencies": "warn",
         "noEmptyPattern": "warn"
       },
+      "style": {
+        "useImportType": "error",
+        "useFilenamingConvention": {
+          "level": "error",
+          "options": {
+            "filenameCases": ["kebab-case"],
+            "requireAscii": true
+          }
+        },
+        "useNamingConvention": "warn",
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "@tanstack/react-form": {
+                "importNames": ["useStore"],
+                "message": "Use useSelector instead (useStore is deprecated)."
+              }
+            }
+          }
+        }
+      },
       "nursery": {
-        "useTailwindSortedClasses": "warn"
+        "useTailwindSortedClasses": "warn",
+        "useReactFunctionComponentDefinition": {
+          "level": "error",
+          "options": {
+            "namedComponents": "functionDeclaration"
+          }
+        }
       }
     }
   },
+  "overrides": [
+    {
+      "includes": [
+        "src/components/icons/**",
+        "src/components/ui/**",
+        "src/components/Blocks/**",
+        "src/components/Layout/**",
+        "src/components/Pagination/**",
+        "src/components/SEO/**",
+        "src/components/graphic/**",
+        "src/shared/**"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "useFilenamingConvention": "off",
+            "useNamingConvention": "off"
+          },
+          "nursery": {
+            "useReactFunctionComponentDefinition": "off"
+          }
+        }
+      }
+    }
+  ],
   "assist": {
     "actions": {
       "source": {

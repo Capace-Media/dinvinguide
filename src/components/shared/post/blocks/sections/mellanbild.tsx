@@ -1,42 +1,22 @@
 import Image from "next/image";
+import type { BlockProps } from "../block-types";
 
-// Define proper TypeScript interfaces
-interface MediaDetails {
-  width: number;
-  height: number;
-}
-
-interface ImageData {
-  mediaItemUrl: string;
-  altText?: string;
-  mediaDetails?: MediaDetails;
-}
-
-interface MellanbildContent {
-  img?: ImageData;
-  iGalleri?: boolean;
-}
-
-interface MellanbildProps {
-  content: MellanbildContent;
-}
-
-export default function Mellanbild({ content }: MellanbildProps) {
-  if (!content?.img?.mediaItemUrl) {
+export default function Mellanbild({ content }: BlockProps) {
+  const img = content?.img;
+  const src = img?.mediaItemUrl;
+  if (!img || !src) {
     return null;
   }
-
-  const { img } = content;
 
   const altText = img.altText || "Bild från DinVinGuide";
 
   return (
     <section className="py-8">
       <Image
-        src={img.mediaItemUrl}
+        src={src}
         alt={altText}
-        width={img.mediaDetails?.width}
-        height={img.mediaDetails?.height}
+        width={img.mediaDetails?.width ?? undefined}
+        height={img.mediaDetails?.height ?? undefined}
         sizes="(max-width: 1024px) 93vw, (max-width: 1790px) 50vw, 952px"
         className="h-full max-w-full object-cover"
         priority={false}

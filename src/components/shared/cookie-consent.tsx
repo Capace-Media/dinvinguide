@@ -11,7 +11,7 @@ declare global {
   interface Window {
     silktideCookieBannerManager?: {
       initCookieBanner: () => void;
-      updateCookieBannerConfig: (config: any) => void;
+      updateCookieBannerConfig: (config: typeof cookieBannerConfig) => void;
       injectScript: (url: string, loadOption?: string) => void;
     };
   }

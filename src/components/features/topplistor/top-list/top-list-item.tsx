@@ -1,6 +1,6 @@
 import { Bronz, Guld, Silver } from "@/components/icons";
 import type { ExtendedToplist } from "@/lib/api/drinks/get-drinks";
-import PrettyDate from "@/lib/utils/pretty-date";
+import prettyDate from "@/lib/utils/pretty-date";
 import { cleanUrl } from "@/lib/utils/url-utils";
 import Image from "next/image";
 import Link from "next/link";
@@ -93,7 +93,7 @@ export default function TopListItem({ drink, index }: TopListItemProps) {
             <div className="flex items-baseline gap-1">
               <p className="text-[18px] font-bold uppercase">Nr {index}</p>
               <p className="text-[14px] text-brand-gray">
-                {"-"} {PrettyDate(drink.date)}
+                {"-"} {prettyDate(drink.date)}
               </p>
             </div>
 

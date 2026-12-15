@@ -1,10 +1,7 @@
 import handleParse from "@/lib/utils/handle-parse";
 import Image from "next/image";
 import Link from "next/link";
-
-interface ExtraPuffProps {
-  content: any;
-}
+import type { BlockProps, PuffItem } from "../block-types";
 
 type PuffTypename = "Grape" | "Drink" | "Recipe" | "Drinktip";
 
@@ -30,21 +27,25 @@ const PUFF_CONFIG: Record<
   },
 };
 
-export default function ExtraPuff({ content }: ExtraPuffProps) {
-  const data = content?.extraPuff?.[0];
-  if (!data?.__typename) return null;
+function isPuffTypename(typename: string): typename is PuffTypename {
+  return typename in PUFF_CONFIG;
+}
 
-  const config = PUFF_CONFIG[data.__typename as PuffTypename];
-  if (!config) return null;
+export default function ExtraPuff({ content }: BlockProps) {
+  const data = content?.extraPuff?.[0];
+  if (!data?.__typename || !data.slug) return null;
+  if (!isPuffTypename(data.__typename)) return null;
+
+  const config = PUFF_CONFIG[data.__typename];
 
   return config.layout === "hero" ? (
-    <HeroPuff data={data} config={config} />
+    <HeroPuff data={data} slug={data.slug} config={config} />
   ) : (
-    <BottlePuff data={data} config={config} />
+    <BottlePuff data={data} slug={data.slug} config={config} />
   );
 }
 
-function getDescription(data: any): string | undefined {
+function getDescription(data: PuffItem): string | null | undefined {
   return data?.acf_recipe?.desc ?? data?.acf_grape?.kortBeskrivning;
 }
 
@@ -75,7 +76,7 @@ function PuffHeading({
   );
 }
 
-function PuffDescription({ html }: { html?: string }) {
+function PuffDescription({ html }: { html?: string | null }) {
   if (!html) return null;
   return <div className="text-[12px] md:text-[12px]">{handleParse(html)}</div>;
 }
@@ -98,7 +99,7 @@ function FeaturedImage({
   fill = false,
   unoptimized = false,
 }: {
-  data: any;
+  data: PuffItem;
   className?: string;
   fill?: boolean;
   unoptimized?: boolean;
@@ -126,8 +127,8 @@ function FeaturedImage({
     <Image
       src={image.mediaItemUrl}
       alt={alt}
-      width={image.mediaDetails?.width}
-      height={image.mediaDetails?.height}
+      width={image.mediaDetails?.width ?? undefined}
+      height={image.mediaDetails?.height ?? undefined}
       className={className}
       sizes="(max-width: 1024px) 93vw, (max-width: 1790px) 29vw, 549px"
     />
@@ -137,12 +138,14 @@ function FeaturedImage({
 /** Grape & Recipe: text beside image on desktop, stacked image-with-overlay on mobile */
 function HeroPuff({
   data,
+  slug,
   config,
 }: {
-  data: any;
+  data: PuffItem;
+  slug: string;
   config: (typeof PUFF_CONFIG)[PuffTypename];
 }) {
-  const href = config.href(data.slug);
+  const href = config.href(slug);
   const description = getDescription(data);
 
   return (
@@ -152,7 +155,7 @@ function HeroPuff({
           <PuffHeading label={config.label} title={data.title} href={href} />
         )}
         <PuffDescription html={description} />
-        <PuffButton href={href} title={data.title} />
+        <PuffButton href={href} title={data.title ?? ""} />
       </div>
 
       <Link
@@ -180,7 +183,7 @@ function HeroPuff({
       </Link>
 
       <div className="mt-6 flex flex-col lg:hidden">
-        <PuffButton href={href} title={data.title} />
+        <PuffButton href={href} title={data.title ?? ""} />
       </div>
     </section>
   );
@@ -189,12 +192,14 @@ function HeroPuff({
 /** Drink & Drinktip: bottle image + text, stacked on mobile */
 function BottlePuff({
   data,
+  slug,
   config,
 }: {
-  data: any;
+  data: PuffItem;
+  slug: string;
   config: (typeof PUFF_CONFIG)[PuffTypename];
 }) {
-  const href = config.href(data.slug);
+  const href = config.href(slug);
   const description = getDescription(data);
 
   return (
@@ -208,7 +213,7 @@ function BottlePuff({
           <PuffHeading label={config.label} title={data.title} href={href} />
         )}
         <PuffDescription html={description} />
-        <PuffButton href={href} title={data.title} />
+        <PuffButton href={href} title={data.title ?? ""} />
       </div>
     </section>
   );

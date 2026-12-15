@@ -22,8 +22,6 @@ export default function RecipeTemplate({ recipe }: RecipeTemplateProps) {
         title={recipe.title}
         image={recipe.featuredImage?.node}
         desc={recipe.acf_recipe?.desc}
-        rating={recipe.acf_recipe?.recipeAverageRating}
-        ratingAmount={recipe.acf_recipe?.recipeRatingCount}
         time={recipe.acf_recipe?.time}
         categories={recipe.acf_recipe?.recepieCategories}
         author={recipe.acf_recipe?.skrivetAv}

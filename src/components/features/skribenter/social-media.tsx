@@ -9,7 +9,11 @@ import {
 
 interface SocialMediaProps {
   index: number;
-  social: any;
+  social?: {
+    readonly facebook?: string | null;
+    readonly instagram?: string | null;
+    readonly email?: string | null;
+  } | null;
 }
 
 export default function SocialMedia({ index, social }: SocialMediaProps) {
