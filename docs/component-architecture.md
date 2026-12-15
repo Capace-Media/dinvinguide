@@ -12,6 +12,7 @@ A reader should be able to follow a page by opening as few files as possible.
 ## When to split into a new file
 
 Only when at least one is true:
+
 - It has its own state, effects, queries, mutations or event handlers.
 - It's used in more than one place.
 - The file passes ~200 lines.
