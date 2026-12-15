@@ -51,6 +51,23 @@ export interface BuildMetadataInput {
 
 const SITE_NAME = "DinVinguide.se";
 
+// Site-wide robots directives, used by the root layout. The `max-*` values let
+// Google show large image previews (needed for Discover), full snippets and
+// full video previews. A page that sets its own `robots` replaces this whole
+// object, as `/sok` does with `noindex`.
+const SEARCH_DIRECTIVES = {
+  index: true,
+  follow: true,
+  "max-image-preview": "large",
+  "max-snippet": -1,
+  "max-video-preview": -1,
+} as const;
+
+export const SITE_ROBOTS = {
+  ...SEARCH_DIRECTIVES,
+  googleBot: SEARCH_DIRECTIVES,
+} satisfies Metadata["robots"];
+
 const present = <T>(value: T | null | undefined): value is T =>
   value !== null && value !== undefined && value !== "";
 

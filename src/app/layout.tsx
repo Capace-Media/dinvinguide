@@ -10,6 +10,7 @@ import { draftMode } from "next/headers";
 import DraftModeBanner from "@/components/shared/draft-mode-banner";
 import "./styles/globals.css";
 import { cn } from "@/lib/utils";
+import { SITE_ROBOTS } from "@/lib/utils/seo/build-metadata";
 import ScrollToTopButton from "@/components/shared/scroll-to-top-button";
 
 const abrilFatface = Abril_Fatface({
@@ -73,14 +74,7 @@ export const metadata: Metadata = {
   },
   description:
     "Genom våra topplistor vill vi hjälpa dig att göra livet godare och bättre. Våra skribenter inspirerar och utbildar dig inom mat och dryck.",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-    },
-  },
+  robots: SITE_ROBOTS,
   generator: "Next.js",
   applicationName: "DinVinguide.se",
   keywords: ["Vin", "Vinguide", "Recept", "Bubbel", "Mat", "Vin resensioner"],
