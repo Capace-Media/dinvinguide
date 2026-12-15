@@ -16,7 +16,10 @@ export default function GrapeFilter({
   onChange: (type: GrapeType | undefined) => void;
 }) {
   return (
-    <div role="group" aria-label="Visa druvor" className="flex flex-wrap gap-2">
+    <fieldset
+      aria-label="Visa druvor"
+      className="m-0 flex min-w-0 flex-wrap gap-2 border-0 p-0"
+    >
       {FILTERS.map((filter) => {
         const selected = value === filter.type;
         return (
@@ -34,6 +37,6 @@ export default function GrapeFilter({
           </Button>
         );
       })}
-    </div>
+    </fieldset>
   );
 }

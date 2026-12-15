@@ -122,7 +122,7 @@ export default function Footer() {
         <p className="text-inherit">
           {currentYear} © Copyright - DinVinguide.se
         </p>
-        <p className="text-inherit text-[14px]">
+        <p className="text-[14px] text-inherit">
           Byggd med ♥ av{" "}
           <a
             href="https://capace.se/"

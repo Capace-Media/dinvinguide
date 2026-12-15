@@ -362,7 +362,6 @@ span.aligncenter {
     }
   }
 
-  /* biome-ignore lint/style/noDescendingSpecificity: false positive, the Google Translate selector above targets unrelated elements */
   a {
     text-decoration: underline;
     font-weight: 600;
@@ -473,10 +472,7 @@ span.aligncenter {
 .dl-hero-intro .parsed h4,
 .dl-hero-intro .parsed h5,
 .dl-hero-intro .parsed h6,
-/* biome-ignore lint/style/noDescendingSpecificity: false positive, the earlier `em` rule sits in a different scope and reordering could change the cascade */
-  .dl-hero-intro
-  .parsed
-  em {
+.dl-hero-intro .parsed em {
   @apply text-white;
 }
 

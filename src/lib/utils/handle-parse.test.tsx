@@ -1,10 +1,11 @@
+import { createElement, Fragment } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import handleParse from "./handle-parse";
 
 function render(html: string, parseClasses?: string, noWrapper?: boolean) {
   return renderToStaticMarkup(
-    <>{handleParse(html, parseClasses, noWrapper)}</>,
+    createElement(Fragment, null, handleParse(html, parseClasses, noWrapper)),
   );
 }
 
