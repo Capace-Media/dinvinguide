@@ -11,6 +11,8 @@ import DraftModeBanner from "@/components/shared/draft-mode-banner";
 import "./styles/globals.css";
 import { cn } from "@/lib/utils";
 import { SITE_ROBOTS } from "@/lib/utils/seo/build-metadata";
+import { buildSiteSchema } from "@/lib/utils/seo/schema/build-site-schema";
+import JsonLd from "@/components/shared/json-ld";
 import ScrollToTopButton from "@/components/shared/scroll-to-top-button";
 
 const abrilFatface = Abril_Fatface({
@@ -37,6 +39,8 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 if (!siteUrl) {
   throw new Error("NEXT_PUBLIC_SITE_URL is not set");
 }
+
+const siteSchema = buildSiteSchema(siteUrl);
 
 export const metadata: Metadata = {
   // Turns the relative canonical and og:url that pages set into absolute URLs.
@@ -91,6 +95,7 @@ export default async function RootLayout({
   return (
     <html lang="sv" className={cn(poppins.variable, abrilFatface.variable)}>
       <body>
+        <JsonLd json={siteSchema} id="site-schema" />
         {/* `group/site` lets the header and footer react to the page. The drink list
             pages render an element with `data-drink-list`. */}
         <div className="group/site relative">
