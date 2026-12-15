@@ -1,6 +1,4 @@
-"use client";
-import { type ComponentType, Suspense } from "react";
-import { Skeleton } from "@/components/ui/skeleton";
+import type { ComponentType } from "react";
 import type { BlockProps, BlockSection } from "./block-types";
 import { componentsMap, extractComponentKey } from "./component-config";
 
@@ -31,9 +29,7 @@ function Block({ section }: SectionBlockProps) {
     componentsMap[extractComponentKey(section.fieldGroupName)];
 
   return Component ? (
-    <Suspense fallback={<Skeleton className="h-40 w-full" />}>
-      <Component content={section} />
-    </Suspense>
+    <Component content={section} />
   ) : (
     <p>{section.fieldGroupName}</p>
   );

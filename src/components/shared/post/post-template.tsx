@@ -1,4 +1,3 @@
-"use client";
 import Line from "@/components/shared/line";
 import handleParse from "@/lib/utils/handle-parse";
 import prettyDate from "@/lib/utils/pretty-date";
