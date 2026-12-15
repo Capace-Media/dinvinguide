@@ -1,49 +1,38 @@
 # Component Architecture
 
-## Route files
+Default: fewer files. Keep code together until a rule below says to split.
+A reader should be able to follow a page by opening as few files as possible.
 
-Keep Nextjs route files small and focused on:
+## Route files (page.tsx, layout.tsx)
 
-- route definitions;
-- route parameters;
-- loaders and route-level data dependencies; and
-- top-level page composition.
+- Contain: params, data loading, metadata, and the top-level layout of the page.
+- Simple markup is fine in the route file. Move a section out only when one
+  of the split rules below applies.
 
-Do not implement an entire page in a route file.
+## When to split into a new file
 
-## Component locations
+Only when at least one is true:
 
-Place components used only by a specific feature under:
+- It has its own state, effects, queries, mutations or event handlers.
+- It's used in more than one place.
+- The file passes ~200 lines.
 
-`src/components/features/<feature>/`
+Otherwise, keep it in the same file. For readability, a small helper
+component can live in the same file, below the main one, not exported.
 
-Use nested directories when a feature contains multiple pages or domains.
+Never create a component that only wraps another component or passes props
+through. Never split a component into pieces that are each under ~30 lines
+and used once.
 
-Place components shared across multiple features under:
+## Where files go
 
-`src/components/shared/`
+- Used by one feature: src/components/features/<feature>/
+- Used by several features: src/components/shared/
+- Keep feature folders flat. Add one subfolder only when a feature has
+  more than ~8 files. Never nest deeper than features/<feature>/<subfolder>/.
+- Follow the existing folders when adding to a feature; don't reorganize them.
 
-Do not place globally reusable components under `src/components/features/`.
+## Before finishing
 
-A component does not need to be reusable outside its feature to justify extracting it.
-
-## Example
-
-Components used only by:
-
-`src/app/skribenter/[slug]/[post]/page.tsx`
-
-should be placed under:
-
-`src/components/features/skribenter/skribent/post`
-
-## Component extraction
-
-Extract a section into a separate component when it:
-
-- represents a distinct part of the page;
-- manages its own state, queries, mutations, or event handlers;
-- contains substantial JSX or business logic; or
-- is easier to understand and test in isolation.
-
-Avoid extracting trivial wrappers that do not improve readability or maintainability.
+For every new file you created, check: does it meet a split rule above?
+If not, merge it back.
