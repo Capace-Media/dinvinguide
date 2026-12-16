@@ -129,17 +129,9 @@ export default function PostTemplate({ post, breadcrumbs }: PostTemplateProps) {
           )}
         </div>
         {sections && <Blocks blocks={sections} />}
-        {post?.content && (
-          <div>
-            <h1 className="pb-5 font-sub">{post?.title}</h1>
-            {handleParse(post.content)}
-          </div>
-        )}
+        {post?.content && <div>{handleParse(post.content)}</div>}
         {post?.acf_oldcontent?.oldContentAcf && (
-          <div>
-            <h1 className="pb-5 font-sub">{post?.title}</h1>
-            {handleParse(post.acf_oldcontent.oldContentAcf)}
-          </div>
+          <div>{handleParse(post.acf_oldcontent.oldContentAcf)}</div>
         )}
       </div>
       <Aside author={author} related={post?.acf_posts?.lasMer} />
