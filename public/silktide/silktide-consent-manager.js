@@ -1,4 +1,8 @@
 // Silktide Consent Manager - https://silktide.com/consent-manager/
+//
+// Local change: the preferences modal title is an <h2>, not an <h1>, so a page
+// keeps one <h1>. Reapply this, and the `#silktide-modal h2` rule in
+// src/app/styles/silktide-consent-manager.css, if this file is ever replaced.
 
 class SilktideCookieBanner {
   constructor(config) {
@@ -502,7 +506,7 @@ class SilktideCookieBanner {
 
     const modalContent = `
       <header>
-        <h1>${preferencesTitle}</h1>                    
+        <h2>${preferencesTitle}</h2>                    
         ${closeModalButton}
       </header>
       ${preferencesDescription}

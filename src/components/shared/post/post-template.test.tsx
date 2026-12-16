@@ -54,4 +54,17 @@ describe("PostTemplate server render", () => {
     expect(html).toContain("Champagne med rötter i Côte des Blancs");
     expect(html).toContain("En kort ingress");
   });
+
+  it("renders exactly one h1, also when the post has content and old content", () => {
+    const withBody = {
+      ...post,
+      content: "<p>Innehåll från WordPress</p>",
+      acf_oldcontent: { oldContentAcf: "<p>Gammalt innehåll</p>" },
+    } as unknown as PostTemplatePost;
+    const html = renderToStaticMarkup(<PostTemplate post={withBody} />);
+
+    expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
+    expect(html).toContain("Innehåll från WordPress");
+    expect(html).toContain("Gammalt innehåll");
+  });
 });
