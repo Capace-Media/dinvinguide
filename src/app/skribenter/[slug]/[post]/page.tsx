@@ -6,6 +6,7 @@ import {
   getPreviewPost,
 } from "@/lib/api/posts/get-posts";
 import generateArticleSchema from "@/lib/utils/json-ld-schemas/generate-article-schema";
+import { SITE_LOGO_URL } from "@/lib/utils/seo/schema/build-site-schema";
 
 import type { Metadata } from "next";
 import type { RouteSearchParams } from "@/lib/utils/route-search-params";
@@ -79,8 +80,7 @@ export default async function Articlepost(props: Props) {
     dateModified: post?.modifiedGmt,
     authorName: post?.author?.name,
     publisherName: "DinVinguide.se",
-    publisherLogo:
-      "https://media.dinvinguide.se/wp-content/uploads/2023/12/DinVinguidesLogo.png",
+    publisherLogo: SITE_LOGO_URL,
     articleBody: post?.acf_posts?.ingress,
   });
 
