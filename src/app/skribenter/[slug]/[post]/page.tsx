@@ -5,8 +5,7 @@ import {
   getPostPaths,
   getPreviewPost,
 } from "@/lib/api/posts/get-posts";
-import generateArticleSchema from "@/lib/utils/json-ld-schemas/generate-article-schema";
-import { SITE_LOGO_URL } from "@/lib/utils/seo/schema/build-site-schema";
+import { buildPostArticleSchema } from "@/lib/utils/json-ld-schemas/build-post-article-schema";
 
 import type { Metadata } from "next";
 import type { RouteSearchParams } from "@/lib/utils/route-search-params";
@@ -70,19 +69,11 @@ export default async function Articlepost(props: Props) {
   const params = await props.params;
   const post = await getPostData(params);
 
-  const jsonLd = generateArticleSchema({
-    title: post?.title,
-    description: post?.acf_posts?.ingress,
+  const jsonLd = buildPostArticleSchema(
+    post,
     // Not `post.uri`: WordPress still has the old `/<author>/<slug>/` URL, which redirects.
-    url: `${process.env.NEXT_PUBLIC_SITE_URL}/skribenter/${params.slug}/${params.post}`,
-    images: [post?.featuredImage?.node?.mediaItemUrl],
-    datePublished: post?.modifiedGmt,
-    dateModified: post?.modifiedGmt,
-    authorName: post?.author?.name,
-    publisherName: "DinVinguide.se",
-    publisherLogo: SITE_LOGO_URL,
-    articleBody: post?.acf_posts?.ingress,
-  });
+    `${process.env.NEXT_PUBLIC_SITE_URL}/skribenter/${params.slug}/${params.post}`,
+  );
 
   return (
     <article className="layout bg-white">
