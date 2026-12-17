@@ -19,7 +19,7 @@ export default function DrinkListLayout({
           <div className="relative hidden w-[30vw] md:block md:h-400 lg:h-600">
             <Image
               src={leftImg}
-              alt="dekoration bilder"
+              alt=""
               fill
               style={{
                 objectFit: "contain",
@@ -34,7 +34,7 @@ export default function DrinkListLayout({
           <div className="relative hidden w-[30vw] md:block md:h-400 lg:h-600">
             <Image
               src={rightImg}
-              alt="dekoration bilder"
+              alt=""
               fill
               style={{
                 objectFit: "contain",

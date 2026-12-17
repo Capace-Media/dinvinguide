@@ -8,7 +8,7 @@ export default function Mellanbild({ content }: BlockProps) {
     return null;
   }
 
-  const altText = img.altText || "Bild från DinVinGuide";
+  const altText = img.altText ?? "";
 
   return (
     <section className="py-8">

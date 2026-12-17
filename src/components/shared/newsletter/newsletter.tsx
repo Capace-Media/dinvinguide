@@ -18,7 +18,6 @@ export default function Newsletter() {
           <div className="absolute right-0 bottom-0 h-[224px] w-[80%] bg-white lg:h-[410px]">
             <div className="relative h-full w-full">
               <Image
-                unoptimized
                 src={vingard}
                 alt="Bild på en vinranka med vindruvor"
                 fill

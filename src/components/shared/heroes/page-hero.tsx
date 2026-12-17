@@ -73,11 +73,7 @@ export default function PageHero({
               <div className="relative h-full w-full shadow-xl">
                 <Image
                   src={page?.featuredImage?.node?.mediaItemUrl}
-                  alt={
-                    page?.featuredImage?.node?.altText
-                      ? page?.featuredImage?.node?.altText
-                      : "Bild från DinVinguide"
-                  }
+                  alt={page?.featuredImage?.node?.altText ?? ""}
                   fill
                   style={{
                     objectFit: "cover",

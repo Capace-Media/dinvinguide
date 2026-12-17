@@ -26,7 +26,6 @@ export default async function TopListLinks() {
             <div className="hidden lg:absolute lg:z-10 lg:block lg:h-full lg:w-full lg:cursor-pointer lg:bg-[#e1e5d458] lg:opacity-0 lg:duration-300 lg:ease-in-out lg:group-hover:opacity-100"></div>
             <div className="scrim h-[223.54px] w-full scrim-b scrim-dark lg:h-[312.84px]">
               <Image
-                unoptimized
                 src={drinks}
                 alt="Elegant rödvinflaska och fyllt vinglas på träunderlägg med marmorbakgrund för vinälskare."
                 fill
@@ -56,9 +55,8 @@ export default async function TopListLinks() {
             <div className="hidden lg:absolute lg:z-10 lg:block lg:h-full lg:w-full lg:cursor-pointer lg:bg-[#e1e5d458] lg:opacity-0 lg:duration-300 lg:ease-in-out lg:group-hover:opacity-100"></div>
             <div className="scrim h-[223.54px] w-full scrim-b scrim-dark lg:h-[312.84px]">
               <Image
-                unoptimized
                 src={recipes}
-                alt="Elegant rödvinflaska och fyllt vinglas på träunderlägg med marmorbakgrund för vinälskare."
+                alt="Tårta med pocherade päron och mandelflarn på ett mörkt träbord."
                 fill
                 style={{
                   objectFit: "cover",

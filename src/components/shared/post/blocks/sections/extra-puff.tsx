@@ -1,3 +1,4 @@
+import { cardImageAlt } from "@/lib/utils/card-image-alt";
 import handleParse from "@/lib/utils/handle-parse";
 import Image from "next/image";
 import Link from "next/link";
@@ -97,22 +98,19 @@ function FeaturedImage({
   data,
   className = "object-cover w-full h-full",
   fill = false,
-  unoptimized = false,
 }: {
   data: PuffItem;
   className?: string;
   fill?: boolean;
-  unoptimized?: boolean;
 }) {
   const image = data?.featuredImage?.node;
   if (!image?.mediaItemUrl) return null;
 
-  const alt = image.altText ?? `bild på ${data?.title}`;
+  const alt = cardImageAlt(image.altText, data?.title);
 
   if (fill) {
     return (
       <Image
-        unoptimized={unoptimized}
         src={image.mediaItemUrl}
         alt={alt}
         fill
@@ -205,7 +203,7 @@ function BottlePuff({
   return (
     <section className="group flex flex-col gap-8 py-8 md:flex-row md:items-center">
       <div className="relative h-70 w-full shrink-0 md:h-87.5 md:w-auto md:min-w-50 lg:group-hover:animate-shake">
-        <FeaturedImage data={data} fill unoptimized />
+        <FeaturedImage data={data} fill />
       </div>
 
       <div className="flex w-full flex-col justify-center md:w-1/2">

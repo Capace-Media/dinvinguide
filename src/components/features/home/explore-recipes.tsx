@@ -135,7 +135,6 @@ export default function ExploreRecipes({
               >
                 {recipe.featuredImage?.node.mediaItemUrl && (
                   <Image
-                    unoptimized
                     fill
                     src={recipe.featuredImage.node.mediaItemUrl}
                     alt={cardImageAlt(

@@ -36,11 +36,7 @@ export default function AuthorsHero({ page: data }: AuthorsHeroProps) {
               <div className="relative h-full w-full">
                 <Image
                   src={data?.featuredImage?.node?.mediaItemUrl}
-                  alt={
-                    data?.featuredImage?.node?.altText
-                      ? data.featuredImage.node.altText
-                      : "Bild från DinVinguide.se"
-                  }
+                  alt={data?.featuredImage?.node?.altText ?? ""}
                   fill
                   style={{
                     objectFit: "cover",

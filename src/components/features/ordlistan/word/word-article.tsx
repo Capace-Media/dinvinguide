@@ -1,6 +1,7 @@
 import GuideBreadcrumbs from "@/components/shared/breadcrumbs/guide-breadcrumbs";
 import { guideTrail } from "@/lib/utils/seo/schema/build-breadcrumb-schema";
 import type { getWord } from "@/lib/api/words/get-words";
+import { cardImageAlt } from "@/lib/utils/card-image-alt";
 import handleParse from "@/lib/utils/handle-parse";
 import { isPresent } from "@/lib/utils/is-present";
 import prettyDate from "@/lib/utils/pretty-date";
@@ -71,7 +72,7 @@ export default function WordArticle({ word }: WordArticleProps) {
             <div className="relative h-80.5 w-full py-10 lg:h-138.75">
               <Image
                 src={word.featuredImage.node.mediaItemUrl}
-                alt={word.title ?? ""}
+                alt={cardImageAlt(word.featuredImage.node.altText, word.title)}
                 fill
                 style={{
                   objectFit: "cover",

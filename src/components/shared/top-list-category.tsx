@@ -47,7 +47,6 @@ export default function TopListCategory({
         >
           {image?.mediaItemUrl && (
             <Image
-              unoptimized
               src={image.mediaItemUrl}
               alt={image.altText || image.title || ""}
               fill
