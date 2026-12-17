@@ -39,6 +39,14 @@ describe("buildMetadata", () => {
     expect(meta.openGraph?.url).toBe("/druvor/zilga");
   });
 
+  it("keeps the RSS feed link, which a page's alternates would otherwise drop", () => {
+    const meta = buildMetadata({ path: "/druvor/zilga", fallback });
+
+    expect(meta.alternates?.types).toEqual({
+      "application/rss+xml": "/feed.xml",
+    });
+  });
+
   describe("images", () => {
     it("emits no image entries without an image", () => {
       const meta = buildMetadata({

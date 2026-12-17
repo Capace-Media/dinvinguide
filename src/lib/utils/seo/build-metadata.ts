@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
 
+// `<link rel="alternate" type="application/rss+xml">`. A page's `alternates`
+// replaces the root layout's, so every page that sets `alternates` adds this.
+export const FEED_ALTERNATES = {
+  "application/rss+xml": "/feed.xml",
+} as const;
+
 // The Yoast fields metadata reads. Both `SeoFields` (posts, pages) and
 // `TaxonomySeoFields` (categories) satisfy it.
 export interface SeoMeta {
@@ -113,7 +119,7 @@ export function buildMetadata({
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, types: FEED_ALTERNATES },
     authors: article?.authors?.map((author) => ({
       name: author.name ?? undefined,
       url: author.url,

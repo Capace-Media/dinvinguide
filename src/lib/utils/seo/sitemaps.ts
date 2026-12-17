@@ -16,7 +16,7 @@ export const SITEMAP_PATHS: readonly string[] = [
   "/vinskolan/sitemap.xml",
 ];
 
-function escapeXml(value: string) {
+export function escapeXml(value: string) {
   return value
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")

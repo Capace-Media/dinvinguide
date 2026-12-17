@@ -1,3 +1,4 @@
+import { FEED_ALTERNATES } from "@/lib/utils/seo/build-metadata";
 import FrontHero from "@/components/features/home/front-hero";
 import ExclusiveDrinks from "@/components/features/home/exclusive-drinks";
 import ExploreRecipes from "@/components/features/home/explore-recipes";
@@ -26,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: page?.seo?.title || FALLBACK_TITLE,
     description: page?.seo?.metaDesc || FALLBACK_DESCRIPTION,
     // Without it, `/?p=1`, `/?s=` and other query strings are separate pages.
-    alternates: { canonical: "/" },
+    alternates: { canonical: "/", types: FEED_ALTERNATES },
     openGraph: image?.mediaItemUrl
       ? {
           images: [

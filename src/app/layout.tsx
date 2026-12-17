@@ -10,7 +10,7 @@ import { draftMode } from "next/headers";
 import DraftModeBanner from "@/components/shared/draft-mode-banner";
 import "./styles/globals.css";
 import { cn } from "@/lib/utils";
-import { SITE_ROBOTS } from "@/lib/utils/seo/build-metadata";
+import { FEED_ALTERNATES, SITE_ROBOTS } from "@/lib/utils/seo/build-metadata";
 import { buildSiteSchema } from "@/lib/utils/seo/schema/build-site-schema";
 import JsonLd from "@/components/shared/json-ld";
 import ScrollToTopButton from "@/components/shared/scroll-to-top-button";
@@ -45,6 +45,7 @@ const siteSchema = buildSiteSchema(siteUrl);
 export const metadata: Metadata = {
   // Turns the relative canonical and og:url that pages set into absolute URLs.
   metadataBase: new URL(siteUrl),
+  alternates: { types: FEED_ALTERNATES },
   title: "Lär dig allt om vin och mat hos DinVinguide.se",
   other: {
     developer: "Rick Centerhall",

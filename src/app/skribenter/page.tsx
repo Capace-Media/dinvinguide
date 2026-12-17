@@ -1,3 +1,4 @@
+import { FEED_ALTERNATES } from "@/lib/utils/seo/build-metadata";
 import { getPage } from "@/lib/api/pages/get-pages";
 import { BannerSkeleton } from "@/components/shared/ads/banner";
 import AdTop from "@/components/shared/ads/default/top";
@@ -34,6 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     alternates: {
       canonical: `https://dinvinguide.se/skribenter`,
+      types: FEED_ALTERNATES,
     },
   };
 }
