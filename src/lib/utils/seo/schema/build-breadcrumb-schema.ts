@@ -19,6 +19,7 @@ export type GuideSection = keyof typeof GUIDE_SECTIONS;
 
 const HOME: Crumb = { name: "Hem", path: "/" };
 const GUIDE: Crumb = { name: "Guide", path: "/guide" };
+const WRITERS: Crumb = { name: "Skribenter", path: "/skribenter" };
 
 /**
  * Hem › Guide, then the section, then any pages below it. Pages below the
@@ -33,6 +34,31 @@ export function guideTrail(
     GUIDE,
     ...(section ? [GUIDE_SECTIONS[section]] : []),
     ...current,
+  ];
+}
+
+/**
+ * Hem › Skribenter › the writer › the article. A writer without a name in
+ * WordPress is left out rather than shown as an empty crumb.
+ */
+export function articleTrail({
+  authorName,
+  authorSlug,
+  title,
+  path,
+}: {
+  authorName?: string | null;
+  authorSlug: string;
+  title: string;
+  path: string;
+}): readonly Crumb[] {
+  return [
+    HOME,
+    WRITERS,
+    ...(authorName
+      ? [{ name: authorName, path: `/skribenter/${authorSlug}` }]
+      : []),
+    { name: title, path },
   ];
 }
 

@@ -1,5 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
+import GuideBreadcrumbs from "@/components/shared/breadcrumbs/guide-breadcrumbs";
+import { articleTrail } from "@/lib/utils/seo/schema/build-breadcrumb-schema";
 import PostTemplate, { type PostTemplatePost } from "./post-template";
 
 // The generated icon files are `.js` files containing JSX, which Vitest does
@@ -127,5 +129,31 @@ describe("PostTemplate server render", () => {
     expect(html).toContain('alt="Kalkstenskällare i Avize"');
     expect(html).toContain('alt=""');
     expect(html).not.toContain("Bild från DinVinGuide");
+  });
+
+  it("shows one breadcrumb trail with its BreadcrumbList schema", () => {
+    const trail = articleTrail({
+      authorName: "Fredrik Schelin",
+      authorSlug: "fredrikschelin",
+      title: post?.title ?? "",
+      path: "/skribenter/fredrikschelin/jeanmaire",
+    });
+    const html = renderToStaticMarkup(
+      <PostTemplate
+        post={post}
+        breadcrumbs={<GuideBreadcrumbs crumbs={trail} />}
+      />,
+    );
+
+    expect(html.match(/aria-label="Brödsmulor"/g)).toHaveLength(1);
+    expect(html).toContain('href="/skribenter/fredrikschelin"');
+    const schema = html.match(
+      /<script[^>]*id="breadcrumb-schema"[^>]*>(.*?)<\/script>/,
+    );
+    expect(JSON.parse(schema?.[1] ?? "{}")).toMatchObject({
+      "@type": "BreadcrumbList",
+    });
+    // The old hand-written trail used a lowercase "skribenter" link text.
+    expect(html).not.toContain(">skribenter<");
   });
 });

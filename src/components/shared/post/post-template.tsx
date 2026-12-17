@@ -3,7 +3,6 @@ import { cardImageAlt } from "@/lib/utils/card-image-alt";
 import handleParse from "@/lib/utils/handle-parse";
 import prettyDate from "@/lib/utils/pretty-date";
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import type { BlockSection } from "@/components/shared/post/blocks/block-types";
 import Blocks from "@/components/shared/post/blocks/post-blocks";
@@ -38,7 +37,7 @@ interface AuthorEdge {
 
 interface PostTemplateProps {
   post: PostTemplatePost | null;
-  // Shown above the title when the post has no writer trail of its own.
+  // The trail above the title, with its BreadcrumbList schema.
   breadcrumbs?: ReactNode;
 }
 
@@ -51,14 +50,12 @@ const hasFieldGroupName = (
 
 export default function PostTemplate({ post, breadcrumbs }: PostTemplateProps) {
   // Routes either pass the WPGraphQL `author { node }` edge or an already
-  // flattened author; only the flattened one gets the writer breadcrumb.
+  // flattened author.
   const author = !post?.author
     ? null
     : isAuthorEdge(post.author)
       ? post.author.node
       : post.author;
-  const writer =
-    post?.author && !isAuthorEdge(post.author) ? post.author : null;
   const sections = post?.acf_posts?.sektioner?.filter(hasFieldGroupName);
 
   return (
@@ -66,44 +63,9 @@ export default function PostTemplate({ post, breadcrumbs }: PostTemplateProps) {
       <Line />
       <div className="lg:col-span-3">
         <div className="flex flex-col justify-between gap-4 lg:flex-row">
-          {writer?.name ? (
-            <ul className="flex gap-2 text-[13px] text-brand-secondary">
-              <li>
-                <Link
-                  className="text-brand-secondary lg:hover:underline"
-                  href="/"
-                >
-                  Hem
-                </Link>
-              </li>
-              {" / "}
-              <li>
-                <Link
-                  className="text-brand-secondary lg:hover:underline"
-                  href="/skribenter"
-                >
-                  skribenter
-                </Link>
-              </li>
-              {" / "}
-              <li>
-                <Link
-                  className="whitespace-nowrap text-brand-secondary lg:hover:underline"
-                  href={`/skribenter/${writer.slug}`}
-                >
-                  {writer.name}
-                </Link>
-              </li>
-              {" / "}
-              <li>
-                <p className="line-clamp-1 text-brand-dark">{post?.title}</p>
-              </li>
-            </ul>
-          ) : (
-            breadcrumbs
-          )}
+          {breadcrumbs}
           <time
-            className="text-[14px]"
+            className="shrink-0 text-[14px] whitespace-nowrap"
             dateTime={post?.modifiedGmt ?? undefined}
           >
             {prettyDate(post?.modifiedGmt)}
