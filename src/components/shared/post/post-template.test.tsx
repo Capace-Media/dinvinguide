@@ -67,4 +67,65 @@ describe("PostTemplate server render", () => {
     expect(html).toContain("Innehåll från WordPress");
     expect(html).toContain("Gammalt innehåll");
   });
+
+  it("uses the WordPress alt text for the featured image, not the title", () => {
+    const withImage = {
+      ...post,
+      featuredImage: {
+        node: {
+          mediaItemUrl:
+            "https://cloud.dinvinguide.se/wp-content/uploads/jeanmaire.jpg",
+          altText: "Vingårdar i Côte des Blancs",
+        },
+      },
+    } as unknown as PostTemplatePost;
+    const html = renderToStaticMarkup(<PostTemplate post={withImage} />);
+
+    expect(html).toContain('alt="Vingårdar i Côte des Blancs"');
+  });
+
+  it("gives a featured image without alt text an empty alt, not the title", () => {
+    const withImage = {
+      ...post,
+      featuredImage: {
+        node: {
+          mediaItemUrl:
+            "https://cloud.dinvinguide.se/wp-content/uploads/jeanmaire.jpg",
+          altText: "",
+        },
+      },
+    } as unknown as PostTemplatePost;
+    const html = renderToStaticMarkup(<PostTemplate post={withImage} />);
+
+    expect(html).toContain('alt=""');
+    expect(html).not.toContain(`alt="${post?.title}"`);
+  });
+
+  it("uses the WordPress alt text for image blocks and leaves a missing one empty", () => {
+    const image = (altText: string | null) => ({
+      altText,
+      mediaItemUrl: "https://cloud.dinvinguide.se/wp-content/uploads/bild.jpg",
+      mediaDetails: { width: 1200, height: 800 },
+    });
+    const withBlocks = {
+      ...post,
+      acf_posts: {
+        sektioner: [
+          {
+            fieldGroupName: "Post_AcfPosts_Sektioner_StorBild",
+            img: image("Kalkstenskällare i Avize"),
+          },
+          {
+            fieldGroupName: "Post_AcfPosts_Sektioner_Mellanbild",
+            img: image(null),
+          },
+        ],
+      },
+    } as unknown as PostTemplatePost;
+    const html = renderToStaticMarkup(<PostTemplate post={withBlocks} />);
+
+    expect(html).toContain('alt="Kalkstenskällare i Avize"');
+    expect(html).toContain('alt=""');
+    expect(html).not.toContain("Bild från DinVinGuide");
+  });
 });

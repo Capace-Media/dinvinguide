@@ -1,4 +1,5 @@
 import Line from "@/components/shared/line";
+import { cardImageAlt } from "@/lib/utils/card-image-alt";
 import handleParse from "@/lib/utils/handle-parse";
 import prettyDate from "@/lib/utils/pretty-date";
 import Image from "next/image";
@@ -19,7 +20,9 @@ export interface PostTemplatePost {
   uri?: string | null;
   modifiedGmt?: string | null;
   content?: string | null;
-  featuredImage?: { node?: { mediaItemUrl?: string | null } | null } | null;
+  featuredImage?: {
+    node?: { mediaItemUrl?: string | null; altText?: string | null } | null;
+  } | null;
   author?: PostAuthor | AuthorEdge | null;
   acf_posts?: {
     ingress?: string | null;
@@ -118,7 +121,8 @@ export default function PostTemplate({ post, breadcrumbs }: PostTemplateProps) {
             <div className="relative h-80.5 w-full py-10 lg:h-138.75">
               <Image
                 src={post?.featuredImage?.node?.mediaItemUrl}
-                alt={post?.title ?? ""}
+                // The h1 sits right above, so an alt text that repeats it is dropped.
+                alt={cardImageAlt(post.featuredImage.node.altText, post.title)}
                 fill
                 style={{
                   objectFit: "cover",

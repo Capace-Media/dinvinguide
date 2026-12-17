@@ -110,7 +110,7 @@ export default function DrinkTipsHero({ page }: DrinkTipsHeroProps) {
               <div className="relative hidden h-full w-[45%] bg-white lg:block">
                 <Image
                   src={headerimage}
-                  alt="bild från DinVinguide"
+                  alt="Vinflaskor som ligger i ett vinställ av trä."
                   fill
                   sizes="(min-width: 1860px) 278px, calc(19.63vw - 83px)"
                   style={{ objectFit: "cover" }}
@@ -122,11 +122,7 @@ export default function DrinkTipsHero({ page }: DrinkTipsHeroProps) {
             {page?.featuredImage?.node?.mediaItemUrl && (
               <Image
                 src={page.featuredImage.node.mediaItemUrl}
-                alt={
-                  page.featuredImage.node.altText
-                    ? page.featuredImage.node.altText
-                    : "Bild från DinVinguide"
-                }
+                alt={page.featuredImage.node.altText ?? ""}
                 fill
                 style={{
                   objectFit: "cover",

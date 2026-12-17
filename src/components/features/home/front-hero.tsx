@@ -85,11 +85,7 @@ export default function FrontHero({ data }: FrontHeroProps) {
               <div className="relative h-full w-full">
                 <Image
                   src={data?.featuredImage?.node?.mediaItemUrl}
-                  alt={
-                    data?.featuredImage?.node?.altText
-                      ? data.featuredImage.node.altText
-                      : "Bild från DinVinguide"
-                  }
+                  alt={data?.featuredImage?.node?.altText ?? ""}
                   width={
                     data.featuredImage.node.mediaDetails?.width ?? undefined
                   }

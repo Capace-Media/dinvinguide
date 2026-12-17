@@ -52,9 +52,8 @@ export default function Aside({ author, related }: AsideProps) {
               <Image
                 src={author.acf_user.bild.mediaItemUrl}
                 alt={
-                  author?.acf_user?.bild?.altText
-                    ? author.acf_user.bild.altText
-                    : "Bild från dinvinguide"
+                  author?.acf_user?.bild?.altText ||
+                  `Porträtt av ${author?.name ?? "skribenten"}`
                 }
                 width={author.acf_user.bild.mediaDetails?.width ?? undefined}
                 height={author.acf_user.bild.mediaDetails?.height ?? undefined}

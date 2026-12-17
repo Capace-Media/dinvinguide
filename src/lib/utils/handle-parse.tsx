@@ -6,6 +6,7 @@ import parse, {
   Text,
 } from "html-react-parser";
 import Image from "next/image";
+import { isOptimizableImageSrc } from "@/lib/utils/optimizable-image";
 
 const BLOCK_ELEMENTS = [
   "div",
@@ -137,9 +138,12 @@ export default function handleParse(
 
         const imageComponent = (
           <Image
-            unoptimized
+            // Only hosts in `images.remotePatterns` can be optimized.
+            unoptimized={!isOptimizableImageSrc(src)}
             src={src}
-            alt={domNode.attribs.alt || "Bild från DinVinguide"}
+            // An image without alt text in WordPress gets an empty one: a
+            // generic text tells a screen reader or search engine nothing.
+            alt={domNode.attribs.alt?.trim() ?? ""}
             width={width || 300}
             height={height || 300}
             loading="lazy"

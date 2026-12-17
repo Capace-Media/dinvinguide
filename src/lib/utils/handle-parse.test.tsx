@@ -41,8 +41,9 @@ describe("handleParse", () => {
       undefined,
       true,
     );
+    // The rewritten URL goes to the image optimizer, URL-encoded.
     expect(html).toContain(
-      'src="https://cloud.dinvinguide.se/wp-content/uploads/a.jpg"',
+      `url=${encodeURIComponent("https://cloud.dinvinguide.se/wp-content/uploads/a.jpg")}`,
     );
     expect(html).toContain('alt="Vin"');
   });
@@ -61,5 +62,42 @@ describe("handleParse", () => {
 
     const internal = render('<a href="/recept">x</a>', "", true);
     expect(internal).not.toContain("target=");
+  });
+
+  it("sends WordPress images through the Next.js image optimizer", () => {
+    const html = render(
+      '<img src="https://cloud.dinvinguide.se/wp-content/uploads/a.jpg" alt="Vin" width="800" height="600">',
+      undefined,
+      true,
+    );
+    expect(html).toContain("/_next/image?url=");
+    expect(html).toContain("srcSet=");
+  });
+
+  it("serves images from other hosts as they are", () => {
+    const html = render(
+      '<img src="https://example.com/bild.jpg" alt="Extern" width="800" height="600">',
+      undefined,
+      true,
+    );
+    expect(html).toContain('src="https://example.com/bild.jpg"');
+    expect(html).not.toContain("/_next/image");
+  });
+
+  it("keeps the WordPress alt text and leaves a missing one empty", () => {
+    expect(
+      render(
+        '<img src="https://cloud.dinvinguide.se/wp-content/uploads/a.jpg" alt="Glas med rött vin">',
+        undefined,
+        true,
+      ),
+    ).toContain('alt="Glas med rött vin"');
+    const withoutAlt = render(
+      '<img src="https://cloud.dinvinguide.se/wp-content/uploads/a.jpg">',
+      undefined,
+      true,
+    );
+    expect(withoutAlt).toContain('alt=""');
+    expect(withoutAlt).not.toContain("Bild från DinVinguide");
   });
 });

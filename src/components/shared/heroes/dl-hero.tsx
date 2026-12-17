@@ -46,9 +46,7 @@ export default function DLHero({ hero, drinkType, id }: DLHeroProps) {
   };
 
   const determineAltText = () => {
-    return hero?.featuredImage?.node?.altText
-      ? hero.featuredImage.node.altText
-      : "Bild från DinVinguide";
+    return hero?.featuredImage?.node?.altText ?? "";
   };
 
   return (

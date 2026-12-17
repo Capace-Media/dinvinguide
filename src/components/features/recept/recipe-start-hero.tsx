@@ -62,13 +62,15 @@ export default async function RecipeHero({ promise }: RecipeHeroProps) {
                     >
                       {recipe?.featuredImage?.node?.mediaItemUrl && (
                         <Image
-                          unoptimized
                           fill
                           src={recipe.featuredImage.node.mediaItemUrl}
                           alt={cardImageAlt(
                             recipe.featuredImage.node.altText,
                             recipe.title,
                           )}
+                          // A cell of a 2-column grid that is full width on
+                          // mobile and half width from `md`.
+                          sizes="(min-width: 768px) 25vw, 50vw"
                           className="object-cover"
                         />
                       )}
