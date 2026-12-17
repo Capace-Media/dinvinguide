@@ -69,10 +69,12 @@ export default async function Articlepost(props: Props) {
   const params = await props.params;
   const post = await getPostData(params);
 
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "";
   const jsonLd = buildPostArticleSchema(
     post,
     // Not `post.uri`: WordPress still has the old `/<author>/<slug>/` URL, which redirects.
-    `${process.env.NEXT_PUBLIC_SITE_URL}/skribenter/${params.slug}/${params.post}`,
+    `${baseUrl}/skribenter/${params.slug}/${params.post}`,
+    baseUrl,
   );
 
   return (
