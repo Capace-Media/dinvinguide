@@ -52,9 +52,6 @@ headless WordPress backend.
   authorization as a route.
 - Never read `searchParams` for list pagination, search or filters. It makes
   the page dynamic and breaks 404s. See docs/list-queries.md.
-- Never add new code to legacy folders: `src/components/Blocks`, `Layout`,
-  `Pagination`, `SEO`, `graphic`, and `src/shared`. Move code out when you
-  touch it.
 
 ## Ask first
 
