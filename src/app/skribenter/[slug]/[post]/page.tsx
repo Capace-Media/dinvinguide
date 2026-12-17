@@ -1,3 +1,4 @@
+import GuideBreadcrumbs from "@/components/shared/breadcrumbs/guide-breadcrumbs";
 import JsonLd from "@/components/shared/json-ld";
 import PostTemplate from "@/components/shared/post/post-template";
 import {
@@ -10,6 +11,7 @@ import { buildPostArticleSchema } from "@/lib/utils/json-ld-schemas/build-post-a
 import type { Metadata } from "next";
 import type { RouteSearchParams } from "@/lib/utils/route-search-params";
 import { buildMetadata } from "@/lib/utils/seo/build-metadata";
+import { articleTrail } from "@/lib/utils/seo/schema/build-breadcrumb-schema";
 import { draftMode } from "next/headers";
 type Props = {
   params: Promise<{ slug: string; post: string }>;
@@ -70,18 +72,26 @@ export default async function Articlepost(props: Props) {
   const post = await getPostData(params);
 
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "";
-  const jsonLd = buildPostArticleSchema(
-    post,
-    // Not `post.uri`: WordPress still has the old `/<author>/<slug>/` URL, which redirects.
-    `${baseUrl}/skribenter/${params.slug}/${params.post}`,
-    baseUrl,
-  );
+  // Not `post.uri`: WordPress still has the old `/<author>/<slug>/` URL, which redirects.
+  const path = `/skribenter/${params.slug}/${params.post}`;
+  const jsonLd = buildPostArticleSchema(post, `${baseUrl}${path}`, baseUrl);
+  const trail = post?.title
+    ? articleTrail({
+        authorName: post.author?.name,
+        authorSlug: params.slug,
+        title: post.title,
+        path,
+      })
+    : null;
 
   return (
     <article className="layout bg-white">
       {jsonLd && <JsonLd json={jsonLd} />}
 
-      <PostTemplate post={post} />
+      <PostTemplate
+        post={post}
+        breadcrumbs={trail && <GuideBreadcrumbs crumbs={trail} />}
+      />
     </article>
   );
 }
