@@ -1,3 +1,7 @@
+import {
+  authorPersonId,
+  authorProfileUrl,
+} from "@/lib/utils/seo/schema/build-profile-schema";
 import { SITE_LOGO_URL } from "@/lib/utils/seo/schema/build-site-schema";
 import generateArticleSchema from "./generate-article-schema";
 
@@ -8,15 +12,18 @@ type PostForArticleSchema = {
   modifiedGmt?: string | null;
   acf_posts?: { ingress?: string | null } | null;
   featuredImage?: { node?: { mediaItemUrl?: string | null } | null } | null;
-  author?: { name?: string | null } | null;
+  author?: { name?: string | null; username?: string | null } | null;
   seo?: { opengraphModifiedTime?: string | null } | null;
 };
 
 export function buildPostArticleSchema(
   post: PostForArticleSchema | null,
   url: string,
+  baseUrl: string,
 ) {
   if (!post) return null;
+
+  const username = post.author?.username;
 
   return generateArticleSchema({
     title: post.title,
@@ -27,6 +34,8 @@ export function buildPostArticleSchema(
     datePublished: post.modifiedGmt,
     dateModified: post.seo?.opengraphModifiedTime,
     authorName: post.author?.name,
+    authorId: username ? authorPersonId(baseUrl, username) : null,
+    authorUrl: username ? authorProfileUrl(baseUrl, username) : null,
     publisherName: "DinVinguide.se",
     publisherLogo: SITE_LOGO_URL,
     articleBody: post.acf_posts?.ingress,

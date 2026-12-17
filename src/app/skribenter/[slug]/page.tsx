@@ -13,6 +13,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import AuthorHero from "@/components/features/skribenter/skribent/author-hero";
 import AllArticles from "@/components/shared/post/articles";
+import JsonLd from "@/components/shared/json-ld";
+import { buildProfileSchema } from "@/lib/utils/seo/schema/build-profile-schema";
 
 // The listed authors are built ahead; any other username is rendered on the
 // first visit and cached (ISR). A page that renders on every request streams
@@ -76,8 +78,14 @@ export default async function SingleAuthorPage(props: Props) {
     return notFound();
   }
 
+  const profileSchema = buildProfileSchema(
+    data,
+    process.env.NEXT_PUBLIC_SITE_URL ?? "",
+  );
+
   return (
     <div key={params?.slug}>
+      {profileSchema && <JsonLd json={profileSchema} id="profile-schema" />}
       <AuthorHero author={data} />
       <Suspense fallback={<BannerSkeleton />}>
         <AdTop />

@@ -9,6 +9,9 @@ type ArticleSchemaProps = {
   datePublished?: string | null;
   dateModified?: string | null;
   authorName?: string | null;
+  // The author's `Person` `@id` and profile URL, shared with the author page.
+  authorId?: string | null;
+  authorUrl?: string | null;
   publisherName?: string;
   publisherLogo?: string;
 
@@ -24,6 +27,8 @@ export default function generateArticleSchema({
   datePublished,
   dateModified,
   authorName,
+  authorId,
+  authorUrl,
   publisherName,
   publisherLogo,
   articleBody,
@@ -45,7 +50,9 @@ export default function generateArticleSchema({
     dateModified: dateModified || datePublished,
     author: {
       "@type": "Person",
+      ...(authorId ? { "@id": authorId } : {}),
       name: authorName,
+      ...(authorUrl ? { url: authorUrl } : {}),
     },
     publisher: {
       "@type": "Organization",
